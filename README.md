@@ -90,16 +90,19 @@ needed on the web server.
 Legal notice and privacy policy are available at `/imprint/` and `/privacy/`,
 with German versions at `/de/impressum/` and `/de/datenschutz/`. The shared footer
 links to them on every page. `legal.json` holds operator and hosting details,
-error-log retention and the review date; text remains in `translations.json`.
+error- and access-log retention and the review date; text remains in `translations.json`.
 Update both when hosting or data processing changes, and rebuild. `legal.json`
 is a build input and does not need to be deployed.
 
 The site runs on the operator's Hetzner server `hafen` (Falkenstein, Germany)
-behind Caddy. Caddy writes no access logs; error messages that may contain IP
-addresses end up in the system journal, which must keep at most 14 days. Email
-stays with netcup.
+behind Caddy. Caddy writes an access log with truncated IP addresses (IPv4 /24,
+IPv6 /48) that is kept at most 7 days; GoatCounter on the same server builds
+visitor statistics from it. Error messages that may contain full IP addresses
+end up in the system journal, which must keep at most 14 days. Email stays with
+netcup. The server setup is documented in the `hafen` repo.
 Fonts, images and scripts are self-hosted. Theme preference is the only browser
-storage currently used; there are no automatic GitHub API requests or analytics.
+storage currently used; there are no automatic GitHub API requests and no
+analytics scripts.
 Check the data processing agreements with Hetzner and netcup and obtain legal
 review before publication; the templates do not guarantee legal compliance.
 

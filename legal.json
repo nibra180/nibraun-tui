@@ -12,7 +12,8 @@
     "postalCode": "91710",
     "city": "Gunzenhausen",
     "privacyUrl": "https://www.hetzner.com/de/legal/privacy-policy/",
-    "errorLogRetentionDays": 14
+    "errorLogRetentionDays": 14,
+    "accessLogRetentionDays": 7
   },
-  "updatedAt": "2026-10-03"
+  "updatedAt": "2026-10-11"
 }

@@ -139,6 +139,7 @@ function renderLegalPage(locale, page) {
   const sections = page === "privacy" ? [
     { key: "overview", paragraphs: ["text"] },
     { key: "hosting", paragraphs: ["intro", "logs", "purpose", "retention"], hosting: true },
+    { key: "statistics", paragraphs: ["data", "sessions", "purpose"] },
     { key: "theme", paragraphs: ["storage", "purpose", "retention"] },
     { key: "contact", paragraphs: ["data", "basis", "retention"] },
     { key: "links", paragraphs: ["local", "external"] },
@@ -148,7 +149,10 @@ function renderLegalPage(locale, page) {
     heading: t(`privacy.${section.key}.heading`),
     hosting: section.hosting ?? false,
     authority: section.authority ?? false,
-    paragraphs: section.paragraphs.map((key) => t(`privacy.${section.key}.${key}`, { days: legal.hosting.errorLogRetentionDays })),
+    paragraphs: section.paragraphs.map((key) => t(`privacy.${section.key}.${key}`, {
+      days: legal.hosting.errorLogRetentionDays,
+      accessDays: legal.hosting.accessLogRetentionDays,
+    })),
   })) : [];
   const values = {
     t, legal, sections, lang: locale, activePage: page, year,

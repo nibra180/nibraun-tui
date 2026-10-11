@@ -79,9 +79,10 @@ Farben ausschließlich aus den bestehenden `--c-*`-Tokens in `src/tailwind.css`.
 ## Daten und Fotografie
 
 - `projects.json`: Softwareprojekte; `stack.json`: Stack-Gruppen
-- `legal.json`: bestätigte Betreiber-/Hosterdaten, Fehlerlog-Frist und Prüfdatum; Build-Input
+- `legal.json`: bestätigte Betreiber-/Hosterdaten, Fehlerlog- und Zugriffslog-Frist und Prüfdatum; Build-Input
 - Rechtstexte in beiden Sprachen in `translations.json`; keine unbekannten Angaben erfinden
-- Hosting: Hetzner-Server `hafen` (Falkenstein) mit Caddy, keine Zugriffslogs,
+- Hosting: Hetzner-Server `hafen` (Falkenstein) mit Caddy. Zugriffslog mit gekürzter IP
+  (IPv4 /24, IPv6 /48) höchstens 7 Tage, daraus Besucherstatistik per GoatCounter auf hafen;
   Fehlerlogs im System-Journal höchstens 14 Tage; Kontakt-E-Mail bei netcup.
   Bei Änderungen an Hosting, Logs oder `localStorage` die Datenschutzerklärung prüfen
 - `404.html` und `de/404.html` liefert Caddy für unbekannte Pfade aus; `noindex`, nicht in der Sitemap

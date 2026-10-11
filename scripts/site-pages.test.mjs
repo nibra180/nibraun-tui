@@ -126,6 +126,8 @@ for (const locale of ["en", "de"]) {
         assert.ok(html.includes('localStorage'));
         assert.ok(html.includes('galleryView'));
         assert.match(html, locale === "de" ? /nach 14 Tagen/ : /within 14 days/);
+        assert.match(html, locale === "de" ? /nach 7 Tagen/ : /within 7 days/);
+        assert.ok(html.includes("GoatCounter"));
         assert.doesNotMatch(html, /netcup GmbH|log-policy/);
         assert.ok(html.includes("https://www.lfd.niedersachsen.de/"));
       }
