@@ -16,8 +16,8 @@
 
 /*
  * Radically reduced index in two Monokai Pro filters: Light Sun and the dark
- * default. The six accents paint the top bar, and each project borrows one of
- * them for its active state. Never for small text: they only reach 3:1.
+ * default. Each project borrows one of the six accents for its active state.
+ * Never for small text: they only reach 3:1.
  */
 :root,
 [data-theme="light"] {
@@ -63,6 +63,9 @@
 
 html { -webkit-text-size-adjust: 100%; }
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
     margin: 0;
     background: var(--c-bg);
     color: var(--c-fg);
@@ -80,8 +83,8 @@ a:focus-visible, button:focus-visible {
     outline-offset: 3px;
 }
 /*
- * Selections echo the top bar: a tinted ground with a wavy underline. Each new
- * selection takes the next bar color (see data-sel in index.html); projects
+ * Selections use a tinted ground with a wavy underline. Each new selection
+ * takes the next accent color (see data-sel in index.html); projects
  * keep their own tone. Text stays --c-fg, so contrast never depends on --sel.
  */
 :root { --sel: var(--c-blue); }
@@ -132,30 +135,20 @@ a:focus-visible, button:focus-visible {
 .button:hover:not(:disabled) { background: var(--c-cover); }
 
 /* ==================== Top bar ==================== */
-/* Alternating accent stripes; each stripe width is half a wave period. */
-.top-bar {
-    --stripe: 24px;
-    background: repeating-linear-gradient(90deg,
-        var(--c-red) 0 var(--stripe),
-        var(--c-orange) 0 calc(var(--stripe) * 2),
-        var(--c-yellow) 0 calc(var(--stripe) * 3),
-        var(--c-green) 0 calc(var(--stripe) * 4),
-        var(--c-blue) 0 calc(var(--stripe) * 5),
-        var(--c-purple) 0 calc(var(--stripe) * 6));
-}
-.top-bar {
-    height: 22px;
-    -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 22' preserveAspectRatio='none'%3E%3Cpath d='M0 0H48V14Q36 6 24 14T0 14Z'/%3E%3C/svg%3E") 0 0 / 48px 100% repeat-x;
-    mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 22' preserveAspectRatio='none'%3E%3Cpath d='M0 0H48V14Q36 6 24 14T0 14Z'/%3E%3C/svg%3E") 0 0 / 48px 100% repeat-x;
-}
+.top-bar { border-bottom: 1px solid var(--c-rule); }
+.top-bar-inner { display: flex; justify-content: flex-end; padding: 0 24px; }
+.top-bar-controls { display: flex; align-items: center; gap: 4px; margin-right: -10px; }
 
 /* ==================== Frame ==================== */
 html { scrollbar-gutter: stable; }
-.page {
+.page, .top-bar-inner {
     box-sizing: border-box;
-    min-height: calc(100svh - 22px);
+    width: 100%;
     max-width: 640px;
     margin-inline: auto;
+}
+.page {
+    flex: 1;
     padding: 16px 24px 24px;
     display: flex;
     flex-direction: column;
@@ -166,7 +159,6 @@ html { scrollbar-gutter: stable; }
 .site-nav { display: flex; align-items: center; gap: 12px; margin-left: -6px; }
 .site-nav a { display: flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 6px; font: 13px var(--font-mono); color: var(--c-fg-dim); }
 .site-nav a:hover, .site-nav a[aria-current] { color: var(--c-fg); }
-.header-controls { display: flex; align-items: center; gap: 4px; margin-right: -10px; }
 .footer-controls { display: none; }
 .switch { display: flex; }
 .switch a, .switch button {
@@ -194,7 +186,7 @@ html { scrollbar-gutter: stable; }
 /* ==================== Mobile: tab bar navigation ==================== */
 @media (max-width: 479px) {
     .site-header { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
-    .header-controls { display: none; }
+    .top-bar { display: none; }
     .footer-controls {
         display: flex;
         align-items: center;
@@ -360,9 +352,10 @@ html { scrollbar-gutter: stable; }
  * preview, then experience, stack and contact side by side.
  */
 @media (min-width: 1100px) {
-    .page { max-width: 1440px; padding: 32px 64px 28px; gap: 0; }
+    .page, .top-bar-inner { max-width: 1440px; }
+    .top-bar-inner { padding-inline: 64px; }
+    .page { padding: 32px 64px 28px; gap: 0; }
     .site-header { gap: 24px; align-items: baseline; }
-    .header-controls { margin: -12px -10px -12px 0; }
 
     .index {
         flex-grow: 1;

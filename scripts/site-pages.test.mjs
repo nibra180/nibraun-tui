@@ -32,7 +32,7 @@ for (const prefix of ["", "de/"]) {
       }
       assert.match(html, /<\/footer>\s*<div class="footer-controls">/);
       const footerControls = html.match(/<div class="footer-controls">[\s\S]*?<\/nav>/)[0];
-      const languagePath = html.match(/<div class="header-controls">[\s\S]*?<a href="([^"]+)"/)[1];
+      const languagePath = html.match(/<div class="top-bar-controls">[\s\S]*?<a href="([^"]+)"/)[1];
       assert.ok(footerControls.includes(`href="${languagePath}"`));
       const themeControls = html.includes('<dialog class="lightbox"') ? 3 : 2;
       assert.equal((html.match(/data-theme-choice="light"/g) ?? []).length, themeControls);
@@ -84,6 +84,35 @@ for (const prefix of ["", "de/"]) {
     assert.match(photos, /class="photo-project tone-green"/);
   });
 }
+
+test("all localized pages share a desktop utility bar and mobile footer controls", () => {
+  for (const locale of ["en", "de"]) {
+    const prefix = locale === "de" ? "de/" : "";
+    const files = [
+      `${prefix}index.html`,
+      `${prefix}work/index.html`,
+      `${prefix}photos/index.html`,
+      ...projects.map((project) => `${prefix}photos/${project.slug}/index.html`),
+      ...Object.values(LEGAL_ROUTES).map((routes) => routes[locale].slice(1) + "index.html"),
+      `${prefix}404.html`,
+    ];
+    for (const file of files) {
+      const html = read(file);
+      assert.equal((html.match(/class="top-bar"/g) ?? []).length, 1, file);
+      const topBar = html.match(/<div class="top-bar">[\s\S]*?(?=<!-- ==================== HEADER)/)[0];
+      const header = html.match(/<header class="site-header">[\s\S]*?<\/header>/)[0];
+      assert.match(topBar, /class="switch language-switch"/);
+      assert.match(topBar, /class="switch theme-switch"/);
+      assert.doesNotMatch(header, /language-switch|theme-switch/);
+      assert.match(html, /<\/footer>\s*<div class="footer-controls">/);
+    }
+  }
+  const css = read("src/tailwind.css");
+  assert.match(css, /\.top-bar\s*\{\s*border-bottom: 1px solid var\(--c-rule\);\s*\}/);
+  assert.match(css, /@media \(max-width: 479px\)\s*\{[^@]*?\.top-bar\s*\{ display: none; \}/);
+  assert.match(css, /body\s*\{[^}]*min-height: 100svh;/);
+  assert.match(css, /\.page\s*\{[^}]*flex: 1;/);
+});
 
 test("all back links reuse button styling while remaining navigation links", () => {
   for (const locale of ["en", "de"]) {

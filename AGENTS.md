@@ -49,7 +49,7 @@ Standard Englisch; deutsche Seiten liegen unter `/de/`.
 Farben ausschließlich aus den bestehenden `--c-*`-Tokens in `src/tailwind.css`.
 
 - Sechs Monokai-Akzente: Rot, Orange, Gelb, Grün, Blau und Violett
-- Topbar: abwechselnde Farbstreifen mit welliger Unterkante
+- Schlichte, nicht fixierte Topbar ab 480 px: Sprach-/Theme-Controls rechts am Inhaltsraster, dezente Trennlinie; Navigation darunter
 - Work: Projektindex mit Hover-/Fokus-Previews auf Desktop; mobile Projektkarten
 - Home: Große Work/Photos-Kacheln, auf Desktop nebeneinander, mobil untereinander; kein separates Hero-Foto und kein sichtbarer Intro-Text.
   Die Fotos-Kachel zeigt zufällig eines der Galerie-Titelbilder und verlinkt zur Fotoübersicht.
@@ -58,7 +58,7 @@ Farben ausschließlich aus den bestehenden `--c-*`-Tokens in `src/tailwind.css`.
   dezenter Zoom bei Hover/Fokus
 - Gemeinsame Außenbreite und Headerposition auf allen Seiten; stabiler Scrollbar-Platz
 - Unter 480 px: Sprach-/Theme-Controls in einer eigenen Zeile unter dem Footer, nicht im Header;
-  auf größeren Ansichten bleiben die Controls im Header. Gemeinsames Markup per Partial wiederverwenden.
+  auf größeren Ansichten stehen die Controls in der Topbar. Gemeinsames Markup per Partial wiederverwenden.
 - Mobil nutzen Fotokarten die volle Inhaltsbreite; Desktop-Karten bleiben kompakt
 - Akzentfarben erreichen nicht immer ausreichenden Kontrast für kleine Schrift;
   Fließtext und kleine Labels verwenden Vordergrundtokens

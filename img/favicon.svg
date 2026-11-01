@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- Top bar motif: Monokai Pro accent stripes with a wavy lower edge -->
+  <clipPath id="tile"><rect width="48" height="48" rx="11"/></clipPath>
+  <clipPath id="wave"><path d="M0 0H48V34Q44 26 40 34T32 34T24 34T16 34T8 34T0 34Z"/></clipPath>
+  <g clip-path="url(#tile)">
+    <rect width="48" height="48" fill="#353236"/>
+    <g clip-path="url(#wave)">
+      <rect width="8" height="48" fill="#ff6188"/>
+      <rect x="8" width="8" height="48" fill="#fc9867"/>
+      <rect x="16" width="8" height="48" fill="#ffd866"/>
+      <rect x="24" width="8" height="48" fill="#a9dc76"/>
+      <rect x="32" width="8" height="48" fill="#78dce8"/>
+      <rect x="40" width="8" height="48" fill="#ab9df2"/>
+    </g>
+  </g>
+</svg>
