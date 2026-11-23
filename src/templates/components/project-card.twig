@@ -1,0 +1,8 @@
+<li class="project-card {{ project.tone }}">
+  {% if project.screenshot %}
+  <a class="project-shot" href="{{ project.screenshot.full }}" target="_blank" rel="noopener noreferrer" data-project-dialog="{{ project.id }}" aria-label="{{ t(project.screenshots|length > 1 ? 'work.viewScreenshots' : 'work.viewScreenshot') }}: {{ project.name }}">{% include 'cover.twig' %}</a>
+  {% else %}
+  {% include 'cover.twig' %}
+  {% endif %}
+  {% include 'project-info.twig' with {inDialog: false} %}
+</li>

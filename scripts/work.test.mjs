@@ -30,17 +30,9 @@ class Element {
 function fixture({ supported = true, screens = 0 } = {}) {
   const root = new Element();
   root.dataset = {};
-  const rows = Array.from({ length: 3 }, (_, index) => {
-    const row = new Element(...(index === 1 ? ["is-active"] : []));
-    row.dataset = { projectDialog: `project-${index}` };
-    row.closest = () => row;
-    row.matches = () => true;
-    return row;
-  });
-  const panels = rows.map((_, index) => new Element(...(index === 1 ? [] : ["is-inactive"])));
-  const dialogs = rows.map((row) => {
+  const dialogs = Array.from({ length: 3 }, (_, index) => {
     const dialog = new Element();
-    dialog.id = row.dataset.projectDialog;
+    dialog.id = `project-${index}`;
     dialog.closeButton = new Element();
     dialog.querySelector = (selector) => selector === ".project-dialog-close" ? dialog.closeButton : null;
     if (screens) {
@@ -62,41 +54,42 @@ function fixture({ supported = true, screens = 0 } = {}) {
     dialog.close = () => { dialog.open = false; dialog.dispatch("close"); };
     return dialog;
   });
-  const list = new Element();
-  list.querySelectorAll = () => rows;
+  const openers = dialogs.map((dialog) => {
+    const opener = new Element();
+    opener.dataset = { projectDialog: dialog.id };
+    return opener;
+  });
   const document = {
-    getElementById: (id) => id === "projectList" ? list : dialogs.find((dialog) => dialog.id === id),
-    querySelectorAll: () => panels,
+    getElementById: (id) => dialogs.find((dialog) => dialog.id === id),
+    querySelectorAll: (selector) => selector === ".project-dialog" ? dialogs : openers,
     addEventListener() {},
   };
   script.runInNewContext({ document, root });
-  return { root, rows, panels, dialogs, list };
+  return { root, dialogs, openers };
 }
 
-test("project clicks open the matching dialog while modified clicks and unsupported browsers retain external links", () => {
+test("screenshot links open the dialog unless modified or unsupported", () => {
   const f = fixture();
-  const row = f.rows[2];
+  const opener = f.openers[2];
   for (const modified of [{ ctrlKey: true }, { metaKey: true }, { shiftKey: true }, { altKey: true }, { button: 1 }]) {
-    assert.ok(!f.list.dispatch("click", { target: row, ...modified }).defaultPrevented);
+    assert.ok(!opener.dispatch("click", modified).defaultPrevented);
     assert.ok(!f.dialogs[2].open);
   }
-  assert.ok(f.list.dispatch("click", { target: row }).defaultPrevented);
+  assert.ok(opener.dispatch("click").defaultPrevented);
   assert.equal(f.dialogs[2].open, true);
-  assert.equal(row.attributes["aria-haspopup"], "dialog");
-  assert.equal(row.attributes["aria-controls"], f.dialogs[2].id);
+  assert.equal(opener.attributes["aria-haspopup"], "dialog");
+  assert.equal(opener.attributes["aria-controls"], f.dialogs[2].id);
   assert.ok(f.dialogs[2].closeButton.focusOptions.preventScroll);
   assert.ok(f.root.classes.has("project-dialog-open"));
-  assert.ok(f.rows[2].classes.has("is-active"));
-  assert.ok(!f.panels[2].classes.has("is-inactive"));
   const unsupported = fixture({ supported: false });
-  assert.ok(!unsupported.list.dispatch("click", { target: unsupported.rows[0] }).defaultPrevented);
-  assert.equal(unsupported.rows[0].attributes["aria-haspopup"], undefined);
+  assert.ok(!unsupported.openers[0].dispatch("click").defaultPrevented);
+  assert.equal(unsupported.openers[0].attributes["aria-haspopup"], undefined);
 });
 
 test("project dialog dismissal restores focus and scrolling; dragging onto the backdrop keeps the dialog open", () => {
   const f = fixture();
   const dialog = f.dialogs[1];
-  f.list.dispatch("click", { target: f.rows[1] });
+  f.openers[1].dispatch("click");
   dialog.dispatch("pointerdown", { target: dialog.closeButton });
   dialog.dispatch("click");
   assert.equal(dialog.open, true);
@@ -104,33 +97,11 @@ test("project dialog dismissal restores focus and scrolling; dragging onto the b
   dialog.dispatch("click");
   assert.equal(dialog.open, false);
   assert.ok(!f.root.classes.has("project-dialog-open"));
-  assert.equal(f.rows[1].focusOptions.preventScroll, true);
-  f.list.dispatch("click", { target: f.rows[1] });
+  assert.equal(f.openers[1].focusOptions.preventScroll, true);
+  f.openers[1].dispatch("click");
   dialog.closeButton.dispatch("click");
   assert.equal(dialog.open, false);
   assert.ok(!f.root.classes.has("project-dialog-open"));
-});
-
-test("preview selection starts at the featured project and still selects the first project", () => {
-  const f = fixture();
-  f.list.dispatch("pointerover", { target: f.rows[0], pointerType: "touch" });
-  assert.ok(f.rows[1].classes.has("is-active"));
-  f.list.dispatch("pointerover", { target: f.rows[0], pointerType: "mouse" });
-  assert.ok(f.rows[0].classes.has("is-active"));
-  assert.ok(f.panels[1].classes.has("is-inactive"));
-  f.list.dispatch("focusin", { target: f.rows[2] });
-  assert.ok(f.rows[2].classes.has("is-active"));
-  assert.ok(!f.panels[2].classes.has("is-inactive"));
-});
-
-test("touch focus keeps the card in place until its click opens the dialog", () => {
-  const f = fixture();
-  f.rows[0].matches = () => false;
-  f.list.dispatch("focusin", { target: f.rows[0] });
-  assert.ok(f.rows[1].classes.has("is-active"));
-  f.list.dispatch("click", { target: f.rows[0] });
-  assert.ok(f.rows[0].classes.has("is-active"));
-  assert.equal(f.dialogs[0].open, true);
 });
 
 test("project screenshots navigate within their bounds and update the caption, count and full-image link", () => {
@@ -163,10 +134,10 @@ test("project screenshots navigate within their bounds and update the caption, c
 test("closing a project resets its screenshots to the lead image", () => {
   const f = fixture({ screens: 3 });
   const dialog = f.dialogs[0];
-  f.list.dispatch("click", { target: f.rows[0] });
+  f.openers[0].dispatch("click");
   dialog.screens.next.dispatch("click");
   dialog.closeButton.dispatch("click");
-  f.list.dispatch("click", { target: f.rows[0] });
+  f.openers[0].dispatch("click");
   assert.equal(dialog.screens.count.textContent, "1 / 3");
   assert.equal(dialog.screens.slides[0].hidden, false);
   assert.equal(dialog.screens.fullImageLink.href, "/img/screen-0.png");

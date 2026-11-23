@@ -30,11 +30,8 @@ for (const prefix of ["", "de/"]) {
       for (const path of [`/${prefix}`, `/${prefix}work/`, `/${prefix}photos/`]) {
         assert.ok(nav.includes(`href="${path}"`), `Missing navigation link: ${path}`);
       }
-      assert.match(html, /<\/footer>\s*<div class="footer-controls">/);
-      const footerControls = html.match(/<div class="footer-controls">[\s\S]*?<\/nav>/)[0];
-      const languagePath = html.match(/<div class="top-bar-controls">[\s\S]*?<a href="([^"]+)"/)[1];
-      assert.ok(footerControls.includes(`href="${languagePath}"`));
-      const themeControls = html.includes('<dialog class="lightbox"') ? 3 : 2;
+      assert.doesNotMatch(html, /footer-controls|top-bar/);
+      const themeControls = html.includes('<dialog class="lightbox"') ? 2 : 1;
       assert.equal((html.match(/data-theme-choice="light"/g) ?? []).length, themeControls);
       assert.equal((html.match(/data-theme-choice="dark"/g) ?? []).length, themeControls);
       assert.doesNotMatch(html, /\{\{/);
@@ -76,16 +73,16 @@ for (const prefix of ["", "de/"]) {
     assert.match(work, /id="projectList"/);
     assert.doesNotMatch(work, /class="photo-teaser"/);
     assert.doesNotMatch(work, /class="row-year"/);
-    assert.match(work, /class="preview-panel/);
+    assert.match(work, /class="project-card /);
     assert.match(work, new RegExp(`href="/${prefix}work/" aria-current="page"`));
     assert.match(work, new RegExp(`rel="canonical" href="https://nibraun.de/${prefix}work/"`));
     assert.match(work, prefix === "" ? /href="\/de\/work\/" hreflang="de"/ : /href="\/work\/" hreflang="en"/);
-    assert.equal((work.match(/<a[^>]+hreflang=/g) || []).length, 2);
+    assert.equal((work.match(/<a[^>]+hreflang=/g) || []).length, 1);
     assert.match(photos, /class="photo-project tone-green"/);
   });
 }
 
-test("all localized pages share a desktop utility bar and mobile footer controls", () => {
+test("all localized pages share one sticky header with navigation and controls", () => {
   for (const locale of ["en", "de"]) {
     const prefix = locale === "de" ? "de/" : "";
     const files = [
@@ -98,18 +95,16 @@ test("all localized pages share a desktop utility bar and mobile footer controls
     ];
     for (const file of files) {
       const html = read(file);
-      assert.equal((html.match(/class="top-bar"/g) ?? []).length, 1, file);
-      const topBar = html.match(/<div class="top-bar">[\s\S]*?(?=<!-- ==================== HEADER)/)[0];
+      assert.doesNotMatch(html, /footer-controls|top-bar/, file);
       const header = html.match(/<header class="site-header">[\s\S]*?<\/header>/)[0];
-      assert.match(topBar, /class="switch language-switch"/);
-      assert.match(topBar, /class="switch theme-switch"/);
-      assert.doesNotMatch(header, /language-switch|theme-switch/);
-      assert.match(html, /<\/footer>\s*<div class="footer-controls">/);
+      assert.match(header, /class="site-nav"/);
+      assert.equal((header.match(/class="switch language-switch"/g) ?? []).length, 1, file);
+      assert.equal((header.match(/class="switch theme-switch"/g) ?? []).length, 1, file);
+      assert.match(html, /<\/header>\s*<div class="page/, file);
     }
   }
   const css = read("src/tailwind.css");
-  assert.match(css, /\.top-bar\s*\{\s*border-bottom: 1px solid var\(--c-rule\);\s*\}/);
-  assert.match(css, /@media \(max-width: 479px\)\s*\{[^@]*?\.top-bar\s*\{ display: none; \}/);
+  assert.match(css, /\.site-header\s*\{[^}]*position: sticky;[^}]*border-bottom: 1px solid var\(--c-rule\);[^}]*\}/);
   assert.match(css, /body\s*\{[^}]*min-height: 100svh;/);
   assert.match(css, /\.page\s*\{[^}]*flex: 1;/);
 });
@@ -145,8 +140,7 @@ for (const locale of ["en", "de"]) {
       assert.ok(html.includes(`rel="canonical" href="https://nibraun.de${routes[locale]}"`));
       const targetLocale = locale === "en" ? "de" : "en";
       assert.ok(html.includes(`href="${routes[targetLocale]}" hreflang="${targetLocale}"`));
-      assert.equal((html.match(/<a[^>]+hreflang=/g) || []).length, 2);
-      assert.match(html, /<\/footer>\s*<div class="footer-controls">/);
+      assert.equal((html.match(/<a[^>]+hreflang=/g) || []).length, 1);
       assert.doesNotMatch(html, /\{\{|\{%|api\.github\.com|github-project-meta\.js/);
       if (page === "privacy") {
         assert.ok(html.includes(legal.hosting.name));

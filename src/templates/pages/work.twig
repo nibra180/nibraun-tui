@@ -9,12 +9,9 @@
   <section class="projects" id="work" aria-labelledby="workTitle">
     <h2 class="label projects-title" id="workTitle">{{ t('work.title') }}</h2>
     <ol class="project-list" id="projectList">
-      {% for project in projects %}{% include '../components/project-row.twig' with {active: loop.index0 == activeProjectIndex} %}{% endfor %}
+      {% for project in projects %}{% include '../components/project-card.twig' %}{% endfor %}
     </ol>
   </section>
-  <aside class="preview">
-    {% for project in projects %}{% include '../components/project-preview.twig' with {active: loop.index0 == activeProjectIndex} %}{% endfor %}
-  </aside>
 
   <!-- ==================== EXPERIENCE ==================== -->
   <section class="block experience" aria-labelledby="pathTitle">
@@ -48,8 +45,8 @@
   </section>
 </main>
 
-<!-- ==================== PROJECT DETAILS ==================== -->
-{% for project in projects %}{% include '../components/project-dialog.twig' %}{% endfor %}
+<!-- ==================== PROJECT SCREENSHOTS ==================== -->
+{% for project in projects %}{% if project.screenshots|length %}{% include '../components/project-dialog.twig' %}{% endif %}{% endfor %}
 {% endblock %}
 
 {% block scripts %}{% include '../partials/work-script.twig' %}{% endblock %}

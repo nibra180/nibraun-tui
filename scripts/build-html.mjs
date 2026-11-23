@@ -142,7 +142,6 @@ function renderPage(locale, page, galleries) {
       picture: renderTemplate("components/picture.twig", { picture }),
     }))),
     projects: displayProjects,
-    activeProjectIndex: Math.max(0, displayProjects.findIndex((project) => project.featured)),
     // Non-breaking spaces keep each technology name together without raw HTML.
     stack: stack.map((group) => ({ ...group, labels: group.items.map((item) => itemLabel(item, t).replaceAll(" ", "\u00a0")) })),
     footerWarikoda: page === "work", year,

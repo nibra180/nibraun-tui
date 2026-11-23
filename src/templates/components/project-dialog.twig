@@ -4,11 +4,7 @@
       <span class="mono">{{ project.kind }}</span>
       <button class="project-dialog-close" type="button" aria-label="{{ t('work.closeProject') }}" autofocus><span aria-hidden="true">×</span></button>
     </div>
-    {% if project.screenshots|length %}
-      {% include 'project-screens.twig' %}
-    {% else %}
-      {% include 'cover.twig' %}
-    {% endif %}
+    {% include 'project-screens.twig' %}
     {% include 'project-info.twig' with {inDialog: true} %}
   </div>
 </dialog>

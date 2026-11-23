@@ -48,7 +48,7 @@ image. Reopening the dialog starts at the diff view.
 - All content, JSON-LD (`ProfilePage`, `Person`, project list), `sitemap.xml`, `robots.txt` and `llms.txt` ship as static files, so crawlers without JavaScript see the full page
 - Monokai Pro and Monokai Pro Light Sun themes, switchable and stored in `localStorage`
 - Text selection with a tinted ground and a wavy underline; each new selection takes the next accent color, project rows keep their own
-- Plain, non-sticky top bar with right-aligned language/theme controls and a subtle divider; below 480 px the bar is hidden and the controls remain below the footer
+- One plain, sticky header bar with the navigation on the left, the EN/DE language toggle and theme control on the right and a subtle divider; below 480 px the navigation labels sit under their icons so the bar stays on one line
 - Visible keyboard focus, 44 px touch targets on mobile, reduced-motion support
 - Static deployment and vanilla JavaScript, no browser runtime dependencies; browser logic handles the theme, Home's random Photos thumbnail and Work previews
 

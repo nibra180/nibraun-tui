@@ -1,4 +1,5 @@
 <header class="site-header">
+  <div class="site-header-inner">
   <nav class="site-nav" aria-label="{{ t('nav.menu') }}">
     <a class="tone-purple" href="{{ homePath }}"{% if activePage == 'home' %} aria-current="page"{% endif %}>
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.7 2.7a2 2 0 0 1 2.6 0l8 6.8a1.2 1.2 0 0 1-.8 2.1H20V19a2 2 0 0 1-2 2h-4v-6a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v6H6a2 2 0 0 1-2-2v-7.4h-.5a1.2 1.2 0 0 1-.8-2.1Z"/></svg>
@@ -13,5 +14,8 @@
       <span>{{ t('nav.photos') }}</span>
     </a>
   </nav>
-  <div class="header-divider" aria-hidden="true"></div>
+  <div class="header-controls">
+    {% include 'language-theme-controls.twig' %}
+  </div>
+  </div>
 </header>

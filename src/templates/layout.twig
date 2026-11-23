@@ -47,11 +47,9 @@
   </head>
   <body>
     <a class="skip-link" href="#{{ mainId }}">{{ skipLabel }}</a>
-    <!-- ==================== TOP BAR ==================== -->
-    {% include 'partials/top-bar.twig' %}
+    <!-- ==================== HEADER ==================== -->
+    {% include 'partials/header.twig' %}
     <div class="page {{ pageClass|default('') }}">
-      <!-- ==================== HEADER ==================== -->
-      {% include 'partials/header.twig' %}
       {% block content %}{% endblock %}
       <!-- ==================== FOOTER ==================== -->
       {% include 'partials/footer.twig' %}

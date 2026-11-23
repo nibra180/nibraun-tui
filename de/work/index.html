@@ -48,27 +48,9 @@
         <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://nibraun.de/de/work/#page","url":"https://nibraun.de/de/work/","name":"Niklas Braun — Full-Stack Developer","description":"Niklas Braun ist Full-Stack Developer mit 7+ Jahren Erfahrung in Shopware 6, Flutter, Vue.js, TypeScript, PHP/Symfony und individuellen E-Commerce-Lösungen.","inLanguage":"de","mainEntity":{"@id":"https://nibraun.de/#person"}},{"@type":"Person","@id":"https://nibraun.de/#person","name":"Niklas Braun","url":"https://nibraun.de/","jobTitle":"Full-Stack-Entwickler","description":"Ich bin Full-Stack Developer mit Fokus auf Shopware 6. Ich entwickle Plugins, Themes und Schnittstellen, derzeit bei Sharpness Solutions. In meiner Freizeit arbeite ich an mobilen Apps und Open-Source-Projekten. Hier ist eine Auswahl meiner Projekte:","worksFor":{"@type":"Organization","name":"Sharpness Solutions GmbH","url":"https://sharpness.de"},"memberOf":{"@type":"Organization","name":"WariKoda","url":"https://github.com/WariKoda"},"address":{"@type":"PostalAddress","addressLocality":"Oldenburg","addressRegion":"Niedersachsen","addressCountry":"DE"},"knowsAbout":["Shopware 6","PHP","Symfony","Twig","Vue.js","TypeScript","TYPO3","Flutter","Dart","Riverpod","Drift (SQLite)","Supabase","Kotlin","Go","Rust","Node.js","Pi","Claude Code","Codex","Herdr","Docker Compose","DDEV","Neovim","Zed","PhpStorm","Git"],"sameAs":["https://github.com/nibra180","https://www.instagram.com/nibraun_/"]},{"@type":"ItemList","@id":"https://nibraun.de/de/work/#projects","name":"Projekte","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/WariKoda/drift","programmingLanguage":"Go","name":"Drift","description":"TUI zum Browsen, Vergleichen und Synchronisieren von Dateien mit Remote-Hosts via SFTP/SSH und FTP, inklusive Diff-Ansicht und Sync-Richtung pro Datei.","url":"https://drift.warikoda.de","dateCreated":"2026","author":{"@id":"https://nibraun.de/#person"}}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/WariKoda/WakoPluginAdminToolbar","programmingLanguage":"PHP","name":"Admin Toolbar","description":"Shopware 6 Plugin, das im Storefront eine Admin-Toolbar einblendet — ähnlich wie bei WordPress.","url":"https://github.com/WariKoda/WakoPluginAdminToolbar","dateCreated":"2026","author":{"@id":"https://nibraun.de/#person"}}},{"@type":"ListItem","position":3,"item":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/nibra180/sippy","programmingLanguage":"Rust","name":"Sippy","description":"SIP-Softphone für den Linux-Desktop mit Rust und GPUI, entwickelt für Omarchy auf Hyprland. Steuert baresip über D-Bus und bietet Kontakte, Anrufverlauf und Audioeinstellungen.","url":"https://github.com/nibra180/sippy","dateCreated":"2026","author":{"@id":"https://nibraun.de/#person"}}}]}]}</script>      </head>
   <body>
     <a class="skip-link" href="#work">Zu den Projekten</a>
-    <!-- ==================== TOP BAR ==================== -->
-    <div class="top-bar">
-  <div class="top-bar-inner">
-    <div class="top-bar-controls">
-      <nav class="switch language-switch" aria-label="Sprache wählen">
-    <a href="/work/" hreflang="en" lang="de" aria-label="Sprache wählen: EN">DE</a>
-  </nav>
-<div class="switch theme-switch" role="group" aria-label="Theme wählen">
-  <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Monokai Pro Light Sun">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-  </button>
-  <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Monokai Pro (dunkel)">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
-  </button>
-</div>
-    </div>
-  </div>
-</div>
-    <div class="page ">
-      <!-- ==================== HEADER ==================== -->
-      <header class="site-header">
+    <!-- ==================== HEADER ==================== -->
+    <header class="site-header">
+  <div class="site-header-inner">
   <nav class="site-nav" aria-label="Hauptmenü">
     <a class="tone-purple" href="/de/">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.7 2.7a2 2 0 0 1 2.6 0l8 6.8a1.2 1.2 0 0 1-.8 2.1H20V19a2 2 0 0 1-2 2h-4v-6a1 1 0 0 0-1-1h-2a1 1 0 0 0-1 1v6H6a2 2 0 0 1-2-2v-7.4h-.5a1.2 1.2 0 0 1-.8-2.1Z"/></svg>
@@ -83,8 +65,23 @@
       <span>Fotos</span>
     </a>
   </nav>
-  <div class="header-divider" aria-hidden="true"></div>
+  <div class="header-controls">
+    <nav class="switch language-switch" aria-label="Sprache wählen">
+    <a href="/work/" hreflang="en" lang="en" aria-label="English">EN</a>
+  <span aria-current="true">DE</span>
+  </nav>
+<div class="switch theme-switch" role="group" aria-label="Theme wählen">
+  <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Monokai Pro Light Sun">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+  </button>
+  <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Monokai Pro (dunkel)">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
+  </button>
+</div>
+  </div>
+  </div>
 </header>
+    <div class="page ">
       <main class="index">
   <!-- ==================== INTRO ==================== -->
   <h1 class="lead"><span class="sr-only">Niklas Braun. </span>Ich bin Full-Stack Developer mit Fokus auf Shopware 6. Ich entwickle Plugins, Themes und Schnittstellen, derzeit bei <a href="https://sharpness.de" target="_blank" rel="noopener noreferrer">Sharpness Solutions</a>. In meiner Freizeit arbeite ich an mobilen Apps und Open-Source-Projekten. Hier ist eine Auswahl meiner Projekte:</h1>
@@ -93,63 +90,31 @@
   <section class="projects" id="work" aria-labelledby="workTitle">
     <h2 class="label projects-title" id="workTitle">Projekte</h2>
     <ol class="project-list" id="projectList">
-      <li>
-  <a class="project-row tone-red is-active" href="https://drift.warikoda.de" target="_blank" rel="noopener noreferrer" data-project-dialog="project-0">
-    <span class="cover cover-screenshot">
-  <img src="/img/projects/drift-diff-1280.webp" srcset="/img/projects/drift-diff-640.webp 640w, /img/projects/drift-diff-1280.webp 1280w, /img/projects/drift-diff-1920.webp 1920w" sizes="(min-width: 1440px) 867px, (min-width: 1100px) calc((100vw - 140px) * 2 / 3), (min-width: 640px) 592px, calc(100vw - 48px)" width="2736" height="1596" alt="Drifts Diff-Ansicht mit Dateiliste, Sync-Richtungen und farbig markierten Änderungen in einer PHP-Datei." loading="eager" fetchpriority="high" decoding="async" />
+      <li class="project-card tone-red">
+    <a class="project-shot" href="/img/projects/drift-diff.png" target="_blank" rel="noopener noreferrer" data-project-dialog="project-0" aria-label="Screenshots ansehen: Drift"><span class="cover cover-screenshot">
+  <img src="/img/projects/drift-diff-1280.webp" srcset="/img/projects/drift-diff-640.webp 640w, /img/projects/drift-diff-1280.webp 1280w, /img/projects/drift-diff-1920.webp 1920w" sizes="(min-width: 1440px) 533px, (min-width: 1100px) calc((100vw - 128px) * 5 / 12 - 14px), (min-width: 640px) 592px, calc(100vw - 48px)" width="2736" height="1596" alt="Drifts Diff-Ansicht mit Dateiliste, Sync-Richtungen und farbig markierten Änderungen in einer PHP-Datei." loading="eager" fetchpriority="high" decoding="async" />
 </span>
-    <span class="row-name">Drift</span>
-    <span class="row-kind">Go · TUI</span>
-    <svg class="row-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-    <span class="row-desc">TUI zum Browsen, Vergleichen und Synchronisieren von Dateien mit Remote-Hosts via SFTP/SSH und FTP, inklusive Diff-Ansicht und Sync-Richtung pro Datei.</span>
-  </a>
-  <a class="screenshot-link" href="/img/projects/drift-diff.png" target="_blank" rel="noopener noreferrer">Screenshot vergrößern<span class="sr-only">: Drift</span> <span aria-hidden="true">↗</span></a>
-</li>
-<li>
-  <a class="project-row tone-orange" href="https://github.com/WariKoda/WakoPluginAdminToolbar" target="_blank" rel="noopener noreferrer" data-project-dialog="project-1">
-    <span class="cover cover-placeholder cover-toolbar" aria-hidden="true"></span>
-    <span class="row-name">Admin Toolbar</span>
-    <span class="row-kind">Shopware 6</span>
-    <svg class="row-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-    <span class="row-desc">Shopware 6 Plugin, das im Storefront eine Admin-Toolbar einblendet — ähnlich wie bei WordPress.</span>
-  </a>
-  </li>
-<li>
-  <a class="project-row tone-yellow" href="https://github.com/nibra180/sippy" target="_blank" rel="noopener noreferrer" data-project-dialog="project-2">
-    <span class="cover cover-placeholder cover-sippy" aria-hidden="true"></span>
-    <span class="row-name">Sippy</span>
-    <span class="row-kind">Rust · GPUI</span>
-    <svg class="row-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7"/></svg>
-    <span class="row-desc">SIP-Softphone für den Linux-Desktop mit Rust und GPUI, entwickelt für Omarchy auf Hyprland. Steuert baresip über D-Bus und bietet Kontakte, Anrufverlauf und Audioeinstellungen.</span>
-  </a>
-  </li>
-    </ol>
-  </section>
-  <aside class="preview">
-    <div class="preview-panel tone-red">
-  <span class="cover cover-screenshot">
-  <img src="/img/projects/drift-diff-1280.webp" srcset="/img/projects/drift-diff-640.webp 640w, /img/projects/drift-diff-1280.webp 1280w, /img/projects/drift-diff-1920.webp 1920w" sizes="(min-width: 1440px) 867px, (min-width: 1100px) calc((100vw - 140px) * 2 / 3), (min-width: 640px) 592px, calc(100vw - 48px)" width="2736" height="1596" alt="Drifts Diff-Ansicht mit Dateiliste, Sync-Richtungen und farbig markierten Änderungen in einer PHP-Datei." loading="eager" fetchpriority="high" decoding="async" />
-</span>
-  <div class="preview-caption">
+</a>
+    <div class="preview-caption">
   <div class="preview-copy">
-    <h2 class="preview-title"><span>Drift</span><span class="mono">2026</span></h2>
-    <p class="preview-desc">TUI zum Browsen, Vergleichen und Synchronisieren von Dateien mit Remote-Hosts via SFTP/SSH und FTP, inklusive Diff-Ansicht und Sync-Richtung pro Datei.</p>
+        <h3 class="preview-title"><a href="https://drift.warikoda.de" target="_blank" rel="noopener noreferrer">Drift</a><span class="mono">2026</span></h3>
+        <p class="preview-desc">TUI zum Browsen, Vergleichen und Synchronisieren von Dateien mit Remote-Hosts via SFTP/SSH und FTP, inklusive Diff-Ansicht und Sync-Richtung pro Datei.</p>
   </div>
   <div class="preview-meta">
     <span class="mono">Go · TUI · SFTP / SSH · FTP</span>
     <div class="preview-links">
       <a class="preview-link" href="https://drift.warikoda.de" target="_blank" rel="noopener noreferrer">Website ansehen <span aria-hidden="true">↗</span></a>      <a class="preview-link" href="https://github.com/WariKoda/drift" target="_blank" rel="noopener noreferrer">Auf GitHub ansehen <span aria-hidden="true">↗</span></a>
-            <a class="screenshot-link" href="/img/projects/drift-diff.png" target="_blank" rel="noopener noreferrer">Screenshot vergrößern<span class="sr-only">: Drift</span> <span aria-hidden="true">↗</span></a>
+            <a class="screenshot-link" href="/img/projects/drift-diff.png" target="_blank" rel="noopener noreferrer" data-project-dialog="project-0">Screenshots ansehen<span class="sr-only">: Drift</span></a>
     </div>
   </div>
 </div>
-</div>
-<div class="preview-panel tone-orange is-inactive">
-  <span class="cover cover-placeholder cover-toolbar" aria-hidden="true"></span>
-  <div class="preview-caption">
+</li>
+<li class="project-card tone-orange">
+    <span class="cover cover-placeholder cover-toolbar" aria-hidden="true"></span>
+    <div class="preview-caption">
   <div class="preview-copy">
-    <h2 class="preview-title"><span>Admin Toolbar</span><span class="mono">2026</span></h2>
-    <p class="preview-desc">Shopware 6 Plugin, das im Storefront eine Admin-Toolbar einblendet — ähnlich wie bei WordPress.</p>
+        <h3 class="preview-title"><a href="https://github.com/WariKoda/WakoPluginAdminToolbar" target="_blank" rel="noopener noreferrer">Admin Toolbar</a><span class="mono">2026</span></h3>
+        <p class="preview-desc">Shopware 6 Plugin, das im Storefront eine Admin-Toolbar einblendet — ähnlich wie bei WordPress.</p>
   </div>
   <div class="preview-meta">
     <span class="mono">Shopware 6 · PHP · Twig · JavaScript</span>
@@ -158,13 +123,13 @@
                 </div>
   </div>
 </div>
-</div>
-<div class="preview-panel tone-yellow is-inactive">
-  <span class="cover cover-placeholder cover-sippy" aria-hidden="true"></span>
-  <div class="preview-caption">
+</li>
+<li class="project-card tone-yellow">
+    <span class="cover cover-placeholder cover-sippy" aria-hidden="true"></span>
+    <div class="preview-caption">
   <div class="preview-copy">
-    <h2 class="preview-title"><span>Sippy</span><span class="mono">2026</span></h2>
-    <p class="preview-desc">SIP-Softphone für den Linux-Desktop mit Rust und GPUI, entwickelt für Omarchy auf Hyprland. Steuert baresip über D-Bus und bietet Kontakte, Anrufverlauf und Audioeinstellungen.</p>
+        <h3 class="preview-title"><a href="https://github.com/nibra180/sippy" target="_blank" rel="noopener noreferrer">Sippy</a><span class="mono">2026</span></h3>
+        <p class="preview-desc">SIP-Softphone für den Linux-Desktop mit Rust und GPUI, entwickelt für Omarchy auf Hyprland. Steuert baresip über D-Bus und bietet Kontakte, Anrufverlauf und Audioeinstellungen.</p>
   </div>
   <div class="preview-meta">
     <span class="mono">Rust · GPUI · baresip · D-Bus</span>
@@ -173,8 +138,9 @@
                 </div>
   </div>
 </div>
-</div>
-  </aside>
+</li>
+    </ol>
+  </section>
 
   <!-- ==================== EXPERIENCE ==================== -->
   <section class="block experience" aria-labelledby="pathTitle">
@@ -210,14 +176,14 @@
   </section>
 </main>
 
-<!-- ==================== PROJECT DETAILS ==================== -->
+<!-- ==================== PROJECT SCREENSHOTS ==================== -->
 <dialog class="project-dialog tone-red" id="project-0" aria-labelledby="project-0-title">
   <div class="project-dialog-shell">
     <div class="project-dialog-header">
       <span class="mono">Go · TUI</span>
       <button class="project-dialog-close" type="button" aria-label="Projektdetails schließen" autofocus><span aria-hidden="true">×</span></button>
     </div>
-          <div class="project-screens">
+    <div class="project-screens">
   <div class="project-screens-stage">
         <div class="project-slide" data-full-image="/img/projects/drift-diff.png" data-caption="Diff-Ansicht">
       <span class="cover cover-screenshot">
@@ -244,10 +210,10 @@
     <button class="project-screens-next" type="button" aria-label="Nächster Screenshot"><span aria-hidden="true">→</span></button>
   </div>
   </div>
-        <div class="preview-caption">
+    <div class="preview-caption">
   <div class="preview-copy">
-    <h2 class="preview-title" id="project-0-title"><span>Drift</span><span class="mono">2026</span></h2>
-    <p class="preview-desc">TUI zum Browsen, Vergleichen und Synchronisieren von Dateien mit Remote-Hosts via SFTP/SSH und FTP, inklusive Diff-Ansicht und Sync-Richtung pro Datei.</p>
+        <h2 class="preview-title" id="project-0-title"><span>Drift</span><span class="mono">2026</span></h2>
+        <p class="preview-desc">TUI zum Browsen, Vergleichen und Synchronisieren von Dateien mit Remote-Hosts via SFTP/SSH und FTP, inklusive Diff-Ansicht und Sync-Richtung pro Datei.</p>
   </div>
   <div class="preview-meta">
     <span class="mono">Go · TUI · SFTP / SSH · FTP</span>
@@ -255,48 +221,6 @@
       <a class="preview-link" href="https://drift.warikoda.de" target="_blank" rel="noopener noreferrer">Website ansehen <span aria-hidden="true">↗</span></a>      <a class="preview-link" href="https://github.com/WariKoda/drift" target="_blank" rel="noopener noreferrer">Auf GitHub ansehen <span aria-hidden="true">↗</span></a>
               <a class="preview-link" href="https://github.com/WariKoda/drift#readme" target="_blank" rel="noopener noreferrer">Dokumentation <span aria-hidden="true">↗</span></a><a class="preview-link" href="https://github.com/WariKoda/drift/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>            <a class="screenshot-link" href="/img/projects/drift-diff.png" target="_blank" rel="noopener noreferrer">Screenshot vergrößern<span class="sr-only">: Drift</span> <span aria-hidden="true">↗</span></a>
     </div>
-  </div>
-</div>
-  </div>
-</dialog>
-<dialog class="project-dialog tone-orange" id="project-1" aria-labelledby="project-1-title">
-  <div class="project-dialog-shell">
-    <div class="project-dialog-header">
-      <span class="mono">Shopware 6</span>
-      <button class="project-dialog-close" type="button" aria-label="Projektdetails schließen" autofocus><span aria-hidden="true">×</span></button>
-    </div>
-          <span class="cover cover-placeholder cover-toolbar" aria-hidden="true"></span>
-        <div class="preview-caption">
-  <div class="preview-copy">
-    <h2 class="preview-title" id="project-1-title"><span>Admin Toolbar</span><span class="mono">2026</span></h2>
-    <p class="preview-desc">Shopware 6 Plugin, das im Storefront eine Admin-Toolbar einblendet — ähnlich wie bei WordPress.</p>
-  </div>
-  <div class="preview-meta">
-    <span class="mono">Shopware 6 · PHP · Twig · JavaScript</span>
-    <div class="preview-links">
-            <a class="preview-link" href="https://github.com/WariKoda/WakoPluginAdminToolbar" target="_blank" rel="noopener noreferrer">Auf GitHub ansehen <span aria-hidden="true">↗</span></a>
-              <a class="preview-link" href="https://github.com/WariKoda/WakoPluginAdminToolbar#readme" target="_blank" rel="noopener noreferrer">Dokumentation <span aria-hidden="true">↗</span></a><a class="preview-link" href="https://github.com/WariKoda/WakoPluginAdminToolbar/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>                </div>
-  </div>
-</div>
-  </div>
-</dialog>
-<dialog class="project-dialog tone-yellow" id="project-2" aria-labelledby="project-2-title">
-  <div class="project-dialog-shell">
-    <div class="project-dialog-header">
-      <span class="mono">Rust · GPUI</span>
-      <button class="project-dialog-close" type="button" aria-label="Projektdetails schließen" autofocus><span aria-hidden="true">×</span></button>
-    </div>
-          <span class="cover cover-placeholder cover-sippy" aria-hidden="true"></span>
-        <div class="preview-caption">
-  <div class="preview-copy">
-    <h2 class="preview-title" id="project-2-title"><span>Sippy</span><span class="mono">2026</span></h2>
-    <p class="preview-desc">SIP-Softphone für den Linux-Desktop mit Rust und GPUI, entwickelt für Omarchy auf Hyprland. Steuert baresip über D-Bus und bietet Kontakte, Anrufverlauf und Audioeinstellungen.</p>
-  </div>
-  <div class="preview-meta">
-    <span class="mono">Rust · GPUI · baresip · D-Bus</span>
-    <div class="preview-links">
-            <a class="preview-link" href="https://github.com/nibra180/sippy" target="_blank" rel="noopener noreferrer">Auf GitHub ansehen <span aria-hidden="true">↗</span></a>
-              <a class="preview-link" href="https://github.com/nibra180/sippy#readme" target="_blank" rel="noopener noreferrer">Dokumentation <span aria-hidden="true">↗</span></a><a class="preview-link" href="https://github.com/nibra180/sippy/releases" target="_blank" rel="noopener noreferrer">Releases <span aria-hidden="true">↗</span></a>                </div>
   </div>
 </div>
   </div>
@@ -309,19 +233,6 @@
     <a href="/de/datenschutz/">Datenschutz</a>
   </nav>
   <span>Open Source bei <a href="https://github.com/WariKoda" target="_blank" rel="noopener noreferrer">WariKoda</a> mit <a href="https://github.com/bdgraue" target="_blank" rel="noopener noreferrer">@bdgraue</a></span></footer>
-<div class="footer-controls">
-  <nav class="switch language-switch" aria-label="Sprache wählen">
-    <a href="/work/" hreflang="en" lang="de" aria-label="Sprache wählen: EN">DE</a>
-  </nav>
-<div class="switch theme-switch" role="group" aria-label="Theme wählen">
-  <button type="button" data-theme-choice="light" aria-pressed="false" aria-label="Monokai Pro Light Sun">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-  </button>
-  <button type="button" data-theme-choice="dark" aria-pressed="false" aria-label="Monokai Pro (dunkel)">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg>
-  </button>
-</div>
-</div>
     </div>
     <script>
       document.addEventListener("DOMContentLoaded", () => {
@@ -337,32 +248,9 @@ document.querySelectorAll("[data-theme-choice]").forEach((button) => button.addE
   button.closest(".theme-switch").querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
 }));
 applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
-        const list = document.getElementById("projectList");
-const rows = [...list.querySelectorAll(".project-row")];
-const panels = [...document.querySelectorAll(".preview-panel")];
-const tones = ["red", "orange", "yellow", "green", "blue", "purple"];
-let activeIndex = rows.findIndex((row) => row.classList.contains("is-active"));
-
-// Selecting only swaps prerendered rows and panels.
-function select(index) {
-  if (index === activeIndex || !panels[index]) return;
-  activeIndex = index;
-  rows.forEach((row, i) => row.classList.toggle("is-active", i === index));
-  panels.forEach((panel, i) => panel.classList.toggle("is-inactive", i !== index));
-}
-// Touch has no hover, so its emulated events are ignored.
-list.addEventListener("pointerover", (event) => {
-  const row = event.target.closest(".project-row");
-  if (row && event.pointerType !== "touch") select(rows.indexOf(row));
-});
-list.addEventListener("focusin", (event) => {
-  const row = event.target.closest(".project-row");
-  // Touch focus must not move the row before the finger is released.
-  if (row?.matches(":focus-visible")) select(rows.indexOf(row));
-});
+        const tones = ["red", "orange", "yellow", "green", "blue", "purple"];
 let openProjectDialog = null;
 let projectDialogOpener = null;
-const projectDialogs = rows.map((row) => document.getElementById(row.dataset.projectDialog));
 
 function setupProjectScreens(dialog) {
   const gallery = dialog.querySelector(".project-screens");
@@ -398,11 +286,9 @@ function setupProjectScreens(dialog) {
   gallery.querySelector(".project-screens-controls").hidden = false;
 }
 
-projectDialogs.forEach((dialog, index) => {
-  if (typeof dialog?.showModal !== "function") return;
+document.querySelectorAll(".project-dialog").forEach((dialog) => {
+  if (typeof dialog.showModal !== "function") return;
   setupProjectScreens(dialog);
-  rows[index].setAttribute("aria-haspopup", "dialog");
-  rows[index].setAttribute("aria-controls", dialog.id);
   dialog.querySelector(".project-dialog-close").addEventListener("click", () => dialog.close());
   let startedOnBackdrop = false;
   dialog.addEventListener("pointerdown", (event) => { startedOnBackdrop = event.target === dialog; });
@@ -419,22 +305,24 @@ projectDialogs.forEach((dialog, index) => {
     projectDialogOpener = null;
   });
 });
-list.addEventListener("click", (event) => {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const row = event.target.closest(".project-row");
-  const index = rows.indexOf(row);
-  const dialog = projectDialogs[index];
-  if (typeof dialog?.showModal !== "function" || openProjectDialog) return;
-  event.preventDefault();
-  select(index);
-  projectDialogOpener = row;
-  openProjectDialog = dialog;
-  dialog.showModal();
-  root.classList.add("project-dialog-open");
-  dialog.querySelector(".project-dialog-close").focus({ preventScroll: true });
+// Without dialog support the openers stay plain links to the full image.
+document.querySelectorAll("[data-project-dialog]").forEach((opener) => {
+  const dialog = document.getElementById(opener.dataset.projectDialog);
+  if (typeof dialog?.showModal !== "function") return;
+  opener.setAttribute("aria-haspopup", "dialog");
+  opener.setAttribute("aria-controls", dialog.id);
+  opener.addEventListener("click", (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || openProjectDialog) return;
+    event.preventDefault();
+    projectDialogOpener = opener;
+    openProjectDialog = dialog;
+    dialog.showModal();
+    root.classList.add("project-dialog-open");
+    dialog.querySelector(".project-dialog-close").focus({ preventScroll: true });
+  });
 });
 
-// Each new selection advances one color along the top bar.
+// Each new selection takes the next accent color.
 let selectionTone = 0;
 let selectionWasCollapsed = true;
 document.addEventListener("selectionchange", () => {

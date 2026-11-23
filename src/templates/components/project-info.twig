@@ -1,6 +1,10 @@
 <div class="preview-caption">
   <div class="preview-copy">
-    <h2 class="preview-title"{% if inDialog %} id="{{ project.id }}-title"{% endif %}><span>{{ project.name }}</span><span class="mono">{% if project.year is defined %}{{ project.year }}{% endif %}</span></h2>
+    {% if inDialog %}
+    <h2 class="preview-title" id="{{ project.id }}-title"><span>{{ project.name }}</span><span class="mono">{% if project.year is defined %}{{ project.year }}{% endif %}</span></h2>
+    {% else %}
+    <h3 class="preview-title"><a href="{{ project.website ?: project.href }}" target="_blank" rel="noopener noreferrer">{{ project.name }}</a><span class="mono">{% if project.year is defined %}{{ project.year }}{% endif %}</span></h3>
+    {% endif %}
     <p class="preview-desc">{{ t(project.descriptionKey) }}</p>
   </div>
   <div class="preview-meta">
@@ -11,7 +15,7 @@
       {% if inDialog %}
         {% for link in project.links %}<a class="preview-link" href="{{ link.href }}" target="_blank" rel="noopener noreferrer">{{ t(link.labelKey) }} <span aria-hidden="true">↗</span></a>{% endfor %}
       {% endif %}
-      {% if project.screenshot %}{% include 'project-screenshot-link.twig' %}{% endif %}
+      {% if project.screenshot %}{% include 'project-screenshot-link.twig' with {opensDialog: not inDialog} %}{% endif %}
     </div>
   </div>
 </div>

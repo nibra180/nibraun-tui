@@ -1,29 +1,6 @@
-const list = document.getElementById("projectList");
-const rows = [...list.querySelectorAll(".project-row")];
-const panels = [...document.querySelectorAll(".preview-panel")];
 const tones = ["red", "orange", "yellow", "green", "blue", "purple"];
-let activeIndex = rows.findIndex((row) => row.classList.contains("is-active"));
-
-// Selecting only swaps prerendered rows and panels.
-function select(index) {
-  if (index === activeIndex || !panels[index]) return;
-  activeIndex = index;
-  rows.forEach((row, i) => row.classList.toggle("is-active", i === index));
-  panels.forEach((panel, i) => panel.classList.toggle("is-inactive", i !== index));
-}
-// Touch has no hover, so its emulated events are ignored.
-list.addEventListener("pointerover", (event) => {
-  const row = event.target.closest(".project-row");
-  if (row && event.pointerType !== "touch") select(rows.indexOf(row));
-});
-list.addEventListener("focusin", (event) => {
-  const row = event.target.closest(".project-row");
-  // Touch focus must not move the row before the finger is released.
-  if (row?.matches(":focus-visible")) select(rows.indexOf(row));
-});
 let openProjectDialog = null;
 let projectDialogOpener = null;
-const projectDialogs = rows.map((row) => document.getElementById(row.dataset.projectDialog));
 
 function setupProjectScreens(dialog) {
   const gallery = dialog.querySelector(".project-screens");
@@ -59,11 +36,9 @@ function setupProjectScreens(dialog) {
   gallery.querySelector(".project-screens-controls").hidden = false;
 }
 
-projectDialogs.forEach((dialog, index) => {
-  if (typeof dialog?.showModal !== "function") return;
+document.querySelectorAll(".project-dialog").forEach((dialog) => {
+  if (typeof dialog.showModal !== "function") return;
   setupProjectScreens(dialog);
-  rows[index].setAttribute("aria-haspopup", "dialog");
-  rows[index].setAttribute("aria-controls", dialog.id);
   dialog.querySelector(".project-dialog-close").addEventListener("click", () => dialog.close());
   let startedOnBackdrop = false;
   dialog.addEventListener("pointerdown", (event) => { startedOnBackdrop = event.target === dialog; });
@@ -80,22 +55,24 @@ projectDialogs.forEach((dialog, index) => {
     projectDialogOpener = null;
   });
 });
-list.addEventListener("click", (event) => {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  const row = event.target.closest(".project-row");
-  const index = rows.indexOf(row);
-  const dialog = projectDialogs[index];
-  if (typeof dialog?.showModal !== "function" || openProjectDialog) return;
-  event.preventDefault();
-  select(index);
-  projectDialogOpener = row;
-  openProjectDialog = dialog;
-  dialog.showModal();
-  root.classList.add("project-dialog-open");
-  dialog.querySelector(".project-dialog-close").focus({ preventScroll: true });
+// Without dialog support the openers stay plain links to the full image.
+document.querySelectorAll("[data-project-dialog]").forEach((opener) => {
+  const dialog = document.getElementById(opener.dataset.projectDialog);
+  if (typeof dialog?.showModal !== "function") return;
+  opener.setAttribute("aria-haspopup", "dialog");
+  opener.setAttribute("aria-controls", dialog.id);
+  opener.addEventListener("click", (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || openProjectDialog) return;
+    event.preventDefault();
+    projectDialogOpener = opener;
+    openProjectDialog = dialog;
+    dialog.showModal();
+    root.classList.add("project-dialog-open");
+    dialog.querySelector(".project-dialog-close").focus({ preventScroll: true });
+  });
 });
 
-// Each new selection advances one color along the top bar.
+// Each new selection takes the next accent color.
 let selectionTone = 0;
 let selectionWasCollapsed = true;
 document.addEventListener("selectionchange", () => {
