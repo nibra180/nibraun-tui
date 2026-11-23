@@ -2,7 +2,7 @@ const list = document.getElementById("projectList");
 const rows = [...list.querySelectorAll(".project-row")];
 const panels = [...document.querySelectorAll(".preview-panel")];
 const tones = ["red", "orange", "yellow", "green", "blue", "purple"];
-let activeIndex = 0;
+let activeIndex = rows.findIndex((row) => row.classList.contains("is-active"));
 
 // Selecting only swaps prerendered rows and panels.
 function select(index) {
@@ -18,23 +18,81 @@ list.addEventListener("pointerover", (event) => {
 });
 list.addEventListener("focusin", (event) => {
   const row = event.target.closest(".project-row");
-  if (row) select(rows.indexOf(row));
+  // Touch focus must not move the row before the finger is released.
+  if (row?.matches(":focus-visible")) select(rows.indexOf(row));
 });
-// Read at pointerdown before focus can select the row; the first tap opens the card.
-let touch = null;
-list.addEventListener("pointerdown", (event) => {
-  const row = event.target.closest(".project-row");
-  touch = row && event.pointerType !== "mouse" ? { row, wasActive: row.classList.contains("is-active") } : null;
+let openProjectDialog = null;
+let projectDialogOpener = null;
+const projectDialogs = rows.map((row) => document.getElementById(row.dataset.projectDialog));
+
+function setupProjectScreens(dialog) {
+  const gallery = dialog.querySelector(".project-screens");
+  if (!gallery) return;
+  const slides = [...gallery.querySelectorAll(".project-slide")];
+  if (slides.length < 2) return;
+  const previous = gallery.querySelector(".project-screens-previous");
+  const next = gallery.querySelector(".project-screens-next");
+  const caption = gallery.querySelector(".project-screens-caption");
+  const count = gallery.querySelector(".project-screens-count");
+  const fullImageLink = dialog.querySelector(".screenshot-link");
+  let screenIndex = 0;
+  function showScreen(index) {
+    if (index < 0 || index >= slides.length) return;
+    screenIndex = index;
+    slides.forEach((slide, i) => { slide.hidden = i !== index; });
+    previous.disabled = index === 0;
+    next.disabled = index === slides.length - 1;
+    caption.textContent = slides[index].dataset.caption;
+    count.textContent = `${index + 1} / ${slides.length}`;
+    if (fullImageLink) fullImageLink.href = slides[index].dataset.fullImage;
+  }
+  previous.addEventListener("click", () => showScreen(screenIndex - 1));
+  next.addEventListener("click", () => showScreen(screenIndex + 1));
+  dialog.addEventListener("keydown", (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    showScreen(screenIndex + (event.key === "ArrowRight" ? 1 : -1));
+  });
+  dialog.addEventListener("close", () => showScreen(0));
+  showScreen(0);
+  gallery.querySelector(".project-screens-controls").hidden = false;
+}
+
+projectDialogs.forEach((dialog, index) => {
+  if (typeof dialog?.showModal !== "function") return;
+  setupProjectScreens(dialog);
+  rows[index].setAttribute("aria-haspopup", "dialog");
+  rows[index].setAttribute("aria-controls", dialog.id);
+  dialog.querySelector(".project-dialog-close").addEventListener("click", () => dialog.close());
+  let startedOnBackdrop = false;
+  dialog.addEventListener("pointerdown", (event) => { startedOnBackdrop = event.target === dialog; });
+  dialog.addEventListener("pointercancel", () => { startedOnBackdrop = false; });
+  dialog.addEventListener("click", (event) => {
+    if (event.button === 0 && startedOnBackdrop && event.target === dialog) dialog.close();
+    startedOnBackdrop = false;
+  });
+  dialog.addEventListener("close", () => {
+    if (openProjectDialog !== dialog) return;
+    openProjectDialog = null;
+    root.classList.remove("project-dialog-open");
+    projectDialogOpener?.focus({ preventScroll: true });
+    projectDialogOpener = null;
+  });
 });
-list.addEventListener("pointercancel", () => { touch = null; });
 list.addEventListener("click", (event) => {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const row = event.target.closest(".project-row");
-  const firstTap = touch && touch.row === row && !touch.wasActive;
-  touch = null;
-  if (!firstTap) return;
+  const index = rows.indexOf(row);
+  const dialog = projectDialogs[index];
+  if (typeof dialog?.showModal !== "function" || openProjectDialog) return;
   event.preventDefault();
-  select(rows.indexOf(row));
-  row.scrollIntoView({ block: "nearest", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  select(index);
+  projectDialogOpener = row;
+  openProjectDialog = dialog;
+  dialog.showModal();
+  root.classList.add("project-dialog-open");
+  dialog.querySelector(".project-dialog-close").focus({ preventScroll: true });
 });
 
 // Each new selection advances one color along the top bar.

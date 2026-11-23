@@ -101,6 +101,33 @@ test("Twig autoescapes text and attributes without double escaping", () => {
   assert.doesNotMatch(output, /fetchpriority/);
 });
 
+test("project art renders decorative gradient placeholders without the old sprite or cover words", () => {
+  for (const art of ["drift", "toolbar", "sippy", "campalong"]) {
+    const html = renderTemplate("components/cover.twig", { project: { art, cover: "Cover word", name: "Project", screenshot: null } });
+    assert.match(html, new RegExp(`<span class="cover cover-placeholder cover-${art}" aria-hidden="true"></span>`));
+    assert.doesNotMatch(html, /<svg|<use|covers\.svg|Cover word|Project/);
+  }
+});
+
+test("screenshots take precedence over gradient art and text remains the fallback without art", () => {
+  const project = {
+    name: "Project", cover: "Cover word", art: "drift", featured: true,
+    screenshot: {
+      src: "/img/project.webp", srcset: "/img/project.webp 1200w",
+      width: 1200, height: 800, altKey: "work.drift.screenshotAlt",
+    },
+  };
+  const html = renderTemplate("components/cover.twig", { t, project });
+  assert.match(html, /class="cover cover-screenshot"/);
+  assert.match(html, /src="\/img\/project\.webp"/);
+  assert.match(html, /loading="eager" fetchpriority="high"/);
+  assert.doesNotMatch(html, /cover-placeholder|Cover word/);
+  const fallback = renderTemplate("components/cover.twig", { project: { name: "Project", cover: "Cover word", art: null, screenshot: null } });
+  assert.match(fallback, /aria-hidden="true">Cover word<\/span>/);
+  const name = renderTemplate("components/cover.twig", { project: { name: "Project", cover: null, art: null, screenshot: null } });
+  assert.match(name, /aria-hidden="true">Project<\/span>/);
+});
+
 test("missing required variables and translations fail the build", () => {
   const { heading, ...missingHeading } = context;
   assert.throws(() => renderTemplate("pages/photos.twig", missingHeading), /heading/);

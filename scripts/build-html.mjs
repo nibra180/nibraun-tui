@@ -3,6 +3,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildPhotos } from "./build-photos.mjs";
+import { buildProjectImages } from "./build-project-images.mjs";
 import { pictureData, renderTemplate, scriptJson } from "./templates.mjs";
 import { LEGAL_ROUTES } from "./paths.mjs";
 
@@ -24,6 +25,22 @@ const PERSON_ID = `${SITE}/#person`;
 const HOME_CARD_SIZES = "(min-width: 1440px) 620px, (min-width: 1100px) calc((100vw - 160px) / 2 - 20px), (min-width: 640px) 572px, calc(100vw - 68px)";
 const translations = JSON.parse(read("translations.json"));
 const projects = JSON.parse(read("projects.json"));
+const projectImages = await buildProjectImages(root, projects);
+const displayProjects = projects.map((project, index) => {
+  const screenshots = (project.screenshots ?? (project.screenshot ? [project.screenshot] : []))
+    .map(({ file }) => projectImages.get(file));
+  return {
+    art: null, cover: null, repo: null, website: null, year: null, featured: false, ...project,
+    id: `project-${index}`,
+    links: project.repo ? [
+      { href: `${project.href}#readme`, labelKey: "work.readme" },
+      { href: `${project.href}/releases`, labelKey: "work.releases" },
+    ] : [],
+    screenshot: screenshots[0] ?? null,
+    screenshots,
+    tone: `tone-${TONES[index % TONES.length]}`,
+  };
+});
 const stack = JSON.parse(read("stack.json"));
 const legal = JSON.parse(read("legal.json"));
 const year = String(new Date().getFullYear());
@@ -57,7 +74,7 @@ function jsonLd(locale, t, page) {
       } : { "@type": "SoftwareApplication" }),
       name: project.name,
       description: t(project.descriptionKey),
-      url: project.href,
+      url: project.website ?? project.href,
       ...(project.year ? { dateCreated: project.year } : {}),
       author: { "@id": PERSON_ID },
     },
@@ -119,12 +136,13 @@ function renderPage(locale, page, galleries) {
     // Old ?lang=de links must preserve the current section.
     legacyPath: locale === "en" ? scriptJson(`/de/${suffix}`) : null,
     jsonLd: jsonLd(locale, t, page),
-    homeProject: projects[0] ? { art: null, cover: null, ...projects[0] } : null,
+    homeProject: displayProjects[0] ?? null,
     homeThumbnail: homePhotos[0] ?? null,
     homePhotos: scriptJson(homePhotos.map((picture) => ({
       picture: renderTemplate("components/picture.twig", { picture }),
     }))),
-    projects: projects.map((project, index) => ({ art: null, cover: null, repo: null, year: null, ...project, tone: `tone-${TONES[index % TONES.length]}` })),
+    projects: displayProjects,
+    activeProjectIndex: Math.max(0, displayProjects.findIndex((project) => project.featured)),
     // Non-breaking spaces keep each technology name together without raw HTML.
     stack: stack.map((group) => ({ ...group, labels: group.items.map((item) => itemLabel(item, t).replaceAll(" ", "\u00a0")) })),
     footerWarikoda: page === "work", year,
@@ -203,7 +221,7 @@ ${urls}
 
 function renderLlmsTxt() {
   const t = translator("en");
-  const list = projects.map((project) => `- [${project.name}](${project.href}): ${t(project.descriptionKey)} Stack: ${project.stack}.`).join("\n");
+  const list = projects.map((project) => `- [${project.name}](${project.website ?? project.href}): ${t(project.descriptionKey)} Stack: ${project.stack}.${project.website && project.repo ? ` Source: ${project.href}` : ""}`).join("\n");
   write("llms.txt", `# Niklas Braun
 
 > ${t("home.teaser")}

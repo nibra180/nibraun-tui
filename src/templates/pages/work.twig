@@ -8,15 +8,12 @@
   <!-- ==================== PROJECTS ==================== -->
   <section class="projects" id="work" aria-labelledby="workTitle">
     <h2 class="label projects-title" id="workTitle">{{ t('work.title') }}</h2>
-    <div class="label project-head" aria-hidden="true">
-      <span>{{ t('work.colProject') }}</span><span>{{ t('work.colKind') }}</span><span></span>
-    </div>
     <ol class="project-list" id="projectList">
-      {% for project in projects %}{% include '../components/project-row.twig' with {first: loop.first} %}{% endfor %}
+      {% for project in projects %}{% include '../components/project-row.twig' with {active: loop.index0 == activeProjectIndex} %}{% endfor %}
     </ol>
   </section>
   <aside class="preview">
-    {% for project in projects %}{% include '../components/project-preview.twig' with {first: loop.first} %}{% endfor %}
+    {% for project in projects %}{% include '../components/project-preview.twig' with {active: loop.index0 == activeProjectIndex} %}{% endfor %}
   </aside>
 
   <!-- ==================== EXPERIENCE ==================== -->
@@ -50,6 +47,9 @@
     </ul>
   </section>
 </main>
+
+<!-- ==================== PROJECT DETAILS ==================== -->
+{% for project in projects %}{% include '../components/project-dialog.twig' %}{% endfor %}
 {% endblock %}
 
 {% block scripts %}{% include '../partials/work-script.twig' %}{% endblock %}

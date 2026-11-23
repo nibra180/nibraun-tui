@@ -1,0 +1,14 @@
+<dialog class="project-dialog {{ project.tone }}" id="{{ project.id }}" aria-labelledby="{{ project.id }}-title">
+  <div class="project-dialog-shell">
+    <div class="project-dialog-header">
+      <span class="mono">{{ project.kind }}</span>
+      <button class="project-dialog-close" type="button" aria-label="{{ t('work.closeProject') }}" autofocus><span aria-hidden="true">×</span></button>
+    </div>
+    {% if project.screenshots|length %}
+      {% include 'project-screens.twig' %}
+    {% else %}
+      {% include 'cover.twig' %}
+    {% endif %}
+    {% include 'project-info.twig' with {inDialog: true} %}
+  </div>
+</dialog>

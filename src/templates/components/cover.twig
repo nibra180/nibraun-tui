@@ -1,1 +1,9 @@
-<span class="cover" aria-hidden="true">{% if project.art is defined and project.art %}<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice"><use href="/img/covers.svg#{{ project.art }}" width="400" height="300"/></svg>{% else %}{% if project.cover is defined and project.cover %}{{ project.cover }}{% else %}{{ project.name }}{% endif %}{% endif %}</span>
+{% if project.screenshot is defined and project.screenshot %}
+<span class="cover cover-screenshot">
+  <img src="{{ project.screenshot.src }}" srcset="{{ project.screenshot.srcset }}" sizes="{{ screenshotSizes }}" width="{{ project.screenshot.width }}" height="{{ project.screenshot.height }}" alt="{{ t(project.screenshot.altKey) }}" loading="{{ project.featured ? 'eager' : 'lazy' }}"{% if project.featured %} fetchpriority="high"{% endif %} decoding="async" />
+</span>
+{% elseif project.art is defined and project.art %}
+<span class="cover cover-placeholder cover-{{ project.art }}" aria-hidden="true"></span>
+{% else %}
+<span class="cover" aria-hidden="true">{% if project.cover is defined and project.cover %}{{ project.cover }}{% else %}{{ project.name }}{% endif %}</span>
+{% endif %}

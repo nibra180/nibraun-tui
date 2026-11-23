@@ -4,26 +4,39 @@ Personal website for Niklas Braun, with a Home teaser, a software portfolio unde
 
 ## Design
 
-The Work portfolio is "radically reduced": no dialogs, no carousel. On desktop it
+The Work portfolio is "radically reduced". On desktop it
 reads top-down in three tiers on a 12-column grid. The intro comes first,
-large and on its own. Below it sit the project index with name and type,
-and a preview of whichever project the pointer or keyboard focus is on. The
-bottom tier puts experience, stack, and contact side by side. On narrow screens
-the first project becomes a card, the rest stay as list rows, and the preview
+across up to ten columns. Below it, a compact project index takes four columns
+and the preview takes eight. Hovering or focusing a project changes the preview.
+Drift is selected on arrival, so its diff view is visible immediately. The
+project rows open a native dialog with the project image, description, stack
+and external links. GitHub projects also link to their documentation and releases.
+Escape, the close button or a click on the backdrop closes the dialog and
+returns focus to the project row. On touch screens, the first tap opens it.
+Without JavaScript or dialog support, rows remain direct external links.
+The bottom tier puts experience, stack, and contact side by side. On narrow screens
+the selected project becomes a card, the rest stay as list rows, and the preview
 column goes away.
 
 Two themes follow Monokai Pro: Light Sun and the dark default filter. The
 first visit picks one from `prefers-color-scheme`, a switch in the top bar
 overrides it, and `localStorage` keeps the choice. Each project takes one of the
 six Monokai accents in turn, and the active project shows it in three places only:
-the row arrow, the cover word, and the link underline. Some accents only reach about 3:1, so they never color small text. Geist sets the text, Geist Mono the labels and dates.
+the row arrow, the active row background, and the link underline. Some accents only reach about 3:1, so they never color small text. Geist sets the text, Geist Mono the labels and dates.
 
-Each project cover is a full-bleed color composition from `img/covers.svg`, a
-sprite of one `<symbol>` per project. The compositions do not depict the
-projects. Each is led by its project's tone, the other accents only set
-counterweights. The page embeds them through `<use>`, so the theme tokens
-reach the drawing and it switches with the theme. The desktop preview crops
-the 400x300 canvas to 16:9, so the strip outside y 37.5 to 262.5 may be cut.
+Project placeholders use soft, static gradients with rounded corners.
+Drift and Admin Toolbar use yellow, orange and pink; Sippy uses violet and blue.
+The colors come from the theme tokens in `src/tailwind.css`, with lighter mixes
+in Light Sun. A shared `img/cover-texture.svg` adds subtle clouds and grain.
+The decorative covers contain no text or recognizable shapes and resize to
+4:3 on mobile and 16:9 in the desktop preview without JavaScript.
+Projects can replace the composition with a screenshot. Drift uses its diff
+view, shown without cropping in the desktop preview and active mobile card.
+A separate link opens the full-resolution image.
+The Drift dialog also shows the file browser and project dashboard. Borderless
+previous/next buttons and the arrow keys change screenshots; a caption and
+counter identify the current view. The full-resolution link follows the selected
+image. Reopening the dialog starts at the diff view.
 
 ## Features
 
@@ -109,10 +122,24 @@ review before publication; the templates do not guarantee legal compliance.
 
 `projects.json` lists projects in display order. `year` and `repo` are
 optional. `repo` distinguishes GitHub links from website links and supplies
-repository information for structured data; no live metadata is requested. `kind` fills the type column and `stack` the preview. `art` names
-the cover composition in `img/covers.svg`; without it the page shows the `cover`
-word instead. `language` sets `programmingLanguage` in the JSON-LD.
+repository information for structured data; no live metadata is requested.
+`website` is optional and adds a link to the project's own website. The project
+list, JSON-LD `url` and `llms.txt` then use the website and keep `href` as the source link. `kind` fills the type column and `stack` the preview. `art` selects
+a gradient variant through its `cover-<art>` class in `src/tailwind.css`;
+without it the page shows the `cover` word instead. `language` sets `programmingLanguage` in the JSON-LD.
 `descriptionKey` points into `translations.json`.
+Set `featured: true` on one project to select it on arrival. Without a featured
+project, the first project is selected. The list keeps its display order.
+
+To use screenshots, add a `screenshots` array to the project, with entries such as
+`{ "file": "drift-diff.png", "altKey": "work.drift.screenshotAlt", "captionKey": "work.drift.diffView" }`.
+The first image is the project cover, and the dialog shows all images in order.
+The older singular `screenshot` field still works for one image.
+Put the PNGs in `src/images/projects/`. Add alt text and optional captions in
+both languages to `translations.json`. The build generates 640 px, 1280 px and 1920 px
+WebP previews without upscaling and a lossless full-size PNG in `img/projects/`.
+It strips image metadata. These generated files are ignored by Git and included
+in deployment with the rest of `img/`.
 
 `stack.json` holds the stack groups: `labelKey` points into
 `translations.json`, `items` are technology names in display order. An item can

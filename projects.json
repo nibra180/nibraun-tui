@@ -1,21 +1,19 @@
 [
   {
-    "name": "CampAlong",
-    "kind": "Kotlin · Android",
-    "cover": "Camp Along.",
-    "art": "campalong",
-    "stack": "Kotlin · Android · GPX · Local-first",
-    "href": "https://campalong.de",
-    "descriptionKey": "work.campAlong.description"
-  },
-  {
     "name": "Drift",
+    "featured": true,
     "year": "2026",
     "kind": "Go · TUI",
     "cover": "drift_",
     "art": "drift",
+    "screenshots": [
+      { "file": "drift-diff.png", "altKey": "work.drift.screenshotAlt", "captionKey": "work.drift.diffView" },
+      { "file": "drift-browser.png", "altKey": "work.drift.browserAlt", "captionKey": "work.drift.browserView" },
+      { "file": "drift-dashboard.png", "altKey": "work.drift.dashboardAlt", "captionKey": "work.drift.dashboardView" }
+    ],
     "stack": "Go · TUI · SFTP / SSH · FTP",
     "href": "https://github.com/WariKoda/drift",
+    "website": "https://drift.warikoda.de",
     "repo": "WariKoda/drift",
     "language": "Go",
     "descriptionKey": "work.drift.description"

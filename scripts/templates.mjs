@@ -21,6 +21,7 @@ export function renderTemplate(name, context) {
       ogImage: false, ogLocale: null, ogLocaleAlternate: null,
       indexable: true, pageClass: "", legacyPath: null, jsonLd: null,
       footerWarikoda: false, backPath: null,
+      screenshotSizes: "(min-width: 1440px) 867px, (min-width: 1100px) calc((100vw - 140px) * 2 / 3), (min-width: 640px) 592px, calc(100vw - 48px)",
       ...legalPaths(context.lang ?? "en"),
       ...context,
     }));

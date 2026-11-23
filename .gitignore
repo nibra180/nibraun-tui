@@ -4,6 +4,9 @@ photo-originals/
 # Generated web copies of the photos; rebuilt by npm run build, deployed but not versioned
 img/photos/
 
+# Generated project screenshots; rebuilt from src/images/projects
+img/projects/
+
 # Dependencies
 node_modules/
 
