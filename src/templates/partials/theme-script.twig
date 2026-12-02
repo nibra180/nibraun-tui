@@ -1,12 +1,8 @@
 const root = document.documentElement;
-function applyTheme(theme, store = false) {
-  root.dataset.theme = theme;
-  document.querySelectorAll("[data-theme-choice]").forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.themeChoice === theme)));
-  document.querySelector('meta[name="theme-color"]').setAttribute("content", getComputedStyle(root).getPropertyValue("--c-bg").trim());
-  if (store) try { localStorage.setItem("theme", theme); } catch {}
+const themeToggles = [...document.querySelectorAll("[data-theme-toggle]")];
+function syncThemeToggles() {
+  themeToggles.forEach((button) => button.setAttribute("aria-pressed", String(root.dataset.theme === "dark")));
 }
-document.querySelectorAll("[data-theme-choice]").forEach((button) => button.addEventListener("click", () => {
-  applyTheme(root.dataset.theme === "dark" ? "light" : "dark", true);
-  button.closest(".theme-switch").querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
-}));
-applyTheme(root.dataset.theme === "dark" ? "dark" : "light");
+themeToggles.forEach((button) => button.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark")));
+onThemeChange(syncThemeToggles);
+syncThemeToggles();

@@ -6,12 +6,12 @@ import { pictureData, renderTemplate, scriptJson } from "./templates.mjs";
 
 const WIDTHS = [480, 800, 1200, 1800, 2560];
 const FORMATS = { avif: { quality: 55 }, webp: { quality: 80 }, jpeg: { quality: 82, mozjpeg: true } };
-// Below 640px gallery photos bleed to the viewport edges.
-const GALLERY_SIZES = "(min-width: 1100px) min(1312px, calc(100vw - 128px)), (min-width: 640px) 592px, 100vw";
+// Up to 720px gallery photos bleed to the viewport edges; above, they fill the 1280px column.
+const GALLERY_SIZES = "(min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw";
 // Lazy images use their laid-out width in either view; older browsers keep the responsive fallback.
 const GALLERY_LAZY_SIZES = `auto, ${GALLERY_SIZES}`;
-const CARD_SIZES = "(min-width: 640px) 388px, calc(100vw - 60px)";
-const TONES = ["green", "blue", "purple", "orange", "yellow", "red"];
+// Index cards: three, two or one per row, each with 16px padding around the image.
+const CARD_SIZES = "(min-width: 1280px) 371px, (min-width: 972px) calc((100vw - 72px) / 3 - 32px), (min-width: 721px) calc(50vw - 62px), (min-width: 644px) calc(50vw - 54px), calc(100vw - 64px)";
 
 function galleryStructuredData(site, locale, url, heading, description, project, t) {
   return scriptJson({
@@ -151,7 +151,7 @@ export async function buildPhotos({ root, site, translations, translator, write,
         galleries: galleries.map((gallery, index) => {
           const image = gallery.images[0];
           return {
-            ...gallery, href: pathFor(locale, gallery.slug), tone: `tone-${TONES[index % TONES.length]}`,
+            ...gallery, href: pathFor(locale, gallery.slug),
             picture: pictureData(image, { sizes: CARD_SIZES, alt: t(image.altKey), eager: index === 0 }),
           };
         }),

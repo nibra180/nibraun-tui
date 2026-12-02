@@ -1,21 +1,15 @@
-<div class="preview-caption">
-  <div class="preview-copy">
+<div class="project-info stack">
+  {% if not inDialog %}
+  <h3 class="project-title"><a href="{{ project.website ?: project.href }}" target="_blank" rel="noopener noreferrer">{{ project.name }}</a>{% if project.year %}<span class="sub num">{{ project.year }}</span>{% endif %}</h3>
+  {% endif %}
+  <p>{{ t(project.descriptionKey) }}</p>
+  <p class="sub">{{ project.stack }}</p>
+  <div class="line">
+    {% if project.website %}<a class="btn" href="{{ project.website }}" target="_blank" rel="noopener noreferrer">{{ t('work.openWebsite') }}{% include '../icons/arrow-up-right.twig' %}</a>{% endif %}
+    <a class="btn" href="{{ project.href }}" target="_blank" rel="noopener noreferrer">{% if project.repo is defined and project.repo %}{{ t('work.openOn') }}{% else %}{{ t('work.openWebsite') }}{% endif %}{% include '../icons/arrow-up-right.twig' %}</a>
     {% if inDialog %}
-    <h2 class="preview-title" id="{{ project.id }}-title"><span>{{ project.name }}</span><span class="mono">{% if project.year is defined %}{{ project.year }}{% endif %}</span></h2>
-    {% else %}
-    <h3 class="preview-title"><a href="{{ project.website ?: project.href }}" target="_blank" rel="noopener noreferrer">{{ project.name }}</a><span class="mono">{% if project.year is defined %}{{ project.year }}{% endif %}</span></h3>
+      {% for link in project.links %}<a class="btn" href="{{ link.href }}" target="_blank" rel="noopener noreferrer">{{ t(link.labelKey) }}{% include '../icons/arrow-up-right.twig' %}</a>{% endfor %}
     {% endif %}
-    <p class="preview-desc">{{ t(project.descriptionKey) }}</p>
-  </div>
-  <div class="preview-meta">
-    <span class="mono">{{ project.stack }}</span>
-    <div class="preview-links">
-      {% if project.website %}<a class="preview-link" href="{{ project.website }}" target="_blank" rel="noopener noreferrer">{{ t('work.openWebsite') }} <span aria-hidden="true">↗</span></a>{% endif %}
-      <a class="preview-link" href="{{ project.href }}" target="_blank" rel="noopener noreferrer">{% if project.repo is defined and project.repo %}{{ t('work.openOn') }}{% else %}{{ t('work.openWebsite') }}{% endif %} <span aria-hidden="true">↗</span></a>
-      {% if inDialog %}
-        {% for link in project.links %}<a class="preview-link" href="{{ link.href }}" target="_blank" rel="noopener noreferrer">{{ t(link.labelKey) }} <span aria-hidden="true">↗</span></a>{% endfor %}
-      {% endif %}
-      {% if project.screenshot %}{% include 'project-screenshot-link.twig' with {opensDialog: not inDialog} %}{% endif %}
-    </div>
+    {% if project.screenshot %}{% include 'project-screenshot-link.twig' with {opensDialog: not inDialog} %}{% endif %}
   </div>
 </div>

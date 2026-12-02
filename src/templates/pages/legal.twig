@@ -3,8 +3,9 @@
 {% block content %}
 <!-- ==================== LEGAL ==================== -->
 <main class="legal-main" id="legal">
-  <a class="gallery-back button" href="{{ homePath }}"><span aria-hidden="true">←</span> {{ t('nav.homeLabel') }}</a>
-  <h1 class="legal-title">{{ heading }}</h1>
+  <a class="gallery-back btn" href="{{ homePath }}">{% include '../icons/arrow-left.twig' %}{{ t('nav.homeLabel') }}</a>
+  <h1>{{ heading }}</h1>
+  <div class="legal-text card rows">
   {% if activePage == 'imprint' %}<p>{{ t('imprint.intro') }}</p>{% endif %}
   <section class="legal-section">
     <h2>{{ t(activePage == 'imprint' ? 'imprint.operator' : 'privacy.controller') }}</h2>
@@ -23,6 +24,7 @@
     {% if section.authority %}<p><a href="{{ authorityUrl }}">{{ t('privacy.rights.authority') }}</a></p>{% endif %}
   </section>
   {% endfor %}
-  {% if activePage == 'privacy' %}<p class="legal-updated">{{ t('legal.updated') }}: {{ updatedAt }}</p>{% endif %}
+  </div>
+  {% if activePage == 'privacy' %}<p class="sub">{{ t('legal.updated') }}: {{ updatedAt }}</p>{% endif %}
 </main>
 {% endblock %}

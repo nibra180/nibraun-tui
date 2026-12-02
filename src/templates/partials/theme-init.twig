@@ -1,13 +1,16 @@
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f2f3f7">
 <script>
-  // Set the theme before first paint to avoid flashing the wrong theme.
-  (() => {
-    let stored;
-    try { stored = localStorage.getItem("theme"); } catch {}
-    document.documentElement.dataset.theme = ["dark", "light"].includes(stored)
-      ? stored : matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    // Match the browser UI color to the theme before first paint. The stylesheet is applied here.
-    const meta = document.querySelector('meta[name="theme-color"]');
-    const background = getComputedStyle(document.documentElement).getPropertyValue("--c-bg").trim();
-    if (meta && background) meta.setAttribute("content", background);
-  })();
+	(() => {
+		let theme = null;
+		let contrast = null;
+		try {
+			theme = localStorage.getItem('fuge-theme');
+			contrast = localStorage.getItem('fuge-contrast');
+		} catch {}
+		if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+		document.documentElement.dataset.theme = theme;
+		if (contrast === 'high') document.documentElement.dataset.contrast = 'high';
+		document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0d0e11' : '#f2f3f7';
+	})();
 </script>

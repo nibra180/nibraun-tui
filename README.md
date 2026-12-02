@@ -1,63 +1,52 @@
 # nibraun.de – Personal Portfolio
 
-Personal website for Niklas Braun, with a Home teaser, a software portfolio under `/work/`, and photography under `/photos/` (German: `/de/`, `/de/work/`, `/de/photos/`). Home shows a large welcome heading above full-width Work/Photos previews, side by side on desktop and stacked on mobile. The Photos card randomly shows one gallery lead image; there is no separate hero photo. Work holds the previous portfolio.
+Personal website for Niklas Braun, with a Home teaser, a software portfolio under `/work/`, and photography under `/photos/` (German: `/de/`, `/de/work/`, `/de/photos/`). Home shows a Work card and a Photos card, side by side on desktop and stacked on mobile. The Photos card randomly shows one gallery lead image; there is no separate hero photo. Work holds the software portfolio.
 
 ## Design
 
-The Work portfolio is "radically reduced". On desktop it
-reads top-down in three tiers on a 12-column grid. The intro comes first,
-across up to ten columns. Below it, a compact project index takes four columns
-and the preview takes eight. Hovering or focusing a project changes the preview.
-Drift is selected on arrival, so its diff view is visible immediately. The
-project rows open a native dialog with the project image, description, stack
-and external links. GitHub projects also link to their documentation and releases.
+The interface follows Fuge, the design system shared by my own web apps. Its rules
+are in `fuge/DESIGN.md`. `css/fuge/` holds unchanged copies of its stylesheets,
+the Inter font and `theme.js`. `css/site.css` holds the site's own styles and
+takes every color and size from the variables in `css/fuge/tokens.css`.
+`fuge.json` sets the App profile and the accent hue; `npm run tokens` rewrites
+`tokens.css` after a change there.
+
+There is a light and a dark scheme. The first visit picks one from
+`prefers-color-scheme`, the button in the header overrides it, and
+`localStorage` keeps the choice under the key `fuge-theme`.
+
+Work lists the projects as cards. A project with screenshots takes a full row,
+with its first screenshot beside the text. The screenshot and the screenshots
+button open a native dialog with all screenshots, the description, the stack
+and external links. GitHub projects also link to their documentation and
+releases there. Previous/next buttons and the arrow keys change screenshots; a
+caption and counter identify the current view. The full-resolution link follows
+the selected image. Reopening the dialog starts at the first screenshot.
 Escape, the close button or a click on the backdrop closes the dialog and
-returns focus to the project row. On touch screens, the first tap opens it.
-Without JavaScript or dialog support, rows remain direct external links.
-The bottom tier puts experience, stack, and contact side by side. On narrow screens
-the selected project becomes a card, the rest stay as list rows, and the preview
-column goes away.
-
-Two themes follow Monokai Pro: Light Sun and the dark default filter. The
-first visit picks one from `prefers-color-scheme`, a switch in the top bar
-overrides it, and `localStorage` keeps the choice. Each project takes one of the
-six Monokai accents in turn, and the active project shows it in three places only:
-the row arrow, the active row background, and the link underline. Some accents only reach about 3:1, so they never color small text. Geist sets the text, Geist Mono the labels and dates.
-
-Project placeholders use soft, static gradients with rounded corners.
-Drift and Admin Toolbar use yellow, orange and pink; Sippy uses violet and blue.
-The colors come from the theme tokens in `src/tailwind.css`, with lighter mixes
-in Light Sun. A shared `img/cover-texture.svg` adds subtle clouds and grain.
-The decorative covers contain no text or recognizable shapes and resize to
-4:3 on mobile and 16:9 in the desktop preview without JavaScript.
-Projects can replace the composition with a screenshot. Drift uses its diff
-view, shown without cropping in the desktop preview and active mobile card.
-A separate link opens the full-resolution image.
-The Drift dialog also shows the file browser and project dashboard. Borderless
-previous/next buttons and the arrow keys change screenshots; a caption and
-counter identify the current view. The full-resolution link follows the selected
-image. Reopening the dialog starts at the diff view.
+returns focus to the opener. Without JavaScript or dialog support, the
+screenshot links open the full-resolution image. Below the projects,
+experience, stack and contact each take a card.
 
 ## Features
 
-- Project index with hover and focus preview on desktop, featured card on mobile
+- Project cards; a project with screenshots opens a dialog that shows them all
 - Static English and German Home, Work, photo index and gallery pages; old `?lang=de` links redirect
 - Home with Work/Photos cards; the Photos thumbnail randomly uses one gallery lead image. Links go to `/work/` and `/photos/` (German: `/de/work/` and `/de/photos/`)
 - Photo index with thumbnail cards linking to individual galleries
 - Minimal gallery lightbox with keyboard navigation, image counter and optional captions; no animations or runtime dependencies
 - All content, JSON-LD (`ProfilePage`, `Person`, project list), `sitemap.xml`, `robots.txt` and `llms.txt` ship as static files, so crawlers without JavaScript see the full page
-- Monokai Pro and Monokai Pro Light Sun themes, switchable and stored in `localStorage`
-- Text selection with a tinted ground and a wavy underline; each new selection takes the next accent color, project rows keep their own
-- One plain, sticky header bar with the navigation on the left, the EN/DE language toggle and theme control on the right and a subtle divider; below 480 px the navigation labels sit under their icons so the bar stays on one line
-- Visible keyboard focus, 44 px touch targets on mobile, reduced-motion support
-- Static deployment and vanilla JavaScript, no browser runtime dependencies; browser logic handles the theme, Home's random Photos thumbnail and Work previews
+- Light and dark scheme, switchable and stored in `localStorage`
+- One plain, sticky header bar with the navigation on the left, the EN/DE language toggle and theme control on the right and a subtle divider; below 420 px the navigation drops its icons so the bar stays on one line
+- Visible keyboard focus, enlarged touch targets for header controls and icon buttons, reduced-motion support
+- Static deployment and vanilla JavaScript, no browser runtime dependencies; browser logic handles the theme, Home's random Photos thumbnail, the Work dialog and the gallery
 
 ## Tech Stack
 
 - Static Twig.js templates in `src/templates/`, rendered by `scripts/build-html.mjs` with Node; `twig` is an npm dev dependency
 - `sharp` for build-time photo processing; no PHP or Twig runtime is deployed
-- Tailwind CSS v4, with tokens and custom styles in `src/tailwind.css`
-- Geist and Geist Mono, self-hosted in `fonts/` (SIL OFL 1.1)
+- Fuge for the interface: copies in `css/fuge/`, own styles in `css/site.css`, no CSS build
+- Inter, self-hosted in `css/fuge/fonts/` (SIL OFL 1.1)
+- Lucide icons (ISC license), copied into `src/templates/icons/`
 - `translations.json` for German and English content
 - `projects.json` for project links, order, and labels
 - No automatic GitHub API requests or repository caches in the visitor's browser
@@ -66,21 +55,19 @@ image. Reopening the dialog starts at the diff view.
 
 ```bash
 npm install
-npm run build     # CSS, localized HTML pages, photo variants, sitemap.xml and llms.txt
-npm run dev       # CSS watch mode (first terminal)
-npm run serve     # static server on http://localhost:8000 (second terminal)
+npm run build     # localized HTML pages, photo variants, sitemap.xml and llms.txt
+npm test          # tests and the Fuge check; both read the built HTML
+npm run serve     # static server on http://localhost:8000
 ```
 
 `index.html`, `de/index.html`, `work/`, `de/work/`, `photos/`, `de/photos/`,
 `imprint/`, `privacy/`, `de/impressum/`, `de/datenschutz/`, `sitemap.xml` and
 `llms.txt` are generated, including the individual galleries.
 Edit `src/templates/`, `translations.json` or the relevant data files and run
-`npm run build:html` (or `npm run build`). Both builds use Node and `sharp`;
+`npm run build`. The build uses Node and `sharp`;
 Twig.js renders HTML at build time only. The build stops with an error when a
 translation key is missing in either language. Reload the browser after edits;
-the static server does not inject live reload.
-For a background CSS watcher without an interactive terminal, use
-`npm run dev -- --watch=always`.
+the static server does not inject live reload. `css/site.css` needs no build.
 
 ## Templates
 
@@ -88,9 +75,15 @@ For a background CSS watcher without an interactive terminal, use
 templates `pages/{home,work,photos,gallery,legal}.twig` extend it and override blocks
 for page-specific content, metadata and scripts. Includes reuse shared markup:
 
-- `partials/{top-bar,header,footer,theme-init,language-theme-controls,theme-controls}.twig` for shared page elements
-- `components/{picture,cover,project-row,project-preview,photo-card}.twig` for images, project displays and photo index cards
-- `partials/{theme-script,home-script,work-script}.twig` for browser logic, included in the rendered pages
+- `partials/{header,footer,theme-init,language-theme-controls,theme-controls,lightbox}.twig` for shared page elements
+- `components/{picture,cover,home-card,project-card,project-info,project-dialog,project-screens,photo-card}.twig` for images, project displays and photo index cards
+- `icons/*.twig` for Lucide icons, each an unchanged copy of the file in the Fuge repository
+- `partials/{theme-script,home-script,work-script,gallery-script}.twig` for browser logic, included in the rendered pages
+
+`partials/theme-init.twig` is the output of `node fuge/fuge.mjs head`. It sets
+the scheme before first paint and carries the page background as `theme-color`.
+Regenerate it after changing the accent or base color in `fuge.json`; a test
+compares the two.
 
 Translations are exposed as `t(key)` with strict validation. Autoescaping is
 enabled; only intentional footer HTML and serialized JSON use `raw`. Keep
@@ -112,8 +105,8 @@ IPv6 /48) that is kept at most 7 days; GoatCounter on the same server builds
 visitor statistics from it. Error messages that may contain full IP addresses
 end up in the system journal, which must keep at most 14 days. Email stays with
 netcup. The server setup is documented in the `hafen` repo.
-Fonts, images and scripts are self-hosted. Theme preference is the only browser
-storage currently used; there are no automatic GitHub API requests and no
+Fonts, images and scripts are self-hosted. The theme preference and the gallery
+view are the only browser storage used; there are no automatic GitHub API requests and no
 analytics scripts.
 Check the data processing agreements with Hetzner and netcup and obtain legal
 review before publication; the templates do not guarantee legal compliance.
@@ -124,12 +117,10 @@ review before publication; the templates do not guarantee legal compliance.
 optional. `repo` distinguishes GitHub links from website links and supplies
 repository information for structured data; no live metadata is requested.
 `website` is optional and adds a link to the project's own website. The project
-list, JSON-LD `url` and `llms.txt` then use the website and keep `href` as the source link. `kind` fills the type column and `stack` the preview. `art` selects
-a gradient variant through its `cover-<art>` class in `src/tailwind.css`;
-without it the page shows the `cover` word instead. `language` sets `programmingLanguage` in the JSON-LD.
+list, JSON-LD `url` and `llms.txt` then use the website and keep `href` as the source link. `kind` appears in the dialog header and `stack` below the description. `language` sets `programmingLanguage` in the JSON-LD.
 `descriptionKey` points into `translations.json`.
-Set `featured: true` on one project to select it on arrival. Without a featured
-project, the first project is selected. The list keeps its display order.
+Set `featured: true` on the project whose screenshot should load eagerly, with
+high fetch priority. The list keeps its display order.
 
 To use screenshots, add a `screenshots` array to the project, with entries such as
 `{ "file": "drift-diff.png", "altKey": "work.drift.screenshotAlt", "captionKey": "work.drift.diffView" }`.
@@ -218,7 +209,7 @@ captions and an image counter sit below the photo. Native modal dialog behavior
 keeps focus inside and the background inert; closing returns focus to the image
 link without changing the gallery's scroll position. The background cannot scroll
 while the lightbox is open. The theme switch immediately left of the close button
-uses the same saved preference as the header and footer controls.
+uses the same saved preference as the header control.
 
 The lightbox only loads the selected photo using the existing responsive variants
 and sizing based on the available width and height. No zoom, autoplay, swipe
@@ -276,8 +267,7 @@ use root-relative paths, so the site must live at the domain root.
 - `robots.txt`
 - `sitemap.xml`
 - `llms.txt`
-- `dist/tailwind.css`
-- `fonts/`
+- `css/` (Fuge copies, Inter and `site.css`)
 - `img/`
 
 `npm run deploy` builds, tests and uploads these paths with `rsync` to

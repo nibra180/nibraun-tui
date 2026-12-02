@@ -33,7 +33,7 @@ ssh "$HOST" "mkdir -p '$REMOTE_DIR'"
 # Caddy reads the files as its own user, so they must be world-readable.
 rsync -azR --chmod=D755,F644 --no-owner --no-group \
     index.html 404.html work/ photos/ imprint/ privacy/ de/ \
-    dist/tailwind.css fonts/ img/ robots.txt sitemap.xml llms.txt \
+    css/ img/ robots.txt sitemap.xml llms.txt \
     "$HOST:$REMOTE_DIR/"
 
 echo "==> Done"

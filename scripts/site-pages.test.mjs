@@ -15,32 +15,28 @@ for (const prefix of ["", "de/"]) {
     const photos = read(`${prefix}photos/index.html`);
     const galleries = projects.map((project) => read(`${prefix}photos/${project.slug}/index.html`));
     for (const gallery of galleries) {
-      assert.equal(gallery.split(`class="gallery-back button" href="/${prefix}photos/"`).length - 1, 2);
+      assert.equal(gallery.split(`class="gallery-back btn" href="/${prefix}photos/"`).length - 1, 2);
     }
     for (const html of [home, work, photos, ...galleries]) {
       const footer = html.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)[0];
       for (const routes of Object.values(LEGAL_ROUTES)) {
         assert.ok(footer.includes(`href="${routes[prefix ? 'de' : 'en']}"`));
       }
-      const nav = html.match(/<nav class="site-nav"[\s\S]*?<\/nav>/)[0];
-      assert.equal((nav.match(/<svg viewBox="0 0 24 24" aria-hidden="true">/g) ?? []).length, 3);
-      assert.ok(nav.includes(`class="tone-purple" href="/${prefix}"`));
-      assert.ok(nav.includes(`class="tone-blue" href="/${prefix}work/"`));
-      assert.ok(nav.includes(`class="tone-green" href="/${prefix}photos/"`));
+      const nav = html.match(/<nav class="segments full-phone site-nav"[\s\S]*?<\/nav>/)[0];
+      assert.equal((nav.match(/<svg [^>]*aria-hidden="true">/g) ?? []).length, 3);
       for (const path of [`/${prefix}`, `/${prefix}work/`, `/${prefix}photos/`]) {
         assert.ok(nav.includes(`href="${path}"`), `Missing navigation link: ${path}`);
       }
       assert.doesNotMatch(html, /footer-controls|top-bar/);
       const themeControls = html.includes('<dialog class="lightbox"') ? 2 : 1;
-      assert.equal((html.match(/data-theme-choice="light"/g) ?? []).length, themeControls);
-      assert.equal((html.match(/data-theme-choice="dark"/g) ?? []).length, themeControls);
+      assert.equal((html.match(/<button[^>]* data-theme-toggle /g) ?? []).length, themeControls);
       assert.doesNotMatch(html, /\{\{/);
       assert.doesNotMatch(html, /github-project-meta\.js|api\.github\.com|data-github-repo|id="repoStrings"/);
     }
     assert.doesNotMatch(home, /class="home-hero"|class="home-photo"|home-photo-caption/);
-    assert.equal((home.match(/class="home-links"/g) ?? []).length, 1);
-    assert.equal((home.match(/class="home-card tone-/g) ?? []).length, 2);
-    assert.match(home, /<main class="home-main" id="home">\s*<div class="home-links">/);
+    assert.equal((home.match(/class="home-links grid two"/g) ?? []).length, 1);
+    assert.equal((home.match(/class="home-card card"/g) ?? []).length, 2);
+    assert.match(home, /<main class="home-main" id="home">\s*<div class="home-links grid two">/);
     const homePhotos = JSON.parse(home.match(/<script type="application\/json" id="homePhotos">([\s\S]*?)<\/script>/)[1]);
     assert.equal(homePhotos.length, projects.length);
     for (const [index, project] of projects.entries()) {
@@ -61,24 +57,24 @@ for (const prefix of ["", "de/"]) {
       assert.match(photo.picture, /alt="[^"]+"/);
       assert.match(photo.picture, /fetchpriority="high"/);
       const sizes = [...photo.picture.matchAll(/ sizes="([^"]+)"/g)].map((match) => match[1]);
-      assert.deepEqual(sizes, Array(3).fill("(min-width: 1440px) 620px, (min-width: 1100px) calc((100vw - 160px) / 2 - 20px), (min-width: 640px) 572px, calc(100vw - 68px)"));
+      assert.deepEqual(sizes, Array(3).fill("(min-width: 1280px) 578px, (min-width: 721px) calc(50vw - 62px), calc(100vw - 64px)"));
     }
     assert.match(home, /<noscript>\s*<picture>/);
     assert.match(home, /data-home-photo/);
-    assert.match(home, new RegExp(`class="home-card tone-blue" href="/${prefix}work/"`));
-    assert.match(home, new RegExp(`class="home-card tone-green" href="/${prefix}photos/"`));
+    assert.match(home, new RegExp(`class="home-card card" href="/${prefix}work/"`));
+    assert.match(home, new RegExp(`class="home-card card" href="/${prefix}photos/"`));
     assert.doesNotMatch(home, /class="home-art"/);
     assert.doesNotMatch(home, /id="projectList"|github-project-meta\.js/);
     assert.match(home, new RegExp(`href="/${prefix}" aria-current="page"`));
     assert.match(work, /id="projectList"/);
     assert.doesNotMatch(work, /class="photo-teaser"/);
     assert.doesNotMatch(work, /class="row-year"/);
-    assert.match(work, /class="project-card /);
+    assert.match(work, /class="project-card card/);
     assert.match(work, new RegExp(`href="/${prefix}work/" aria-current="page"`));
     assert.match(work, new RegExp(`rel="canonical" href="https://nibraun.de/${prefix}work/"`));
     assert.match(work, prefix === "" ? /href="\/de\/work\/" hreflang="de"/ : /href="\/work\/" hreflang="en"/);
     assert.equal((work.match(/<a[^>]+hreflang=/g) || []).length, 1);
-    assert.match(photos, /class="photo-project tone-green"/);
+    assert.match(photos, /class="photo-project card"/);
   });
 }
 
@@ -97,14 +93,14 @@ test("all localized pages share one sticky header with navigation and controls",
       const html = read(file);
       assert.doesNotMatch(html, /footer-controls|top-bar/, file);
       const header = html.match(/<header class="site-header">[\s\S]*?<\/header>/)[0];
-      assert.match(header, /class="site-nav"/);
-      assert.equal((header.match(/class="switch language-switch"/g) ?? []).length, 1, file);
-      assert.equal((header.match(/class="switch theme-switch"/g) ?? []).length, 1, file);
-      assert.match(html, /<\/header>\s*<div class="page/, file);
+      assert.match(header, /class="segments full-phone site-nav"/);
+      assert.equal((header.match(/class="segments language-switch"/g) ?? []).length, 1, file);
+      assert.equal((header.match(/class="icon-btn theme-toggle"/g) ?? []).length, 1, file);
+      assert.match(html, /<\/header>\s*<div class="wrap page/, file);
     }
   }
-  const css = read("src/tailwind.css");
-  assert.match(css, /\.site-header\s*\{[^}]*position: sticky;[^}]*border-bottom: 1px solid var\(--c-rule\);[^}]*\}/);
+  const css = read("css/site.css");
+  assert.match(css, /\.site-header\s*\{[^}]*position: sticky;[^}]*border-bottom: 1px solid var\(--line\);[^}]*\}/);
   assert.match(css, /body\s*\{[^}]*min-height: 100svh;/);
   assert.match(css, /\.page\s*\{[^}]*flex: 1;/);
 });
@@ -121,7 +117,7 @@ test("all back links reuse button styling while remaining navigation links", () 
       const backLinks = [...read(file).matchAll(/<a class="([^"]*\bgallery-back\b[^"]*)"([^>]*)>/g)];
       assert.ok(backLinks.length > 0, `Missing back link in ${file}`);
       for (const [, classes, attributes] of backLinks) {
-        assert.ok(classes.split(/\s+/).includes("button"), `Missing button styling in ${file}`);
+        assert.ok(classes.split(/\s+/).includes("btn"), `Missing button styling in ${file}`);
         assert.match(attributes, /href="\/[^"]*"/);
         assert.doesNotMatch(attributes, /role="button"/);
       }

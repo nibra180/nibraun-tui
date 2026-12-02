@@ -1,10 +1,13 @@
-<dialog class="project-dialog {{ project.tone }}" id="{{ project.id }}" aria-labelledby="{{ project.id }}-title">
+<dialog class="modal project-dialog" id="{{ project.id }}" aria-labelledby="{{ project.id }}-title">
   <div class="project-dialog-shell">
-    <div class="project-dialog-header">
-      <span class="mono">{{ project.kind }}</span>
-      <button class="project-dialog-close" type="button" aria-label="{{ t('work.closeProject') }}" autofocus><span aria-hidden="true">×</span></button>
+    <div class="modal-head">
+      <h2 id="{{ project.id }}-title">{{ project.name }}</h2>
+      <span class="sub">{{ project.kind }}{% if project.year %} · {{ project.year }}{% endif %}</span>
+      <button class="icon-btn project-dialog-close" type="button" aria-label="{{ t('work.closeProject') }}" autofocus>{% include '../icons/x.twig' %}</button>
     </div>
-    {% include 'project-screens.twig' %}
-    {% include 'project-info.twig' with {inDialog: true} %}
+    <div class="stack">
+      {% include 'project-screens.twig' %}
+      {% include 'project-info.twig' with {inDialog: true} %}
+    </div>
   </div>
 </dialog>

@@ -21,7 +21,8 @@ export function renderTemplate(name, context) {
       ogImage: false, ogLocale: null, ogLocaleAlternate: null,
       indexable: true, pageClass: "", legacyPath: null, jsonLd: null,
       footerWarikoda: false, backPath: null,
-      screenshotSizes: "(min-width: 1440px) 533px, (min-width: 1100px) calc((100vw - 128px) * 5 / 12 - 14px), (min-width: 640px) 592px, calc(100vw - 48px)",
+      // Wide project card: the screenshot takes three fifths of the card above 720px.
+      screenshotSizes: "(min-width: 1280px) 706px, (min-width: 721px) calc((100vw - 104px) * 0.6), calc(100vw - 64px)",
       ...legalPaths(context.lang ?? "en"),
       ...context,
     }));

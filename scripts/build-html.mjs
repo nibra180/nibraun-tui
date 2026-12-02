@@ -20,9 +20,9 @@ const LOCALES = {
   en: { path: "/", file: "index.html", ogLocale: "en_US" },
   de: { path: "/de/", file: "de/index.html", ogLocale: "de_DE" },
 };
-const TONES = ["red", "orange", "yellow", "green", "blue", "purple"];
 const PERSON_ID = `${SITE}/#person`;
-const HOME_CARD_SIZES = "(min-width: 1440px) 620px, (min-width: 1100px) calc((100vw - 160px) / 2 - 20px), (min-width: 640px) 572px, calc(100vw - 68px)";
+// Two cards side by side above 720px, inside the 1280px column with 16px card padding.
+const HOME_CARD_SIZES = "(min-width: 1280px) 578px, (min-width: 721px) calc(50vw - 62px), calc(100vw - 64px)";
 const translations = JSON.parse(read("translations.json"));
 const projects = JSON.parse(read("projects.json"));
 const projectImages = await buildProjectImages(root, projects);
@@ -30,7 +30,7 @@ const displayProjects = projects.map((project, index) => {
   const screenshots = (project.screenshots ?? (project.screenshot ? [project.screenshot] : []))
     .map(({ file }) => projectImages.get(file));
   return {
-    art: null, cover: null, repo: null, website: null, year: null, featured: false, ...project,
+    repo: null, website: null, year: null, featured: false, ...project,
     id: `project-${index}`,
     links: project.repo ? [
       { href: `${project.href}#readme`, labelKey: "work.readme" },
@@ -38,7 +38,6 @@ const displayProjects = projects.map((project, index) => {
     ] : [],
     screenshot: screenshots[0] ?? null,
     screenshots,
-    tone: `tone-${TONES[index % TONES.length]}`,
   };
 });
 const stack = JSON.parse(read("stack.json"));

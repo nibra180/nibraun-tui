@@ -4,15 +4,13 @@
 
 Persönliche Website für Niklas Braun: Softwareentwicklung und Fotografie.
 Navigation auf allen Seiten: **Home – Work – Photos** (Deutsch: Arbeit, Fotos).
-Gefüllte, abgerundete Icons und aktive Unterstreichung sind farbcodiert:
-Home violett, Work blau, Photos grün; kleine Beschriftungen behalten die Textfarbe.
 Standard Englisch; deutsche Seiten liegen unter `/de/`.
 
 | Seite | EN / DE | Inhalt |
 |---|---|---|
 | Home | `/` / `/de/` | Work/Photos-Vorschaukarten; Fotos-Kachel mit zufälligem Galerie-Titelbild |
-| Work | `/work/` / `/de/work/` | Projektindex mit Previews, Erfahrung, Stack und Kontakt; kein Fotoabschnitt |
-| Photos | `/photos/` / `/de/photos/` | Galerieübersicht mit kompakten Thumbnail-Karten |
+| Work | `/work/` / `/de/work/` | Projektkarten, Erfahrung, Stack und Kontakt; kein Fotoabschnitt |
+| Photos | `/photos/` / `/de/photos/` | Galerieübersicht mit Karten |
 | Galerie | `/photos/<slug>/` / `/de/photos/<slug>/` | Responsive Fotosequenz, optionale Bildunterschriften |
 | Impressum | `/imprint/` / `/de/impressum/` | Betreiber und Kontakt |
 | Datenschutz | `/privacy/` / `/de/datenschutz/` | Hosting, Browser-Speicher, E-Mail, Rechte |
@@ -21,9 +19,9 @@ Standard Englisch; deutsche Seiten liegen unter `/de/`.
 
 - Statischer Build mit Node.js; kein PHP oder Twig auf dem Webserver nötig
 - **Twig.js** (`twig`) als Build-Dependency; Templates in `src/templates/`
-- Tailwind CSS v4, CSS-first; Designsystem in `src/tailwind.css`
-- Geist für Fließtext und Headlines, Geist Mono für Labels und Daten; selbst gehostet in `fonts/`
-- Vanilla JS im Browser, keine Browser-Runtime-Dependencies
+- Fuge als Design-System: Kopien in `css/fuge/`, eigene Stile in `css/site.css`; kein CSS-Build
+- Inter, selbst gehostet in `css/fuge/fonts/`
+- Vanilla JS im Browser, keine Browser-Runtime-Dependencies; `css/fuge/theme.js` wechselt das Farbschema
 - `sharp` erzeugt optimierte AVIF-, WebP- und JPEG-Bilder beim Build
 
 ## Templates und Build
@@ -31,7 +29,8 @@ Standard Englisch; deutsche Seiten liegen unter `/de/`.
 - `src/templates/layout.twig`: gemeinsamer Seitenrahmen mit Blocks für Inhalt und Scripts
 - `pages/{home,work,photos,gallery,legal}.twig`: Seiten via `{% extends %}`
 - `partials/`: gemeinsamer Header, Footer, Theme-Steuerung und Browser-Scripts
-- `components/`: Picture, Projektcover, Projektzeile, Projektpreview und Fotokarte
+- `components/`: Picture, Projektcover, Projektkarte, Projektdialog und Fotokarte
+- `icons/`: Lucide-Icons als unveränderte Kopien aus `~/Private/dev/fuge/icons/`
 - Wiederkehrendes Markup über `{% include %}` teilen, nicht zwischen Seiten kopieren
 - `scripts/templates.mjs`: zentraler Renderer mit Autoescaping und strikter Variablenprüfung
 - `scripts/build-html.mjs`: Home/Work, Rechtstexte, strukturierte Daten, Sitemap und `llms.txt`
@@ -43,34 +42,36 @@ Standard Englisch; deutsche Seiten liegen unter `/de/`.
 - `|raw` nur für bewusst vertrauenswürdiges HTML und sicher serialisiertes Script-JSON
 - Script-JSON über `scriptJson()` erzeugen, damit Inhalte kein `<script>` schließen können
 
-## Designrichtung
+## Gestaltung
 
-**Radikal reduziert, Monokai Pro.** Zwei Themes: Light Sun und Dark.
-Farben ausschließlich aus den bestehenden `--c-*`-Tokens in `src/tailwind.css`.
+Die Oberfläche folgt Fuge. Regeln: `fuge/DESIGN.md`. Eingaben: `fuge.json`, danach `node fuge/fuge.mjs tokens`. Die Dateien unter `css/fuge/` sind Kopien und bleiben unverändert; eigene Stile stehen in `css/site.css`. Vor dem Abschluss einer Änderung an der Oberfläche: `node fuge/fuge.mjs check` und ein Screenshot in hell und dunkel.
 
-- Sechs Monokai-Akzente: Rot, Orange, Gelb, Grün, Blau und Violett
-- Eine schlichte, am oberen Rand fixierte (sticky) Kopfleiste auf allen Breiten: Navigation links, Sprachumschalter EN/DE und Theme-Control rechts am Inhaltsraster, dezente Trennlinie darunter
-- Work: Projektindex mit Hover-/Fokus-Previews auf Desktop; mobile Projektkarten
-- Home: Große Work/Photos-Kacheln, auf Desktop nebeneinander, mobil untereinander; kein separates Hero-Foto und kein sichtbarer Intro-Text.
-  Die Fotos-Kachel zeigt zufällig eines der Galerie-Titelbilder und verlinkt zur Fotoübersicht.
+- Profil App, Akzent-Farbton 290, keine Reihenfarben. Das Favicon ist ein Logo und behält seine eigenen Farben.
+- Die Prüfung liest das erzeugte HTML, nicht die Twig-Dateien: erst `npm run build`, dann `npm test`.
+- `partials/theme-init.twig` ist die Ausgabe von `node fuge/fuge.mjs head`. Nach einer Änderung an Akzent oder
+  Grundton in `fuge.json` neu erzeugen; ein Test vergleicht beides.
+- Kopfleiste auf allen Seiten, oben fixiert (sticky): Navigation als `.segments.full-phone` links,
+  Sprachumschalter EN/DE und Schema-Knopf rechts, Trennlinie darunter. Unter 420 px entfallen die Icons
+  der Navigation, damit die Leiste einzeilig bleibt.
+- Work: Projekte als Karten in `.grid.two`. Ein Projekt mit Screenshot nimmt die ganze Zeile; der Screenshot
+  öffnet die Detailansicht (`dialog.modal`). Projekte ohne Screenshot haben kein Titelbild.
+- Home: Work- und Fotos-Karte, ab 721 px nebeneinander; kein Hero-Foto und kein sichtbarer Intro-Text.
+  Die Fotos-Karte zeigt zufällig eines der Galerie-Titelbilder und verlinkt zur Fotoübersicht.
   Ohne JavaScript erscheint das Titelbild der ersten Galerie. Keine Einblendanimationen.
-- Fotoübersicht: kleine Thumbnails mit getöntem Rahmen, ohne `border-top`;
-  dezenter Zoom bei Hover/Fokus
-- Gemeinsame Außenbreite und Headerposition auf allen Seiten; stabiler Scrollbar-Platz
-- Unter 480 px bleibt die Kopfleiste einzeilig: Navigationslabels stehen unter den Icons, die Controls rechts daneben.
-  Gemeinsames Markup per Partial wiederverwenden.
-- Mobil nutzen Fotokarten die volle Inhaltsbreite; Desktop-Karten bleiben kompakt
-- Akzentfarben erreichen nicht immer ausreichenden Kontrast für kleine Schrift;
-  Fließtext und kleine Labels verwenden Vordergrundtokens
+- Fotoübersicht: Karten in `.grid`, je nach Breite drei, zwei oder eine pro Zeile.
+- Galerie: Bis 720 px laufen die Fotos bis an die Bildschirmränder; die Rasteransicht gibt es ab 721 px.
+- Der eine Umbruchpunkt liegt bei 720 px. Die `sizes`-Angaben in `scripts/` rechnen mit der 1280 px breiten
+  Spalte und den Abständen aus `app.css`; bei einer Änderung am Layout mit anpassen.
+- Gemeinsames Markup per Partial wiederverwenden.
 
 ## Konventionen
 
-- Eigene Styles nur in `src/tailwind.css`; keine Inline-Styles oder neuen Hex-Werte außerhalb der Tokens
-- Kein zusätzliches `*`-Reset: Tailwind Preflight übernimmt das
+- Eigene Styles nur in `css/site.css`, Farben und Maße nur als Variablen aus `css/fuge/tokens.css`; keine Inline-Styles
+- Kein zusätzliches `*`-Reset: `css/fuge/base.css` übernimmt das
 - Sections mit `<!-- ==================== NAME ==================== -->` markieren
 - Semantisches HTML, sichtbarer Fokus, passende `aria-current`-Zustände und Touch-Ziele
 - `prefers-reduced-motion` respektieren; keine Endlosschleifen oder unnötigen Animationen
-- Browserlogik in den Script-Partials, eingebunden im gemeinsamen `DOMContentLoaded`-Handler;
+- Browserlogik in den Script-Partials, eingebunden im gemeinsamen Modul-Script am Ende von `layout.twig`;
   Theme-Initialisierung vor dem ersten Paint ist die Ausnahme
 - Website-Texte ausschließlich in `translations.json`, jeweils Deutsch und Englisch
 - Code-Kommentare und Commit-Messages auf Englisch; keine Emojis in Dokumentationen
@@ -104,19 +105,18 @@ Farben ausschließlich aus den bestehenden `--c-*`-Tokens in `src/tailwind.css`.
 
 ```bash
 npm install
-npm run build       # CSS, alle lokalisierten HTML-Seiten, Bilder, Sitemap und llms.txt
-npm run build:html  # Nur HTML/Bilder und Metadaten
-npm run build:css   # Nur CSS
-npm test
+npm run build       # Alle lokalisierten HTML-Seiten, Bilder, Sitemap und llms.txt
+npm run tokens      # css/fuge/tokens.css nach einer Änderung an fuge.json
+npm test            # Tests und Fuge-Prüfung; liest das gebaute HTML
 npm run serve       # Statischer Server auf http://localhost:8000
 npm run deploy      # Build, Tests und rsync nach hafen:/srv/nibraun.de
 ```
 
 Deploy ins Webserver-Root: `index.html`, `work/`, `photos/`, `imprint/`, `privacy/`, `de/`,
-`dist/tailwind.css`, `fonts/`, `img/`, `robots.txt`,
+`css/`, `img/`, `robots.txt`,
 `sitemap.xml` und `llms.txt`.
 
-Nicht deployen: `src/`, `scripts/`, `node_modules/`, `photo-originals/` oder
+Nicht deployen: `src/`, `scripts/`, `fuge/`, `fuge.json`, `node_modules/`, `photo-originals/` oder
 Konfigurationsdateien mit Zugangsdaten. Alle Pfade sind domain-root-relativ.
 Weitere Build- und Fotografiehinweise stehen in `README.md`.
 

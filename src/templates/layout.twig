@@ -8,7 +8,6 @@
     <meta name="description" content="{{ description }}" />
     <meta name="author" content="Niklas Braun" />
     <meta name="robots" content="{{ indexable ? 'index, follow' : 'noindex' }}" />
-    <meta name="theme-color" content="#f8efe7" />
     <meta property="og:type" content="{{ ogType|default('website') }}" />
     <meta property="og:title" content="{{ ogTitle|default(title) }}" />
     <meta property="og:description" content="{{ ogDescription|default(description) }}" />
@@ -35,10 +34,14 @@
     {% endif %}
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
     <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" href="/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="/fonts/GeistMono-Variable.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/dist/tailwind.css" />
+    {# Output of "node fuge/fuge.mjs head": sets scheme and contrast before first paint. #}
     {% include 'partials/theme-init.twig' %}
+    <link rel="preload" href="/css/fuge/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/css/fuge/fonts.css" />
+    <link rel="stylesheet" href="/css/fuge/tokens.css" />
+    <link rel="stylesheet" href="/css/fuge/base.css" />
+    <link rel="stylesheet" href="/css/fuge/app.css" />
+    <link rel="stylesheet" href="/css/site.css" />
     {% if legacyPath|default(false) %}
     <script>if (new URLSearchParams(location.search).get("lang") === "de") location.replace({{ legacyPath|raw }});</script>
     {% endif %}
@@ -49,16 +52,16 @@
     <a class="skip-link" href="#{{ mainId }}">{{ skipLabel }}</a>
     <!-- ==================== HEADER ==================== -->
     {% include 'partials/header.twig' %}
-    <div class="page {{ pageClass|default('') }}">
+    <div class="wrap page {{ pageClass|default('') }}">
       {% block content %}{% endblock %}
       <!-- ==================== FOOTER ==================== -->
       {% include 'partials/footer.twig' %}
     </div>
-    <script>
-      document.addEventListener("DOMContentLoaded", () => {
-        {% include 'partials/theme-script.twig' %}
-        {% block scripts %}{% endblock %}
-      });
+    {# A module runs once the document is parsed, so the dialogs below already exist. #}
+    <script type="module">
+      import { onThemeChange, setTheme } from "/css/fuge/theme.js";
+      {% include 'partials/theme-script.twig' %}
+      {% block scripts %}{% endblock %}
     </script>
     {% block scriptData %}{% endblock %}
   </body>

@@ -4,6 +4,7 @@ import { readFileSync } from "node:fs";
 import { Script } from "node:vm";
 import { pictureData, renderTemplate, scriptJson } from "./templates.mjs";
 import { LEGAL_ROUTES } from "./paths.mjs";
+import { head } from "../fuge/fuge.mjs";
 
 const translations = JSON.parse(readFileSync(new URL("../translations.json", import.meta.url), "utf8"));
 const t = (key) => {
@@ -29,19 +30,25 @@ test("Twig inheritance and shared includes produce the page layout", () => {
   const html = renderTemplate("pages/photos.twig", context);
   assert.equal((html.match(/class="site-header"/g) ?? []).length, 1);
   assert.equal((html.match(/class="site-footer"/g) ?? []).length, 1);
-  assert.equal((html.match(/function applyTheme/g) ?? []).length, 1);
+  assert.equal((html.match(/function syncThemeToggles/g) ?? []).length, 1);
+  assert.equal((html.match(/import \{ onThemeChange, setTheme \} from "\/css\/fuge\/theme\.js";/g) ?? []).length, 1);
   assert.doesNotMatch(html, /updateHeaderControls|is-away-from-top/);
   assert.match(html, /href="\/photos\/" aria-current="page"/);
   assert.match(html, /My photography projects will appear here soon\./);
   assert.doesNotMatch(html, /\{%|\{\{/);
 });
 
-test("the lightbox reuses theme controls immediately before the close button", () => {
+test("the lightbox reuses the theme toggle immediately before the close button", () => {
   const html = renderTemplate("partials/lightbox.twig", { t });
   const header = html.match(/<div class="lightbox-header">([\s\S]*?)<\/div>\s*<div class="lightbox-stage">/)[1];
-  assert.match(header, /class="switch theme-switch"/);
-  assert.equal((header.match(/data-theme-choice=/g) ?? []).length, 2);
-  assert.ok(header.indexOf('class="switch theme-switch"') < header.indexOf('class="lightbox-close"'));
+  assert.equal((header.match(/data-theme-toggle/g) ?? []).length, 1);
+  assert.ok(header.indexOf("data-theme-toggle") < header.indexOf("lightbox-close"));
+});
+
+test("the head snippet matches the colors in fuge.json", () => {
+  const config = JSON.parse(readFileSync(new URL("../fuge.json", import.meta.url), "utf8"));
+  const partial = readFileSync(new URL("../src/templates/partials/theme-init.twig", import.meta.url), "utf8");
+  assert.equal(partial, head(config), "run: node fuge/fuge.mjs head > src/templates/partials/theme-init.twig");
 });
 
 test("the lightbox visibly explains backdrop dismissal in both languages", () => {
@@ -53,39 +60,34 @@ test("the lightbox visibly explains backdrop dismissal in both languages", () =>
   }
 });
 
-test("theme switches stay synchronized, persist the preference and retain focus", () => {
+test("theme toggles switch the scheme through theme.js and stay synchronized", () => {
   const root = { dataset: { theme: "light" } };
-  const stored = {};
-  let focused;
-  const groups = Array.from({ length: 3 }, () => {
-    const buttons = ["light", "dark"].map((theme) => ({
-      dataset: { themeChoice: theme }, attributes: {},
-      setAttribute(name, value) { this.attributes[name] = value; },
-      addEventListener(type, listener) { this.click = listener; },
-      focus(options) { focused = { button: this, options }; },
-    }));
-    const group = { querySelector: () => buttons.find((button) => button.attributes["aria-pressed"] === "true") };
-    for (const button of buttons) button.closest = () => group;
-    return buttons;
-  });
-  const meta = { setAttribute() {} };
+  const choices = [];
+  const listeners = [];
+  const toggles = Array.from({ length: 3 }, () => ({
+    attributes: {},
+    setAttribute(name, value) { this.attributes[name] = value; },
+    addEventListener(type, listener) { this.click = listener; },
+  }));
   const themeScript = new Script(readFileSync(new URL("../src/templates/partials/theme-script.twig", import.meta.url), "utf8"));
   themeScript.runInNewContext({
-    document: { documentElement: root, querySelectorAll: () => groups.flat(), querySelector: () => meta },
-    getComputedStyle: () => ({ getPropertyValue: () => "background" }),
-    localStorage: { setItem: (key, value) => { stored[key] = value; } },
+    document: { documentElement: root, querySelectorAll: () => toggles },
+    // Stands in for css/fuge/theme.js, which stores the choice and sets data-theme.
+    setTheme: (choice) => {
+      choices.push(choice);
+      root.dataset.theme = choice;
+      listeners.forEach((listener) => listener());
+    },
+    onThemeChange: (listener) => listeners.push(listener),
   });
-  assert.equal(stored.theme, undefined, "initialization does not store a preference");
-  groups[2][0].click();
-  assert.equal(root.dataset.theme, "dark");
-  assert.equal(stored.theme, "dark");
-  assert.ok(groups.every(([light, dark]) => light.attributes["aria-pressed"] === "false" && dark.attributes["aria-pressed"] === "true"));
-  assert.equal(focused.button, groups[2][1]);
-  assert.equal(focused.options.preventScroll, true);
-  groups[2][1].click();
-  assert.equal(root.dataset.theme, "light");
-  assert.equal(stored.theme, "light");
-  assert.equal(focused.button, groups[2][0]);
+  assert.deepEqual(choices, [], "initialization does not store a preference");
+  assert.ok(toggles.every((toggle) => toggle.attributes["aria-pressed"] === "false"));
+  toggles[2].click();
+  assert.deepEqual(choices, ["dark"]);
+  assert.ok(toggles.every((toggle) => toggle.attributes["aria-pressed"] === "true"));
+  toggles[0].click();
+  assert.deepEqual(choices, ["dark", "light"]);
+  assert.ok(toggles.every((toggle) => toggle.attributes["aria-pressed"] === "false"));
 });
 
 test("Twig autoescapes text and attributes without double escaping", () => {
@@ -101,17 +103,9 @@ test("Twig autoescapes text and attributes without double escaping", () => {
   assert.doesNotMatch(output, /fetchpriority/);
 });
 
-test("project art renders decorative gradient placeholders without the old sprite or cover words", () => {
-  for (const art of ["drift", "toolbar", "sippy", "campalong"]) {
-    const html = renderTemplate("components/cover.twig", { project: { art, cover: "Cover word", name: "Project", screenshot: null } });
-    assert.match(html, new RegExp(`<span class="cover cover-placeholder cover-${art}" aria-hidden="true"></span>`));
-    assert.doesNotMatch(html, /<svg|<use|covers\.svg|Cover word|Project/);
-  }
-});
-
-test("screenshots take precedence over gradient art and text remains the fallback without art", () => {
+test("a screenshot is the project cover and the project name is the fallback", () => {
   const project = {
-    name: "Project", cover: "Cover word", art: "drift", featured: true,
+    name: "Project", featured: true,
     screenshot: {
       src: "/img/project.webp", srcset: "/img/project.webp 1200w",
       width: 1200, height: 800, altKey: "work.drift.screenshotAlt",
@@ -121,11 +115,8 @@ test("screenshots take precedence over gradient art and text remains the fallbac
   assert.match(html, /class="cover cover-screenshot"/);
   assert.match(html, /src="\/img\/project\.webp"/);
   assert.match(html, /loading="eager" fetchpriority="high"/);
-  assert.doesNotMatch(html, /cover-placeholder|Cover word/);
-  const fallback = renderTemplate("components/cover.twig", { project: { name: "Project", cover: "Cover word", art: null, screenshot: null } });
-  assert.match(fallback, /aria-hidden="true">Cover word<\/span>/);
-  const name = renderTemplate("components/cover.twig", { project: { name: "Project", cover: null, art: null, screenshot: null } });
-  assert.match(name, /aria-hidden="true">Project<\/span>/);
+  const fallback = renderTemplate("components/cover.twig", { project: { name: "Project", screenshot: null } });
+  assert.match(fallback, /<span class="cover" aria-hidden="true">Project<\/span>/);
 });
 
 test("missing required variables and translations fail the build", () => {
@@ -173,7 +164,7 @@ test("Home cards work without JavaScript and without galleries", () => {
   const html = renderTemplate("pages/home.twig", values);
   assert.match(html, /<noscript>\s*<picture>/);
   assert.match(html, /data-home-photo/);
-  assert.equal((html.match(/class="home-card tone-/g) ?? []).length, 2);
+  assert.equal((html.match(/class="home-card card"/g) ?? []).length, 2);
   assert.doesNotMatch(html, /class="home-hero"|class="home-photo"/);
   const empty = renderTemplate("pages/home.twig", { ...values, homeThumbnail: null });
   assert.equal((empty.match(/class="home-card-placeholder"/g) ?? []).length, 2);
@@ -190,7 +181,8 @@ test("all generated inline browser scripts are valid JavaScript", () => {
       const html = readFileSync(new URL(`../${prefix}${file}`, import.meta.url), "utf8");
       for (const match of html.matchAll(/<script([^>]*)>([\s\S]*?)<\/script>/g)) {
         if (/type="application\/(?:ld\+)?json"/.test(match[1])) JSON.parse(match[2]);
-        else if (!/src=/.test(match[1])) assert.doesNotThrow(() => new Script(match[2], { filename: file }));
+        // Script cannot parse a module's import declarations; the rest of the module is checked as a script.
+        else if (!/src=/.test(match[1])) assert.doesNotThrow(() => new Script(match[2].replace(/^\s*import [^;]+;$/gm, ""), { filename: file }));
       }
     }
   }

@@ -65,7 +65,7 @@ test("the teaser leads the gallery and thumbnail without reordering the remainin
       assert.deepEqual(imageLinks.map((match) => match[1]), fullSources);
       assert.ok(imageLinks.every((match) => match[2].includes("A tree.")));
       assert.match(html, /<dialog class="lightbox"/);
-      assert.match(html, /class="lightbox-announcement" role="status" aria-atomic="true"/);
+      assert.match(html, /class="sr-only lightbox-announcement" role="status" aria-atomic="true"/);
       assert.doesNotMatch(pages.get(`${prefix}photos/index.html`), /<dialog/);
       const tags = html.match(/<img[^>]*>/g);
       assert.match(tags[0], /loading="eager" fetchpriority="high"/);
@@ -95,7 +95,7 @@ test("gallery produces responsive, stripped, upright variants and localized link
   const { groups } = await buildPhotos(options);
   assert.equal(groups.length, 2);
   const overview = pages.get("de/photos/index.html");
-  assert.match(overview, /class="photo-project tone-green" href="\/de\/photos\/forest\/"/);
+  assert.match(overview, /class="photo-project card" href="\/de\/photos\/forest\/"/);
   assert.match(overview, /<picture>/);
   assert.match(overview, /alt="A tree\."/);
   assert.match(overview, /<h2>Forest<\/h2>/);
@@ -113,8 +113,8 @@ test("gallery produces responsive, stripped, upright variants and localized link
   assert.equal(eagerSizes.length, 3, "AVIF, WebP and JPEG all declare sizes");
   assert.ok(eagerSizes.every((sizes) => sizes === eagerSizes[0] && !sizes.startsWith("auto")));
   assert.deepEqual(lazySizes, eagerSizes.map((sizes) => `auto, ${sizes}`));
-  assert.match(eagerSizes[0], /min-width: 1100px/);
-  assert.match(eagerSizes[0], /min-width: 640px/);
+  assert.match(eagerSizes[0], /min-width: 1280px/);
+  assert.match(eagerSizes[0], /min-width: 721px/);
   assert.match(eagerSizes[0], /100vw$/);
   assert.match(pictures[0], /loading="eager" fetchpriority="high"/);
   assert.match(pictures[1], /loading="lazy"/);

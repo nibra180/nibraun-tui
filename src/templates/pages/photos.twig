@@ -3,13 +3,13 @@
 {% block content %}
 <!-- ==================== PHOTOS ==================== -->
 <main class="photos-main" id="photos">
-  <h1 class="photos-title">{{ heading }}</h1>
+  <h1>{{ heading }}</h1>
   {% if galleries|length %}
-  <ul class="photo-projects">
+  <ul class="photo-projects grid">
     {% for gallery in galleries %}{% include '../components/photo-card.twig' %}{% endfor %}
   </ul>
   {% else %}
-  <p class="photos-description">{{ t('photos.empty') }}</p>
+  <p class="empty">{{ t('photos.empty') }}</p>
   {% endif %}
 </main>
 {% endblock %}

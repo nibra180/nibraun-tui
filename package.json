@@ -4,11 +4,10 @@
   "description": "Personal portfolio website for Niklas Braun.",
   "main": "index.html",
   "scripts": {
-    "build": "npm run build:css && npm run build:html",
-    "build:css": "tailwindcss -i ./src/tailwind.css -o ./dist/tailwind.css --minify",
-    "build:html": "node scripts/build-html.mjs",
-    "test": "node --test scripts/*.test.mjs",
-    "dev": "tailwindcss -i ./src/tailwind.css -o ./dist/tailwind.css --watch",
+    "build": "node scripts/build-html.mjs",
+    "tokens": "node fuge/fuge.mjs tokens",
+    "check": "node fuge/fuge.mjs check",
+    "test": "node --test scripts/*.test.mjs && node fuge/fuge.mjs check",
     "serve": "python3 -m http.server 8000",
     "deploy": "scripts/deploy.sh"
   },
@@ -25,9 +24,7 @@
   },
   "homepage": "https://github.com/nibra180/nibraun-tui#readme",
   "devDependencies": {
-    "@tailwindcss/cli": "^4.3.3",
     "sharp": "^0.35.5",
-    "tailwindcss": "^4.3.3",
     "twig": "^3.0.0"
   }
 }
