@@ -55,7 +55,7 @@
 	--glow-fog: #262a31;
 	--glow-rock: #1f2b40;
 	--glow-grain: 0.3;
-	--marker: rgb(214 160 40 / 0.44);
+	--marker: #f0cd52;
 	--marker-blend: normal;
 }
 
@@ -73,7 +73,7 @@
 		--glow-fog: #262a31;
 		--glow-rock: #1f2b40;
 		--glow-grain: 0.3;
-		--marker: rgb(214 160 40 / 0.44);
+		--marker: #f0cd52;
 		--marker-blend: normal;
 	}
 }
@@ -1450,6 +1450,25 @@ main:has(.intro.has-glow) {
 	mix-blend-mode: var(--marker-blend);
 	-webkit-box-decoration-break: clone;
 	box-decoration-break: clone;
+}
+
+/* Dark scheme: inverted, a solid yellow stroke with dark text. The stroke covers every
+   letter completely and fades only in the padding, so the first and last letters stay
+   readable; the end padding also keeps following punctuation off the stroke. */
+:root[data-theme='dark'] .marker {
+	padding-inline-end: 0.14em;
+	margin-inline-end: -0.02em;
+	color: #181d16;
+	background-image: linear-gradient(100deg, transparent, var(--marker) 0.16em, var(--marker) calc(100% - 0.1em), transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) .marker {
+		padding-inline-end: 0.14em;
+		margin-inline-end: -0.02em;
+		color: #181d16;
+		background-image: linear-gradient(100deg, transparent, var(--marker) 0.16em, var(--marker) calc(100% - 0.1em), transparent);
+	}
 }
 
 /* The paper halo that keeps the contour lines off the home statement would wash out the stroke. */
