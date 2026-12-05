@@ -38,6 +38,8 @@
 	--glow-rock: #b3bccd;
 	--glow-grain: 0.45;
 	/* Highlighter behind key phrases in the statements. */
+	--topo: 0.13;
+	--topo-index: 0.24;
 	--marker: rgb(255 218 70 / 0.82);
 	--marker-blend: multiply;
 	--grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -55,6 +57,8 @@
 	--glow-fog: #262a31;
 	--glow-rock: #1f2b40;
 	--glow-grain: 0.3;
+	--topo: 0.26;
+	--topo-index: 0.46;
 	--marker: #f0cd52;
 	--marker-blend: normal;
 }
@@ -73,6 +77,8 @@
 		--glow-fog: #262a31;
 		--glow-rock: #1f2b40;
 		--glow-grain: 0.3;
+		--topo: 0.26;
+		--topo-index: 0.46;
 		--marker: #f0cd52;
 		--marker-blend: normal;
 	}
@@ -1226,7 +1232,7 @@ html.lightbox-open {
 	fill: none;
 	stroke: currentColor;
 	stroke-width: 1px;
-	stroke-opacity: 0.13;
+	stroke-opacity: var(--topo);
 	stroke-linejoin: round;
 	vector-effect: non-scaling-stroke;
 }
@@ -1236,7 +1242,7 @@ html.lightbox-open {
 	vector-effect: non-scaling-stroke;
 }
 .intro-topo .topo .ix {
-	stroke-opacity: 0.24;
+	stroke-opacity: var(--topo-index);
 }
 /* Like a label on a map: the lines stop short of the letters. */
 .intro.has-topo .statement {

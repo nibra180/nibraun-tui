@@ -32,7 +32,7 @@ test("ink and muted text reach WCAG AA contrast on paper in both schemes", () =>
 
 test("the dark scheme redefines every color token, with and without JavaScript", () => {
   const colors = Object.keys(dark);
-  assert.deepEqual(colors, ["--paper", "--ink", "--muted", "--line", "--plate", "--scrim", "--glow-gold", "--glow-fog", "--glow-rock", "--glow-grain", "--marker", "--marker-blend"]);
+  assert.deepEqual(colors, ["--paper", "--ink", "--muted", "--line", "--plate", "--scrim", "--glow-gold", "--glow-fog", "--glow-rock", "--glow-grain", "--topo", "--topo-index", "--marker", "--marker-blend"]);
   for (const token of colors) assert.ok(light[token], `${token} is missing in the light scheme`);
   // Without JavaScript nothing sets data-theme; the media query must carry the same values.
   const fallback = css.match(/@media \(prefers-color-scheme: dark\) \{\s*:root:not\(\[data-theme\]\) \{([^}]*)\}/)[1];
