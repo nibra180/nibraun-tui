@@ -21,16 +21,11 @@
     "name": "Admin Toolbar",
     "year": "2026",
     "kind": "Shopware 6",
-    "screenshots": [
-      { "file": "admin-toolbar-category.png", "altKey": "work.adminToolbar.categoryAlt", "captionKey": "work.adminToolbar.categoryView" },
-      { "file": "admin-toolbar-variants.png", "altKey": "work.adminToolbar.variantsAlt", "captionKey": "work.adminToolbar.variantsView" },
-      { "file": "admin-toolbar-customer.png", "altKey": "work.adminToolbar.customerAlt", "captionKey": "work.adminToolbar.customerView" },
-      { "file": "admin-toolbar-theme-compile.png", "altKey": "work.adminToolbar.themeCompileAlt", "captionKey": "work.adminToolbar.themeCompileView" }
-    ],
     "stack": "Shopware 6 · PHP · Twig · JavaScript",
     "href": "https://github.com/WariKoda/WakoPluginAdminToolbar",
     "repo": "WariKoda/WakoPluginAdminToolbar",
     "language": "PHP",
+    "glow": true,
     "descriptionKey": "work.adminToolbar.description"
   }
 ]

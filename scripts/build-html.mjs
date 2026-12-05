@@ -31,7 +31,7 @@ const displayProjects = projects.map((project) => {
     .map(({ file }) => projectImages.get(file));
   const slug = slugify(project.name);
   return {
-    repo: null, website: null, year: null, featured: false, wallpaper: null, ...project,
+    repo: null, website: null, year: null, featured: false, wallpaper: null, glow: false, ...project,
     slug, dialogId: `${slug}-details`,
     links: project.repo ? [
       { href: `${project.href}#readme`, labelKey: "work.readme" },
@@ -57,6 +57,7 @@ const experienceYears = (now = new Date()) => {
 };
 
 // A project's optional "wallpaper" names one gallery photo; its screenshot window sits on that photo.
+// A project without screenshots can set "glow": true for the soft color fields of the Work intro.
 function projectsFor(locale, galleries) {
   return displayProjects.map((project) => {
     if (!project.wallpaper) return project;

@@ -107,6 +107,13 @@ for (const prefix of ["", "de/"]) {
       assert.match(stage, /<img class="window" src="\/img\/projects\/[a-z0-9-]+-\d+\.webp"/);
       assert.ok(section.includes(`${strings["work.wallpaper"]}: <a href="/${prefix}photos/${gallery.slug}/">${strings[gallery.titleKey]}`));
     }
+    // Color fields stand in for a project without screenshots and carry no image.
+    for (const project of workProjects.filter((item) => item.glow)) {
+      const section = sectionOf(work, project);
+      assert.equal(project.screenshots, undefined, `${project.name}: color fields replace screenshots`);
+      assert.equal((section.match(/class="photo wide glow-field" aria-hidden="true"/g) ?? []).length, 1);
+      assert.doesNotMatch(section, /<img|data-project-dialog/);
+    }
     for (const project of workProjects) {
       const section = sectionOf(work, project);
       const shots = project.screenshots ?? [];

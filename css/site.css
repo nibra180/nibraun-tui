@@ -1431,7 +1431,8 @@ main:has(.intro.has-glow) {
 	opacity: var(--glow-grain);
 }
 
-.intro-glow i {
+.intro-glow i,
+.stage-glow i {
 	position: absolute;
 	border-radius: 50%;
 	background: radial-gradient(closest-side, var(--c), transparent);
@@ -1448,6 +1449,37 @@ main:has(.intro.has-glow) {
 	.intro-glow i:nth-child(3) { width: 130%; height: 75%; left: -60%; top: -5%; }
 	.intro-glow i:nth-child(4) { width: 100%; height: 50%; left: 20%; top: 34%; }
 }
+
+/* The same fields as an image for a project without screenshots. */
+.glow-field {
+	background: var(--paper);
+}
+
+@media (min-width: 721px) {
+	.glow-field.wide {
+		aspect-ratio: 21 / 9;
+	}
+}
+
+.glow-field::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background-image: var(--grain);
+	mix-blend-mode: overlay;
+	opacity: var(--glow-grain);
+	pointer-events: none;
+}
+
+.stage-glow {
+	position: absolute;
+	inset: 0;
+}
+
+.stage-glow i:nth-child(1) { --c: var(--glow-gold); width: 75%; height: 130%; right: -20%; top: -15%; }
+.stage-glow i:nth-child(2) { --c: var(--glow-rock); width: 60%; height: 120%; left: 25%; top: -30%; }
+.stage-glow i:nth-child(3) { --c: var(--glow-fog); width: 75%; height: 130%; left: -25%; top: -10%; }
+.stage-glow i:nth-child(4) { --c: var(--glow-gold); width: 50%; height: 80%; left: 10%; top: 50%; opacity: 0.6; }
 
 /* The fields drift slowly, 34 to 52 seconds per direction. */
 @media (prefers-reduced-motion: no-preference) {

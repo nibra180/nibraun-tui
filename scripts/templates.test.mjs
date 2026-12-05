@@ -109,7 +109,7 @@ const wallpaper = {
   href: "/photos/dolomiti/", titleKey: "photos.dolomiti.title", year: 2024,
 };
 const project = {
-  name: "Project", slug: "project", dialogId: "project-details", featured: true, wallpaper,
+  name: "Project", slug: "project", dialogId: "project-details", featured: true, wallpaper, glow: false,
   screenshot, screenshots: [screenshot],
 };
 const figure = (values) => renderTemplate("components/project-figure.twig", {

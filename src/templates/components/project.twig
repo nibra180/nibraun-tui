@@ -13,6 +13,11 @@
   </div>
   {% else %}
   {% include 'project-text.twig' %}
+  {% if project.glow %}
+  <figure class="figure">
+    <div class="photo wide glow-field" aria-hidden="true"><span class="stage-glow"><i></i><i></i><i></i><i></i></span></div>
+  </figure>
+  {% endif %}
   {% include 'project-meta.twig' %}
   {% endif %}
   {% if project.screenshots|length > 1 %}
