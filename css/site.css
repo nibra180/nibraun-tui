@@ -282,15 +282,26 @@ button {
 	display: flex;
 	align-items: center;
 	gap: clamp(0.75rem, 3vw, 1.75rem);
-	min-height: 3.25rem;
+	min-height: 3.25em;
 }
 
+/* Sizes in em, so the whole bar scales with the font size of .wrap when it shrinks. */
 .site-header a,
 .language-switch span {
 	display: inline-flex;
 	align-items: center;
-	min-height: 2.75rem;
+	min-height: 2.75em;
 	text-decoration: none;
+}
+
+.site-header .icon-btn {
+	width: 2.75em;
+	height: 2.75em;
+}
+
+.site-header svg {
+	width: 1.1em;
+	height: 1.1em;
 }
 
 .site-name {
@@ -1268,9 +1279,16 @@ html.lightbox-open {
    `animation-timeline`, so the timeline always comes after it. */
 @supports (animation-timeline: view()) {
 	@media (prefers-reduced-motion: no-preference) {
-		/* The header's hairline appears once the page scrolls. */
+		/* The header's hairline appears and the bar with its contents shrinks
+		   once the page scrolls. */
 		.site-header {
 			animation: header-line linear both;
+			animation-timeline: scroll();
+			animation-range: 0 4rem;
+		}
+
+		.site-header .wrap {
+			animation: header-shrink linear both;
 			animation-timeline: scroll();
 			animation-range: 0 4rem;
 		}
@@ -1319,6 +1337,13 @@ html.lightbox-open {
 @keyframes header-line {
 	from {
 		border-bottom-color: transparent;
+	}
+}
+
+@keyframes header-shrink {
+	to {
+		font-size: 0.875em;
+		min-height: 2.75em;
 	}
 }
 
