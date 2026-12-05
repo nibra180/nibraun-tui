@@ -349,15 +349,9 @@ button {
 }
 
 /* ==================== PAGE ==================== */
+/* No fade-in for the whole page: text shows with the first paint. */
 main {
 	flex: 1;
-	animation: fade 0.5s var(--ease) both;
-}
-
-@keyframes fade {
-	from {
-		opacity: 0;
-	}
 }
 
 .intro {
@@ -1187,10 +1181,6 @@ html.lightbox-open {
 }
 
 @media (prefers-reduced-motion: reduce) {
-	main {
-		animation: none;
-	}
-
 	*,
 	*::before,
 	*::after {
@@ -1285,11 +1275,13 @@ html.lightbox-open {
 			animation-range: 0 4rem;
 		}
 
-		/* Sections fade in and rise slightly as they enter the viewport. */
+		/* Sections fade in and rise slightly as they enter the viewport. The range is a
+		   fixed distance, not a share of the element: a tall block that is already on
+		   screen at load must not stay half transparent until the page scrolls. */
 		main .section > * {
 			animation: reveal linear both;
 			animation-timeline: view();
-			animation-range: entry 0% entry 60%;
+			animation-range: entry 0px entry 6rem;
 		}
 
 		/* The window moves faster than the photo behind it. The stage clips its
