@@ -12,7 +12,15 @@
     <meta property="og:title" content="MISC — Niklas Braun" />
     <meta property="og:description" content="Individual photographs of the city, music and nature." />
     <meta property="og:url" content="https://nibraun.de/photos/misc/" />
-                <link rel="canonical" href="https://nibraun.de/photos/misc/" />
+            <meta property="og:image" content="https://nibraun.de/img/photos/d61009fc864bf6cefee7-1200.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="675" />
+    <meta property="og:image:alt" content="A black and white view of the Elbphilharmonie and Hamburg harbour beneath dark clouds with rays of sunlight." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="MISC — Niklas Braun" />
+    <meta name="twitter:description" content="Individual photographs of the city, music and nature." />
+    <meta name="twitter:image" content="https://nibraun.de/img/photos/d61009fc864bf6cefee7-1200.jpg" />
+            <link rel="canonical" href="https://nibraun.de/photos/misc/" />
     <link rel="alternate" hreflang="en" href="https://nibraun.de/photos/misc/" />
     <link rel="alternate" hreflang="de" href="https://nibraun.de/de/photos/misc/" />
     <link rel="alternate" hreflang="x-default" href="https://nibraun.de/photos/misc/" />
@@ -20,26 +28,21 @@
     <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
     
     <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f2f3f7">
+<meta name="theme-color" content="#f5f5f4">
 <script>
 	(() => {
-		let theme = null;
-		let contrast = null;
+		let choice = null;
 		try {
-			theme = localStorage.getItem('fuge-theme');
-			contrast = localStorage.getItem('fuge-contrast');
+			choice = localStorage.getItem('theme');
 		} catch {}
-		if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-		document.documentElement.dataset.theme = theme;
-		if (contrast === 'high') document.documentElement.dataset.contrast = 'high';
-		document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0d0e11' : '#f2f3f7';
+		if (choice !== 'light' && choice !== 'dark') choice = 'system';
+		const dark = choice === 'dark' || (choice === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+		document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+		document.documentElement.dataset.themeChoice = choice;
+		document.querySelector('meta[name="theme-color"]').content = dark ? '#10120f' : '#f5f5f4';
 	})();
 </script>
-    <link rel="preload" href="/css/fuge/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/fuge/fonts.css" />
-    <link rel="stylesheet" href="/css/fuge/tokens.css" />
-    <link rel="stylesheet" href="/css/fuge/base.css" />
-    <link rel="stylesheet" href="/css/fuge/app.css" />
+    <link rel="preload" href="/css/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/site.css" />
         <script type="application/ld+json">{"@context":"https://schema.org","@type":"ImageGallery","@id":"https://nibraun.de/photos/misc/#gallery","url":"https://nibraun.de/photos/misc/","name":"MISC","description":"Individual photographs of the city, music and nature.","inLanguage":"en","author":{"@type":"Person","name":"Niklas Braun","url":"https://nibraun.de/"},"image":[{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/d61009fc864bf6cefee7-2560.jpg","width":6000,"height":3376,"name":"A black and white view of the Elbphilharmonie and Hamburg harbour beneath dark clouds with rays of sunlight."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/7006b96768a97fc6b1f2-2560.jpg","width":4000,"height":6000,"name":"An electric guitar, an amplifier and a keyboard on a wooden floor in dim light."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/15a96441549bdfbff11c-2560.jpg","width":5854,"height":3293,"name":"An upward view of dark brick facades and windows around a courtyard against a bright sky."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/b2d3a0eb175f388daa2e-2560.jpg","width":5932,"height":3337,"name":"Two people at a railing overlooking the water and harbour in evening light."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/9ffc877a00d7a0895ec4-2560.jpg","width":4000,"height":6000,"name":"A black and white photograph of a man wearing a beanie, looking down at his camera beside the water."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/6a8936ec9ace581666dd-1025.jpg","width":1025,"height":1533,"name":"People walk along a street between tall buildings, backlit by the golden light of the low sun."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/829a47917f7e03c9d941-2560.jpg","width":2894,"height":5144,"name":"A rainbow above a sunlit line of trees and a dark field beneath grey clouds."}]}</script>    <script>
   // Apply the stored gallery view before first paint to avoid a layout jump.
@@ -48,130 +51,147 @@
 </script>
   </head>
   <body>
-    <a class="skip-link" href="#photos">Skip to photos</a>
+    <a class="skip" href="#photos">Skip to photos</a>
     <!-- ==================== HEADER ==================== -->
     <header class="site-header">
-  <div class="site-header-inner">
-  <nav class="segments full-phone site-nav" aria-label="Main menu">
-    <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-Home</a>
-    <a href="/work/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
-Work</a>
-    <a href="/photos/" aria-current="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-Photos</a>
-  </nav>
-  <div class="header-controls">
-    <nav class="segments language-switch" aria-label="Choose language">
-    <span aria-current="true">EN</span>
-  <a href="/de/photos/misc/" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
-  </nav>
-<button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
-</button>
-  </div>
+  <div class="wrap">
+    <a class="site-name" href="/">Niklas Braun</a>
+    <nav class="site-nav" aria-label="Main menu">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/work/">Work</a></li>
+        <li><a href="/photos/" aria-current="location">Photos</a></li>
+      </ul>
+    </nav>
+    <div class="site-controls">
+      <nav class="language-switch" aria-label="Choose language">
+                <span aria-current="true">EN</span>
+        <a href="/de/photos/misc/" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
+              </nav>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle data-label="Color scheme" data-system="System" data-light="Light" data-dark="Dark" aria-label="Color scheme"><span class="icon-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+</span><span class="icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+</span><span class="icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+</span></button>
+    </div>
   </div>
 </header>
-    <div class="wrap page photos-page">
-      <!-- ==================== PHOTOS ==================== -->
-<main class="photos-main" id="photos">
-  <a class="gallery-back btn" href="/photos/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+    <main id="photos">
+  <!-- ==================== INTRO ==================== -->
+  <section class="wrap intro gallery-intro">
+    <a class="back" href="/photos/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
 Back</a>
-  <h1>MISC</h1>
-  <div class="photos-toolbar">
-  <p class="photos-description">Individual photographs of the city, music and nature.</p>
-  <div class="segments view-switch" role="group" aria-label="Choose view" hidden>
-    <button type="button" data-gallery-view="sequence" aria-pressed="false" aria-label="Single"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 12h18"/></svg>
+    <h1 class="statement">MISC</h1>
+    <div class="gallery-bar">
+      <p>Individual photographs of the city, music and nature. <span class="count num">7 photos</span></p>
+      <div class="view-switch" role="group" aria-label="Choose view" hidden>
+        <button class="icon-btn" type="button" data-gallery-view="sequence" aria-pressed="false" aria-label="Single"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 12h18"/></svg>
 </button>
-    <button type="button" data-gallery-view="grid" aria-pressed="true" aria-label="Grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+        <button class="icon-btn" type="button" data-gallery-view="grid" aria-pressed="true" aria-label="Grid"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
 </button>
-  </div>
-  </div>
-  <div class="photo-sequence">
-        <figure>
-      <a class="photo-open" href="/img/photos/d61009fc864bf6cefee7-2560.jpg" aria-label="Enlarge image: A black and white view of the Elbphilharmonie and Hamburg harbour beneath dark clouds with rays of sunlight.">
-        <picture>
-  <source type="image/avif" srcset="/img/photos/d61009fc864bf6cefee7-480.avif 480w, /img/photos/d61009fc864bf6cefee7-800.avif 800w, /img/photos/d61009fc864bf6cefee7-1200.avif 1200w, /img/photos/d61009fc864bf6cefee7-1800.avif 1800w, /img/photos/d61009fc864bf6cefee7-2560.avif 2560w" sizes="(min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <source type="image/webp" srcset="/img/photos/d61009fc864bf6cefee7-480.webp 480w, /img/photos/d61009fc864bf6cefee7-800.webp 800w, /img/photos/d61009fc864bf6cefee7-1200.webp 1200w, /img/photos/d61009fc864bf6cefee7-1800.webp 1800w, /img/photos/d61009fc864bf6cefee7-2560.webp 2560w" sizes="(min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <img src="/img/photos/d61009fc864bf6cefee7-1200.jpg" srcset="/img/photos/d61009fc864bf6cefee7-480.jpg 480w, /img/photos/d61009fc864bf6cefee7-800.jpg 800w, /img/photos/d61009fc864bf6cefee7-1200.jpg 1200w, /img/photos/d61009fc864bf6cefee7-1800.jpg 1800w, /img/photos/d61009fc864bf6cefee7-2560.jpg 2560w" sizes="(min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" width="6000" height="3376" alt="A black and white view of the Elbphilharmonie and Hamburg harbour beneath dark clouds with rays of sunlight." loading="eager" fetchpriority="high" decoding="async" />
-</picture>
-      </a>
-          </figure>
-        <figure>
-      <a class="photo-open" href="/img/photos/7006b96768a97fc6b1f2-2560.jpg" aria-label="Enlarge image: An electric guitar, an amplifier and a keyboard on a wooden floor in dim light.">
-        <picture>
-  <source type="image/avif" srcset="/img/photos/7006b96768a97fc6b1f2-480.avif 480w, /img/photos/7006b96768a97fc6b1f2-800.avif 800w, /img/photos/7006b96768a97fc6b1f2-1200.avif 1200w, /img/photos/7006b96768a97fc6b1f2-1800.avif 1800w, /img/photos/7006b96768a97fc6b1f2-2560.avif 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <source type="image/webp" srcset="/img/photos/7006b96768a97fc6b1f2-480.webp 480w, /img/photos/7006b96768a97fc6b1f2-800.webp 800w, /img/photos/7006b96768a97fc6b1f2-1200.webp 1200w, /img/photos/7006b96768a97fc6b1f2-1800.webp 1800w, /img/photos/7006b96768a97fc6b1f2-2560.webp 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <img src="/img/photos/7006b96768a97fc6b1f2-1200.jpg" srcset="/img/photos/7006b96768a97fc6b1f2-480.jpg 480w, /img/photos/7006b96768a97fc6b1f2-800.jpg 800w, /img/photos/7006b96768a97fc6b1f2-1200.jpg 1200w, /img/photos/7006b96768a97fc6b1f2-1800.jpg 1800w, /img/photos/7006b96768a97fc6b1f2-2560.jpg 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" width="4000" height="6000" alt="An electric guitar, an amplifier and a keyboard on a wooden floor in dim light." loading="lazy" decoding="async" />
-</picture>
-      </a>
-          </figure>
-        <figure>
-      <a class="photo-open" href="/img/photos/15a96441549bdfbff11c-2560.jpg" aria-label="Enlarge image: An upward view of dark brick facades and windows around a courtyard against a bright sky.">
-        <picture>
-  <source type="image/avif" srcset="/img/photos/15a96441549bdfbff11c-480.avif 480w, /img/photos/15a96441549bdfbff11c-800.avif 800w, /img/photos/15a96441549bdfbff11c-1200.avif 1200w, /img/photos/15a96441549bdfbff11c-1800.avif 1800w, /img/photos/15a96441549bdfbff11c-2560.avif 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <source type="image/webp" srcset="/img/photos/15a96441549bdfbff11c-480.webp 480w, /img/photos/15a96441549bdfbff11c-800.webp 800w, /img/photos/15a96441549bdfbff11c-1200.webp 1200w, /img/photos/15a96441549bdfbff11c-1800.webp 1800w, /img/photos/15a96441549bdfbff11c-2560.webp 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <img src="/img/photos/15a96441549bdfbff11c-1200.jpg" srcset="/img/photos/15a96441549bdfbff11c-480.jpg 480w, /img/photos/15a96441549bdfbff11c-800.jpg 800w, /img/photos/15a96441549bdfbff11c-1200.jpg 1200w, /img/photos/15a96441549bdfbff11c-1800.jpg 1800w, /img/photos/15a96441549bdfbff11c-2560.jpg 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" width="5854" height="3293" alt="An upward view of dark brick facades and windows around a courtyard against a bright sky." loading="lazy" decoding="async" />
-</picture>
-      </a>
-          </figure>
-        <figure>
-      <a class="photo-open" href="/img/photos/b2d3a0eb175f388daa2e-2560.jpg" aria-label="Enlarge image: Two people at a railing overlooking the water and harbour in evening light.">
-        <picture>
-  <source type="image/avif" srcset="/img/photos/b2d3a0eb175f388daa2e-480.avif 480w, /img/photos/b2d3a0eb175f388daa2e-800.avif 800w, /img/photos/b2d3a0eb175f388daa2e-1200.avif 1200w, /img/photos/b2d3a0eb175f388daa2e-1800.avif 1800w, /img/photos/b2d3a0eb175f388daa2e-2560.avif 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <source type="image/webp" srcset="/img/photos/b2d3a0eb175f388daa2e-480.webp 480w, /img/photos/b2d3a0eb175f388daa2e-800.webp 800w, /img/photos/b2d3a0eb175f388daa2e-1200.webp 1200w, /img/photos/b2d3a0eb175f388daa2e-1800.webp 1800w, /img/photos/b2d3a0eb175f388daa2e-2560.webp 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <img src="/img/photos/b2d3a0eb175f388daa2e-1200.jpg" srcset="/img/photos/b2d3a0eb175f388daa2e-480.jpg 480w, /img/photos/b2d3a0eb175f388daa2e-800.jpg 800w, /img/photos/b2d3a0eb175f388daa2e-1200.jpg 1200w, /img/photos/b2d3a0eb175f388daa2e-1800.jpg 1800w, /img/photos/b2d3a0eb175f388daa2e-2560.jpg 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" width="5932" height="3337" alt="Two people at a railing overlooking the water and harbour in evening light." loading="lazy" decoding="async" />
-</picture>
-      </a>
-          </figure>
-        <figure>
-      <a class="photo-open" href="/img/photos/9ffc877a00d7a0895ec4-2560.jpg" aria-label="Enlarge image: A black and white photograph of a man wearing a beanie, looking down at his camera beside the water.">
-        <picture>
-  <source type="image/avif" srcset="/img/photos/9ffc877a00d7a0895ec4-480.avif 480w, /img/photos/9ffc877a00d7a0895ec4-800.avif 800w, /img/photos/9ffc877a00d7a0895ec4-1200.avif 1200w, /img/photos/9ffc877a00d7a0895ec4-1800.avif 1800w, /img/photos/9ffc877a00d7a0895ec4-2560.avif 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <source type="image/webp" srcset="/img/photos/9ffc877a00d7a0895ec4-480.webp 480w, /img/photos/9ffc877a00d7a0895ec4-800.webp 800w, /img/photos/9ffc877a00d7a0895ec4-1200.webp 1200w, /img/photos/9ffc877a00d7a0895ec4-1800.webp 1800w, /img/photos/9ffc877a00d7a0895ec4-2560.webp 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <img src="/img/photos/9ffc877a00d7a0895ec4-1200.jpg" srcset="/img/photos/9ffc877a00d7a0895ec4-480.jpg 480w, /img/photos/9ffc877a00d7a0895ec4-800.jpg 800w, /img/photos/9ffc877a00d7a0895ec4-1200.jpg 1200w, /img/photos/9ffc877a00d7a0895ec4-1800.jpg 1800w, /img/photos/9ffc877a00d7a0895ec4-2560.jpg 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" width="4000" height="6000" alt="A black and white photograph of a man wearing a beanie, looking down at his camera beside the water." loading="lazy" decoding="async" />
-</picture>
-      </a>
-          </figure>
-        <figure>
-      <a class="photo-open" href="/img/photos/6a8936ec9ace581666dd-1025.jpg" aria-label="Enlarge image: People walk along a street between tall buildings, backlit by the golden light of the low sun.">
-        <picture>
-  <source type="image/avif" srcset="/img/photos/6a8936ec9ace581666dd-480.avif 480w, /img/photos/6a8936ec9ace581666dd-800.avif 800w, /img/photos/6a8936ec9ace581666dd-1025.avif 1025w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <source type="image/webp" srcset="/img/photos/6a8936ec9ace581666dd-480.webp 480w, /img/photos/6a8936ec9ace581666dd-800.webp 800w, /img/photos/6a8936ec9ace581666dd-1025.webp 1025w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <img src="/img/photos/6a8936ec9ace581666dd-1025.jpg" srcset="/img/photos/6a8936ec9ace581666dd-480.jpg 480w, /img/photos/6a8936ec9ace581666dd-800.jpg 800w, /img/photos/6a8936ec9ace581666dd-1025.jpg 1025w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" width="1025" height="1533" alt="People walk along a street between tall buildings, backlit by the golden light of the low sun." loading="lazy" decoding="async" />
-</picture>
-      </a>
-          </figure>
-        <figure>
-      <a class="photo-open" href="/img/photos/829a47917f7e03c9d941-2560.jpg" aria-label="Enlarge image: A rainbow above a sunlit line of trees and a dark field beneath grey clouds.">
-        <picture>
-  <source type="image/avif" srcset="/img/photos/829a47917f7e03c9d941-480.avif 480w, /img/photos/829a47917f7e03c9d941-800.avif 800w, /img/photos/829a47917f7e03c9d941-1200.avif 1200w, /img/photos/829a47917f7e03c9d941-1800.avif 1800w, /img/photos/829a47917f7e03c9d941-2560.avif 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <source type="image/webp" srcset="/img/photos/829a47917f7e03c9d941-480.webp 480w, /img/photos/829a47917f7e03c9d941-800.webp 800w, /img/photos/829a47917f7e03c9d941-1200.webp 1200w, /img/photos/829a47917f7e03c9d941-1800.webp 1800w, /img/photos/829a47917f7e03c9d941-2560.webp 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <img src="/img/photos/829a47917f7e03c9d941-1200.jpg" srcset="/img/photos/829a47917f7e03c9d941-480.jpg 480w, /img/photos/829a47917f7e03c9d941-800.jpg 800w, /img/photos/829a47917f7e03c9d941-1200.jpg 1200w, /img/photos/829a47917f7e03c9d941-1800.jpg 1800w, /img/photos/829a47917f7e03c9d941-2560.jpg 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" width="2894" height="5144" alt="A rainbow above a sunlit line of trees and a dark field beneath grey clouds." loading="lazy" decoding="async" />
-</picture>
-      </a>
-          </figure>
       </div>
-  <a class="gallery-back btn" href="/photos/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-Back</a>
-</main>
-      <!-- ==================== FOOTER ==================== -->
-      <footer class="site-footer">
-  <span>© 2026 Niklas Braun</span>
-  <nav class="footer-legal" aria-label="Legal information">
-    <a href="/imprint/">Legal notice</a>
-    <a href="/privacy/">Privacy</a>
-  </nav>
-  </footer>
     </div>
+  </section>
+  <!-- ==================== PHOTOS ==================== -->
+  <div class="wrap">
+    <div class="photo-sequence">
+            <figure>
+        <a class="photo-open" href="/img/photos/d61009fc864bf6cefee7-2560.jpg" aria-label="Enlarge image: A black and white view of the Elbphilharmonie and Hamburg harbour beneath dark clouds with rays of sunlight.">
+          <picture>
+  <source type="image/avif" srcset="/img/photos/d61009fc864bf6cefee7-480.avif 480w, /img/photos/d61009fc864bf6cefee7-800.avif 800w, /img/photos/d61009fc864bf6cefee7-1200.avif 1200w, /img/photos/d61009fc864bf6cefee7-1800.avif 1800w, /img/photos/d61009fc864bf6cefee7-2560.avif 2560w" sizes="(min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <source type="image/webp" srcset="/img/photos/d61009fc864bf6cefee7-480.webp 480w, /img/photos/d61009fc864bf6cefee7-800.webp 800w, /img/photos/d61009fc864bf6cefee7-1200.webp 1200w, /img/photos/d61009fc864bf6cefee7-1800.webp 1800w, /img/photos/d61009fc864bf6cefee7-2560.webp 2560w" sizes="(min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <img src="/img/photos/d61009fc864bf6cefee7-1200.jpg" srcset="/img/photos/d61009fc864bf6cefee7-480.jpg 480w, /img/photos/d61009fc864bf6cefee7-800.jpg 800w, /img/photos/d61009fc864bf6cefee7-1200.jpg 1200w, /img/photos/d61009fc864bf6cefee7-1800.jpg 1800w, /img/photos/d61009fc864bf6cefee7-2560.jpg 2560w" sizes="(min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" width="6000" height="3376" alt="A black and white view of the Elbphilharmonie and Hamburg harbour beneath dark clouds with rays of sunlight." loading="eager" fetchpriority="high" decoding="async" />
+</picture>
+        </a>
+              </figure>
+            <figure>
+        <a class="photo-open" href="/img/photos/7006b96768a97fc6b1f2-2560.jpg" aria-label="Enlarge image: An electric guitar, an amplifier and a keyboard on a wooden floor in dim light.">
+          <picture>
+  <source type="image/avif" srcset="/img/photos/7006b96768a97fc6b1f2-480.avif 480w, /img/photos/7006b96768a97fc6b1f2-800.avif 800w, /img/photos/7006b96768a97fc6b1f2-1200.avif 1200w, /img/photos/7006b96768a97fc6b1f2-1800.avif 1800w, /img/photos/7006b96768a97fc6b1f2-2560.avif 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <source type="image/webp" srcset="/img/photos/7006b96768a97fc6b1f2-480.webp 480w, /img/photos/7006b96768a97fc6b1f2-800.webp 800w, /img/photos/7006b96768a97fc6b1f2-1200.webp 1200w, /img/photos/7006b96768a97fc6b1f2-1800.webp 1800w, /img/photos/7006b96768a97fc6b1f2-2560.webp 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <img src="/img/photos/7006b96768a97fc6b1f2-1200.jpg" srcset="/img/photos/7006b96768a97fc6b1f2-480.jpg 480w, /img/photos/7006b96768a97fc6b1f2-800.jpg 800w, /img/photos/7006b96768a97fc6b1f2-1200.jpg 1200w, /img/photos/7006b96768a97fc6b1f2-1800.jpg 1800w, /img/photos/7006b96768a97fc6b1f2-2560.jpg 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" width="4000" height="6000" alt="An electric guitar, an amplifier and a keyboard on a wooden floor in dim light." loading="lazy" decoding="async" />
+</picture>
+        </a>
+              </figure>
+            <figure>
+        <a class="photo-open" href="/img/photos/15a96441549bdfbff11c-2560.jpg" aria-label="Enlarge image: An upward view of dark brick facades and windows around a courtyard against a bright sky.">
+          <picture>
+  <source type="image/avif" srcset="/img/photos/15a96441549bdfbff11c-480.avif 480w, /img/photos/15a96441549bdfbff11c-800.avif 800w, /img/photos/15a96441549bdfbff11c-1200.avif 1200w, /img/photos/15a96441549bdfbff11c-1800.avif 1800w, /img/photos/15a96441549bdfbff11c-2560.avif 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <source type="image/webp" srcset="/img/photos/15a96441549bdfbff11c-480.webp 480w, /img/photos/15a96441549bdfbff11c-800.webp 800w, /img/photos/15a96441549bdfbff11c-1200.webp 1200w, /img/photos/15a96441549bdfbff11c-1800.webp 1800w, /img/photos/15a96441549bdfbff11c-2560.webp 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <img src="/img/photos/15a96441549bdfbff11c-1200.jpg" srcset="/img/photos/15a96441549bdfbff11c-480.jpg 480w, /img/photos/15a96441549bdfbff11c-800.jpg 800w, /img/photos/15a96441549bdfbff11c-1200.jpg 1200w, /img/photos/15a96441549bdfbff11c-1800.jpg 1800w, /img/photos/15a96441549bdfbff11c-2560.jpg 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" width="5854" height="3293" alt="An upward view of dark brick facades and windows around a courtyard against a bright sky." loading="lazy" decoding="async" />
+</picture>
+        </a>
+              </figure>
+            <figure>
+        <a class="photo-open" href="/img/photos/b2d3a0eb175f388daa2e-2560.jpg" aria-label="Enlarge image: Two people at a railing overlooking the water and harbour in evening light.">
+          <picture>
+  <source type="image/avif" srcset="/img/photos/b2d3a0eb175f388daa2e-480.avif 480w, /img/photos/b2d3a0eb175f388daa2e-800.avif 800w, /img/photos/b2d3a0eb175f388daa2e-1200.avif 1200w, /img/photos/b2d3a0eb175f388daa2e-1800.avif 1800w, /img/photos/b2d3a0eb175f388daa2e-2560.avif 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <source type="image/webp" srcset="/img/photos/b2d3a0eb175f388daa2e-480.webp 480w, /img/photos/b2d3a0eb175f388daa2e-800.webp 800w, /img/photos/b2d3a0eb175f388daa2e-1200.webp 1200w, /img/photos/b2d3a0eb175f388daa2e-1800.webp 1800w, /img/photos/b2d3a0eb175f388daa2e-2560.webp 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <img src="/img/photos/b2d3a0eb175f388daa2e-1200.jpg" srcset="/img/photos/b2d3a0eb175f388daa2e-480.jpg 480w, /img/photos/b2d3a0eb175f388daa2e-800.jpg 800w, /img/photos/b2d3a0eb175f388daa2e-1200.jpg 1200w, /img/photos/b2d3a0eb175f388daa2e-1800.jpg 1800w, /img/photos/b2d3a0eb175f388daa2e-2560.jpg 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" width="5932" height="3337" alt="Two people at a railing overlooking the water and harbour in evening light." loading="lazy" decoding="async" />
+</picture>
+        </a>
+              </figure>
+            <figure>
+        <a class="photo-open" href="/img/photos/9ffc877a00d7a0895ec4-2560.jpg" aria-label="Enlarge image: A black and white photograph of a man wearing a beanie, looking down at his camera beside the water.">
+          <picture>
+  <source type="image/avif" srcset="/img/photos/9ffc877a00d7a0895ec4-480.avif 480w, /img/photos/9ffc877a00d7a0895ec4-800.avif 800w, /img/photos/9ffc877a00d7a0895ec4-1200.avif 1200w, /img/photos/9ffc877a00d7a0895ec4-1800.avif 1800w, /img/photos/9ffc877a00d7a0895ec4-2560.avif 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <source type="image/webp" srcset="/img/photos/9ffc877a00d7a0895ec4-480.webp 480w, /img/photos/9ffc877a00d7a0895ec4-800.webp 800w, /img/photos/9ffc877a00d7a0895ec4-1200.webp 1200w, /img/photos/9ffc877a00d7a0895ec4-1800.webp 1800w, /img/photos/9ffc877a00d7a0895ec4-2560.webp 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <img src="/img/photos/9ffc877a00d7a0895ec4-1200.jpg" srcset="/img/photos/9ffc877a00d7a0895ec4-480.jpg 480w, /img/photos/9ffc877a00d7a0895ec4-800.jpg 800w, /img/photos/9ffc877a00d7a0895ec4-1200.jpg 1200w, /img/photos/9ffc877a00d7a0895ec4-1800.jpg 1800w, /img/photos/9ffc877a00d7a0895ec4-2560.jpg 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" width="4000" height="6000" alt="A black and white photograph of a man wearing a beanie, looking down at his camera beside the water." loading="lazy" decoding="async" />
+</picture>
+        </a>
+              </figure>
+            <figure>
+        <a class="photo-open" href="/img/photos/6a8936ec9ace581666dd-1025.jpg" aria-label="Enlarge image: People walk along a street between tall buildings, backlit by the golden light of the low sun.">
+          <picture>
+  <source type="image/avif" srcset="/img/photos/6a8936ec9ace581666dd-480.avif 480w, /img/photos/6a8936ec9ace581666dd-800.avif 800w, /img/photos/6a8936ec9ace581666dd-1025.avif 1025w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <source type="image/webp" srcset="/img/photos/6a8936ec9ace581666dd-480.webp 480w, /img/photos/6a8936ec9ace581666dd-800.webp 800w, /img/photos/6a8936ec9ace581666dd-1025.webp 1025w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <img src="/img/photos/6a8936ec9ace581666dd-1025.jpg" srcset="/img/photos/6a8936ec9ace581666dd-480.jpg 480w, /img/photos/6a8936ec9ace581666dd-800.jpg 800w, /img/photos/6a8936ec9ace581666dd-1025.jpg 1025w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" width="1025" height="1533" alt="People walk along a street between tall buildings, backlit by the golden light of the low sun." loading="lazy" decoding="async" />
+</picture>
+        </a>
+              </figure>
+            <figure>
+        <a class="photo-open" href="/img/photos/829a47917f7e03c9d941-2560.jpg" aria-label="Enlarge image: A rainbow above a sunlit line of trees and a dark field beneath grey clouds.">
+          <picture>
+  <source type="image/avif" srcset="/img/photos/829a47917f7e03c9d941-480.avif 480w, /img/photos/829a47917f7e03c9d941-800.avif 800w, /img/photos/829a47917f7e03c9d941-1200.avif 1200w, /img/photos/829a47917f7e03c9d941-1800.avif 1800w, /img/photos/829a47917f7e03c9d941-2560.avif 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <source type="image/webp" srcset="/img/photos/829a47917f7e03c9d941-480.webp 480w, /img/photos/829a47917f7e03c9d941-800.webp 800w, /img/photos/829a47917f7e03c9d941-1200.webp 1200w, /img/photos/829a47917f7e03c9d941-1800.webp 1800w, /img/photos/829a47917f7e03c9d941-2560.webp 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <img src="/img/photos/829a47917f7e03c9d941-1200.jpg" srcset="/img/photos/829a47917f7e03c9d941-480.jpg 480w, /img/photos/829a47917f7e03c9d941-800.jpg 800w, /img/photos/829a47917f7e03c9d941-1200.jpg 1200w, /img/photos/829a47917f7e03c9d941-1800.jpg 1800w, /img/photos/829a47917f7e03c9d941-2560.jpg 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" width="2894" height="5144" alt="A rainbow above a sunlit line of trees and a dark field beneath grey clouds." loading="lazy" decoding="async" />
+</picture>
+        </a>
+              </figure>
+          </div>
+  </div>
+  <div class="wrap gallery-end">
+    <a class="back" href="/photos/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+Back</a>
+  </div>
+</main>
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Niklas Braun</span>
+        <nav aria-label="Legal information">
+      <a href="/imprint/">Legal notice</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+  </div>
+</footer>
     
     <script type="module">
-      import { onThemeChange, setTheme } from "/css/fuge/theme.js";
+      import { onThemeChange, setTheme, theme } from "/js/theme.js";
       const root = document.documentElement;
 const themeToggles = [...document.querySelectorAll("[data-theme-toggle]")];
+const themeChoices = ["system", "light", "dark"];
 function syncThemeToggles() {
-  themeToggles.forEach((button) => button.setAttribute("aria-pressed", String(root.dataset.theme === "dark")));
+  const { choice } = theme();
+  themeToggles.forEach((button) => {
+    const label = `${button.dataset.label}: ${button.dataset[choice]}`;
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
+  });
 }
-themeToggles.forEach((button) => button.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark")));
+// Each click moves on to the next choice: system, light, dark.
+themeToggles.forEach((button) => button.addEventListener("click", () => {
+  setTheme(themeChoices[(themeChoices.indexOf(theme().choice) + 1) % themeChoices.length]);
+}));
 onThemeChange(syncThemeToggles);
 syncThemeToggles();
       const viewSwitch = document.querySelector(".view-switch");
@@ -301,9 +321,10 @@ if (lightbox && typeof lightbox.showModal === "function") {
     <!-- ==================== LIGHTBOX ==================== -->
 <dialog class="lightbox" aria-label="Image viewer" aria-describedby="lightbox-dismiss-hint" data-position-label="Image {current} of {total}">
   <div class="lightbox-header">
-    <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
-</button>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle data-label="Color scheme" data-system="System" data-light="Light" data-dark="Dark" aria-label="Color scheme"><span class="icon-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+</span><span class="icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+</span><span class="icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+</span></button>
     <button type="button" class="icon-btn lightbox-close" aria-label="Close" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
 </button>
   </div>
@@ -312,10 +333,10 @@ if (lightbox && typeof lightbox.showModal === "function") {
   </div>
   <div class="lightbox-footer">
     <div class="lightbox-navigation">
-      <button type="button" class="icon-btn filled lightbox-previous" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      <button type="button" class="icon-btn lightbox-previous" aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
 </button>
-      <span class="lightbox-counter sub num" aria-hidden="true"></span>
-      <button type="button" class="icon-btn filled lightbox-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      <span class="lightbox-counter num" aria-hidden="true"></span>
+      <button type="button" class="icon-btn lightbox-next" aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
 </button>
     </div>
     <p class="lightbox-caption" hidden></p>

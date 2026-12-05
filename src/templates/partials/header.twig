@@ -1,12 +1,24 @@
 <header class="site-header">
-  <div class="site-header-inner">
-  <nav class="segments full-phone site-nav" aria-label="{{ t('nav.menu') }}">
-    <a href="{{ homePath }}"{% if activePage == 'home' %} aria-current="page"{% endif %}>{% include '../icons/house.twig' %}{{ t('nav.homeLabel') }}</a>
-    <a href="{{ workPath }}"{% if activePage == 'work' %} aria-current="page"{% endif %}>{% include '../icons/code-xml.twig' %}{{ t('nav.work') }}</a>
-    <a href="{{ photosPath }}"{% if activePage == 'photos' %} aria-current="page"{% elseif activePage == 'gallery' %} aria-current="location"{% endif %}>{% include '../icons/image.twig' %}{{ t('nav.photos') }}</a>
-  </nav>
-  <div class="header-controls">
-    {% include 'language-theme-controls.twig' %}
-  </div>
+  <div class="wrap">
+    <a class="site-name" href="{{ homePath }}">Niklas Braun</a>
+    <nav class="site-nav" aria-label="{{ t('nav.menu') }}">
+      <ul>
+        <li><a href="{{ homePath }}"{% if activePage == 'home' %} aria-current="page"{% endif %}>{{ t('nav.homeLabel') }}</a></li>
+        <li><a href="{{ workPath }}"{% if activePage == 'work' %} aria-current="page"{% endif %}>{{ t('nav.work') }}</a></li>
+        <li><a href="{{ photosPath }}"{% if activePage == 'photos' %} aria-current="page"{% elseif activePage == 'gallery' %} aria-current="location"{% endif %}>{{ t('nav.photos') }}</a></li>
+      </ul>
+    </nav>
+    <div class="site-controls">
+      <nav class="language-switch" aria-label="{{ t('nav.language') }}">
+        {% if lang == 'en' %}
+        <span aria-current="true">EN</span>
+        <a href="{{ dePath }}" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
+        {% else %}
+        <a href="{{ enPath }}" hreflang="en" lang="en" aria-label="English">EN</a>
+        <span aria-current="true">DE</span>
+        {% endif %}
+      </nav>
+      {% include 'theme-controls.twig' %}
+    </div>
   </div>
 </header>

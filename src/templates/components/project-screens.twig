@@ -2,7 +2,7 @@
   <div class="project-screens-stage">
     {% for screenshot in project.screenshots %}
     <div class="project-slide" data-full-image="{{ screenshot.full }}" data-caption="{% if screenshot.captionKey %}{{ t(screenshot.captionKey) }}{% endif %}"{% if not loop.first %} hidden{% endif %}>
-      {% include 'cover.twig' with {project: project|merge({screenshot: screenshot, featured: false}), screenshotSizes: '(min-width: 1152px) 1076px, calc(100vw - 76px)'} %}
+      <img src="{{ screenshot.src }}" srcset="{{ screenshot.srcset }}" sizes="{{ dialogSizes }}" width="{{ screenshot.width }}" height="{{ screenshot.height }}" alt="{{ t(screenshot.altKey) }}" loading="lazy" decoding="async" />
     </div>
     {% endfor %}
   </div>
@@ -11,7 +11,7 @@
     <button class="icon-btn project-screens-previous" type="button" aria-label="{{ t('work.previousScreenshot') }}">{% include '../icons/chevron-left.twig' %}</button>
     <div class="project-screens-status" role="status" aria-atomic="true">
       <span class="project-screens-caption"></span>
-      <span class="project-screens-count sub num"></span>
+      <span class="project-screens-count muted num"></span>
     </div>
     <button class="icon-btn project-screens-next" type="button" aria-label="{{ t('work.nextScreenshot') }}">{% include '../icons/chevron-right.twig' %}</button>
   </div>

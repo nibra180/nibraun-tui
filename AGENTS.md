@@ -8,9 +8,9 @@ Standard Englisch; deutsche Seiten liegen unter `/de/`.
 
 | Seite | EN / DE | Inhalt |
 |---|---|---|
-| Home | `/` / `/de/` | Work/Photos-Vorschaukarten; Fotos-Kachel mit zufälligem Galerie-Titelbild |
-| Work | `/work/` / `/de/work/` | Projektkarten, Erfahrung, Stack und Kontakt; kein Fotoabschnitt |
-| Photos | `/photos/` / `/de/photos/` | Galerieübersicht mit Karten |
+| Home | `/` / `/de/` | Satz zur Person, Work-Abschnitt mit Projekt auf Wallpaper, Fotos-Abschnitt mit zufälligem Dolomiten-Foto |
+| Work | `/work/` / `/de/work/` | Projekte mit Screenshots, Erfahrung, Stack und Kontakt |
+| Photos | `/photos/` / `/de/photos/` | Galerieübersicht mit Titelbild, Jahr, Beschreibung und Fotoanzahl |
 | Galerie | `/photos/<slug>/` / `/de/photos/<slug>/` | Responsive Fotosequenz, optionale Bildunterschriften |
 | Impressum | `/imprint/` / `/de/impressum/` | Betreiber und Kontakt |
 | Datenschutz | `/privacy/` / `/de/datenschutz/` | Hosting, Browser-Speicher, E-Mail, Rechte |
@@ -19,9 +19,9 @@ Standard Englisch; deutsche Seiten liegen unter `/de/`.
 
 - Statischer Build mit Node.js; kein PHP oder Twig auf dem Webserver nötig
 - **Twig.js** (`twig`) als Build-Dependency; Templates in `src/templates/`
-- Fuge als Design-System: Kopien in `css/fuge/`, eigene Stile in `css/site.css`; kein CSS-Build
-- Inter, selbst gehostet in `css/fuge/fonts/`
-- Vanilla JS im Browser, keine Browser-Runtime-Dependencies; `css/fuge/theme.js` wechselt das Farbschema
+- Eigenes Design ohne Design-System: ein Stylesheet `css/site.css`; kein CSS-Build
+- Inter, selbst gehostet in `css/fonts/` (Lizenz in `LICENSE.txt`)
+- Vanilla JS im Browser, keine Browser-Runtime-Dependencies; `js/theme.js` wechselt das Farbschema
 - `sharp` erzeugt optimierte AVIF-, WebP- und JPEG-Bilder beim Build
 
 ## Templates und Build
@@ -29,8 +29,9 @@ Standard Englisch; deutsche Seiten liegen unter `/de/`.
 - `src/templates/layout.twig`: gemeinsamer Seitenrahmen mit Blocks für Inhalt und Scripts
 - `pages/{home,work,photos,gallery,legal}.twig`: Seiten via `{% extends %}`
 - `partials/`: gemeinsamer Header, Footer, Theme-Steuerung und Browser-Scripts
-- `components/`: Picture, Projektcover, Projektkarte, Projektdialog und Fotokarte
-- `icons/`: Lucide-Icons als unveränderte Kopien aus `~/Private/dev/fuge/icons/`
+- `components/`: Picture, Projektabschnitt (`project*.twig`), Screenshot-Fenster (`project-figure.twig`),
+  Projektdialog und Galeriekarte
+- `icons/`: Lucide-Icons als unveränderte SVG-Kopien
 - Wiederkehrendes Markup über `{% include %}` teilen, nicht zwischen Seiten kopieren
 - `scripts/templates.mjs`: zentraler Renderer mit Autoescaping und strikter Variablenprüfung
 - `scripts/build-html.mjs`: Home/Work, Rechtstexte, strukturierte Daten, Sitemap und `llms.txt`
@@ -44,30 +45,49 @@ Standard Englisch; deutsche Seiten liegen unter `/de/`.
 
 ## Gestaltung
 
-Die Oberfläche folgt Fuge. Regeln: `fuge/DESIGN.md`. Eingaben: `fuge.json`, danach `node fuge/fuge.mjs tokens`. Die Dateien unter `css/fuge/` sind Kopien und bleiben unverändert; eigene Stile stehen in `css/site.css`. Vor dem Abschluss einer Änderung an der Oberfläche: `node fuge/fuge.mjs check` und ein Screenshot in hell und dunkel.
+Vorbild ist superlogical.com/rex: kleine Schriftabstufung, warme Neutraltöne, Haarlinien statt Karten,
+Screenshots als Fenster auf eigenen Fotos. Alle Stile stehen in `css/site.css`.
 
-- Profil App, Akzent-Farbton 290, keine Reihenfarben. Das Favicon ist ein Logo und behält seine eigenen Farben.
-- Die Prüfung liest das erzeugte HTML, nicht die Twig-Dateien: erst `npm run build`, dann `npm test`.
-- `partials/theme-init.twig` ist die Ausgabe von `node fuge/fuge.mjs head`. Nach einer Änderung an Akzent oder
-  Grundton in `fuge.json` neu erzeugen; ein Test vergleicht beides.
-- Kopfleiste auf allen Seiten, oben fixiert (sticky): Navigation als `.segments.full-phone` links,
-  Sprachumschalter EN/DE und Schema-Knopf rechts, Trennlinie darunter. Unter 420 px entfallen die Icons
-  der Navigation, damit die Leiste einzeilig bleibt.
-- Work: Projekte als Karten in `.grid.two`. Ein Projekt mit Screenshot nimmt die ganze Zeile; der Screenshot
-  öffnet die Detailansicht (`dialog.modal`). Projekte ohne Screenshot haben kein Titelbild.
-- Home: Work- und Fotos-Karte, ab 721 px nebeneinander; kein Hero-Foto und kein sichtbarer Intro-Text.
-  Die Fotos-Karte zeigt zufällig eines der Galerie-Titelbilder und verlinkt zur Fotoübersicht.
-  Ohne JavaScript erscheint das Titelbild der ersten Galerie. Keine Einblendanimationen.
-- Fotoübersicht: Karten in `.grid`, je nach Breite drei, zwei oder eine pro Zeile.
+- Tokens stehen oben in `css/site.css`: `--paper`, `--ink`, `--muted`, `--line`, `--plate`, `--scrim`,
+  dazu `--gutter`, `--radius`, `--ease` und `--grain`. Hell: Papier `#f5f5f4`, Tinte `#181d16`.
+  Dunkel: Papier `#10120f`, Tinte `#ececea`. Neue Farben kommen als Token dazu, nicht als Einzelwert.
+- Das dunkle Schema steht zweimal in der Datei: unter `:root[data-theme='dark']` und in der Media Query
+  für Besucher ohne JavaScript. Beide Blöcke gleich halten; ein Test vergleicht sie.
+- `--muted` muss auf `--paper` mindestens 4,5:1 erreichen, in beiden Schemata. `scripts/design.test.mjs` rechnet nach.
+- `--paper` steht auch in `partials/theme-init.twig` und `js/theme.js` (für `theme-color`). Bei einer Änderung
+  alle drei Stellen anpassen; ein Test vergleicht sie.
+- Farbschema: `partials/theme-init.twig` setzt `data-theme` und `data-theme-choice` vor dem ersten Zeichnen.
+  Der Knopf in der Kopfleiste schaltet System, Hell, Dunkel durch. `localStorage` speichert nur Hell oder Dunkel
+  unter dem Schlüssel `theme`.
+- Schrift: Die Größe von `html` wächst mit der Breite, deshalb Größen in `em` oder `rem` angeben. Es gibt drei Stufen:
+  `.statement` für den Seitentitel, Fließtext, 0,8 em für Bildunterschriften und Fußzeile. Überschriften mit Gewicht 500.
+- Flächen: Abschnitte trennt `.section` mit einer Haarlinie. Listen sind `.rows`, `.defs`, `.meta` oder `.links`.
+  Keine Karten, keine Schatten, keine Akzentfarbe. Bedienelemente sind Textlinks oder `.icon-btn`.
+- Bilder: `.stage` zeigt einen Screenshot als Fenster auf einem Foto, `.plate` auf getöntem Papier, `.photo` ein Foto.
+  Körnung liegt über `.stage` und `.plate`. Unter 720 px zeigt `.stage` das Fenster vollständig.
+- Wallpaper: Das Feld `wallpaper` in `projects.json` nennt Galerie und Datei. Der erste Screenshot dieses Projekts
+  steht auf dem Foto, die Bildunterschrift verlinkt zur Galerie. Nicht im Template festlegen.
+- Kopfleiste auf allen Seiten, oben fixiert: Name, Navigation, Sprachumschalter EN/DE und Schema-Knopf.
+  Unter 560 px entfällt der Name, damit die Leiste einzeilig bleibt.
+- Work: Jeder Screenshot öffnet die Detailansicht (`dialog.project-dialog`) an seiner Stelle.
+  Projekte ohne Wallpaper zeigen Text und ersten Screenshot nebeneinander.
+- Work-Intro: weiche Farbflächen mit Körnung (`.intro.has-glow`, Block „WORK INTRO GLOW“ in `css/site.css`), Farben als `--glow-*`-Tokens in hell und dunkel. Die Zeile über dem Statement nutzt dort eine kräftigere Farbe als `--muted`, damit sie auf den Flächen 4,5:1 hält.
+- Marker: In `translations.json` markiert `[[…]]` eine Stelle zum Hervorheben. `t()` entfernt die Klammern (Meta-Texte, JSON-LD, llms.txt), `marked(key)` gibt escaptes HTML mit `<span class="marker">` zurück und wird mit `|raw` ausgegeben. Nur in den Statements von Home und Work, höchstens zwei Stellen je Statement.
+- Scroll-Effekte nur per CSS (`animation-timeline`, Block „SCROLL EFFECTS“ am Ende von `css/site.css`): Linie unter der Kopfleiste erst beim Scrollen, Abschnitte blenden ein, Screenshot-Fenster bewegt sich schneller als das Wallpaper, Höhenlinien gleiten beim Wegscrollen weg. Ohne Browser-Unterstützung und bei reduzierter Bewegung bleibt die Seite statisch. Elemente mit `overflow: hidden` sind selbst Scroll-Container; ihre Kinder brauchen eine benannte `view-timeline` statt `view()`.
+- Home-Intro: Höhenlinien hinter dem Statement (`partials/intro-topo.twig`). Sie zeichnen sich beim Laden einmal und verschieben sich mit der Maus (`home-script.twig`); bei reduzierter Bewegung bleiben sie statisch. Die Linien erzeugt `node scripts/generate-contours.mjs`, nicht von Hand bearbeiten.
+- Home: Der Fotos-Abschnitt zeigt zufällig ein Dolomiten-Foto im Querformat, nie das Drift-Wallpaper; ohne JavaScript das erste davon. Die Galerie legt `HOME_GALLERY` in `scripts/build-html.mjs` fest.
 - Galerie: Bis 720 px laufen die Fotos bis an die Bildschirmränder; die Rasteransicht gibt es ab 721 px.
-- Der eine Umbruchpunkt liegt bei 720 px. Die `sizes`-Angaben in `scripts/` rechnen mit der 1280 px breiten
-  Spalte und den Abständen aus `app.css`; bei einer Änderung am Layout mit anpassen.
+- Umbruchpunkte: 720 px für das Layout, 560 px für die Kopfleiste. Die `sizes`-Angaben in `scripts/` rechnen mit
+  der Spalte aus Viewport minus zwei Rändern von 4 vw; bei einer Änderung am Layout mit anpassen.
+- Bewegung: `main` blendet einmal ein, Übergänge dauern 0,32 s. `prefers-reduced-motion` schaltet beides ab.
+- Vor dem Abschluss einer Änderung an der Oberfläche: `npm run build`, `npm test`, dann Screenshots bei 1440 und
+  390 px in hell und dunkel ansehen und bei 360 px prüfen, dass nichts horizontal scrollt.
+- `drafts/` enthält die Entwürfe zum Design, ist gitignored und kein Build-Input.
 - Gemeinsames Markup per Partial wiederverwenden.
 
 ## Konventionen
 
-- Eigene Styles nur in `css/site.css`, Farben und Maße nur als Variablen aus `css/fuge/tokens.css`; keine Inline-Styles
-- Kein zusätzliches `*`-Reset: `css/fuge/base.css` übernimmt das
+- Styles nur in `css/site.css`, Farben nur über die Tokens; keine Inline-Styles
 - Sections mit `<!-- ==================== NAME ==================== -->` markieren
 - Semantisches HTML, sichtbarer Fokus, passende `aria-current`-Zustände und Touch-Ziele
 - `prefers-reduced-motion` respektieren; keine Endlosschleifen oder unnötigen Animationen
@@ -79,7 +99,10 @@ Die Oberfläche folgt Fuge. Regeln: `fuge/DESIGN.md`. Eingaben: `fuge.json`, dan
 
 ## Daten und Fotografie
 
-- `projects.json`: Softwareprojekte; `stack.json`: Stack-Gruppen
+- `projects.json`: Softwareprojekte in Anzeigereihenfolge, das erste steht auf Home; `stack.json`: Stack-Gruppen
+- Der Projektname ergibt den Anker auf der Work-Seite (`Admin Toolbar` wird `#admin-toolbar`)
+- Fotoanzahl über `photos.count.one` und `photos.count.other`; die Galeriebeschreibung enthält kein Jahr,
+  das Feld `year` liefert es
 - `legal.json`: bestätigte Betreiber-/Hosterdaten, Fehlerlog- und Zugriffslog-Frist und Prüfdatum; Build-Input
 - Rechtstexte in beiden Sprachen in `translations.json`; keine unbekannten Angaben erfinden
 - Hosting: Hetzner-Server `hafen` (Falkenstein) mit Caddy. Zugriffslog mit gekürzter IP
@@ -106,17 +129,16 @@ Die Oberfläche folgt Fuge. Regeln: `fuge/DESIGN.md`. Eingaben: `fuge.json`, dan
 ```bash
 npm install
 npm run build       # Alle lokalisierten HTML-Seiten, Bilder, Sitemap und llms.txt
-npm run tokens      # css/fuge/tokens.css nach einer Änderung an fuge.json
-npm test            # Tests und Fuge-Prüfung; liest das gebaute HTML
+npm test            # Tests; lesen das gebaute HTML, also vorher bauen
 npm run serve       # Statischer Server auf http://localhost:8000
 npm run deploy      # Build, Tests und rsync nach hafen:/srv/nibraun.de
 ```
 
 Deploy ins Webserver-Root: `index.html`, `work/`, `photos/`, `imprint/`, `privacy/`, `de/`,
-`css/`, `img/`, `robots.txt`,
+`css/`, `js/`, `img/`, `robots.txt`,
 `sitemap.xml` und `llms.txt`.
 
-Nicht deployen: `src/`, `scripts/`, `fuge/`, `fuge.json`, `node_modules/`, `photo-originals/` oder
+Nicht deployen: `src/`, `scripts/`, `drafts/`, `node_modules/`, `photo-originals/` oder
 Konfigurationsdateien mit Zugangsdaten. Alle Pfade sind domain-root-relativ.
 Weitere Build- und Fotografiehinweise stehen in `README.md`.
 

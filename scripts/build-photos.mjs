@@ -6,12 +6,22 @@ import { pictureData, renderTemplate, scriptJson } from "./templates.mjs";
 
 const WIDTHS = [480, 800, 1200, 1800, 2560];
 const FORMATS = { avif: { quality: 55 }, webp: { quality: 80 }, jpeg: { quality: 82, mozjpeg: true } };
-// Up to 720px gallery photos bleed to the viewport edges; above, they fill the 1280px column.
-const GALLERY_SIZES = "(min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw";
+// The text column is the viewport minus two gutters of 4vw; its width stops growing at 2400px.
+export const WIDE_SIZES = "(min-width: 2400px) 1528px, 92vw";
+// Up to 720px gallery photos bleed to the viewport edges; above, they fill the text column.
+const GALLERY_SIZES = `(min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw`;
 // Lazy images use their laid-out width in either view; older browsers keep the responsive fallback.
 const GALLERY_LAZY_SIZES = `auto, ${GALLERY_SIZES}`;
-// Index cards: three, two or one per row, each with 16px padding around the image.
-const CARD_SIZES = "(min-width: 1280px) 371px, (min-width: 972px) calc((100vw - 72px) / 3 - 32px), (min-width: 721px) calc(50vw - 62px), (min-width: 644px) calc(50vw - 54px), calc(100vw - 64px)";
+// Index: the first gallery spans the column, the others share it in two columns above 720px.
+const CARD_SIZES = "(min-width: 2400px) 750px, (min-width: 721px) 45vw, 92vw";
+
+// "1 photo" or "7 photos": the plural category picks the translation key.
+export function photoCountLabel(t, locale, count) {
+  return t(`photos.count.${new Intl.PluralRules(locale).select(count)}`, { count });
+}
+
+// Search results and link previews show the description alone, so it carries the year of the series.
+const describe = (gallery, t) => (gallery.year ? `${gallery.year} - ` : "") + t(gallery.descriptionKey);
 
 function galleryStructuredData(site, locale, url, heading, description, project, t) {
   return scriptJson({
@@ -35,6 +45,18 @@ function galleryStructuredData(site, locale, url, heading, description, project,
   });
 }
 
+// Link previews use the gallery's lead photo as a JPEG, which every preview service reads.
+function ogImage(site, image, t) {
+  if (!image) return false;
+  const variant = image.variants.jpeg.find((item) => item.width >= 1200) ?? image.variants.jpeg.at(-1);
+  return {
+    url: site + variant.url,
+    width: variant.width,
+    height: Math.round(variant.width * image.height / image.width),
+    alt: t(image.altKey),
+  };
+}
+
 function photosStructuredData(site, locale, url, heading, description, galleries, pathFor, t) {
   return scriptJson({
     "@context": "https://schema.org",
@@ -53,7 +75,7 @@ function photosStructuredData(site, locale, url, heading, description, galleries
         item: {
           "@type": "ImageGallery",
           name: t(gallery.titleKey),
-          description: t(gallery.descriptionKey),
+          description: describe(gallery, t),
           url: site + pathFor(locale, gallery.slug),
         },
       })),
@@ -131,7 +153,7 @@ export async function buildPhotos({ root, site, translations, translator, write,
     for (const project of [null, ...galleries]) {
       const paths = { en: pathFor("en", project?.slug), de: pathFor("de", project?.slug) };
       const heading = t(project ? project.titleKey : "photos.title");
-      const description = t(project ? project.descriptionKey : "photos.description");
+      const description = project ? describe(project, t) : t("photos.description");
       const pageUrl = site + paths[locale];
       const values = {
         t, lang: locale, title: `${heading} — Niklas Braun`, heading,
@@ -141,9 +163,11 @@ export async function buildPhotos({ root, site, translations, translator, write,
         photosPath: pathFor(locale),
         workPath: locale === "de" ? "/de/work/" : "/work/",
         activePage: project ? "gallery" : "photos",
-        mainId: "photos", skipLabel: t("photos.skip"), pageClass: "photos-page",
-        backPath: project ? pathFor(locale) : locale === "de" ? "/de/" : "/",
-        backLabel: t(project ? "photos.back" : "nav.home"),
+        mainId: "photos", skipLabel: t("photos.skip"),
+        backPath: project ? pathFor(locale) : null,
+        text: project ? t(project.descriptionKey) : null,
+        galleryYear: project?.year ?? null,
+        countLabel: project ? photoCountLabel(t, locale, project.images.length) : null,
         images: project ? project.images.map((image, index) => ({
           captionKey: null, ...image, fullImageUrl: image.variants.jpeg.at(-1).url,
           picture: pictureData(image, { sizes: index === 0 ? GALLERY_SIZES : GALLERY_LAZY_SIZES, alt: t(image.altKey), eager: index === 0 }),
@@ -151,10 +175,12 @@ export async function buildPhotos({ root, site, translations, translator, write,
         galleries: galleries.map((gallery, index) => {
           const image = gallery.images[0];
           return {
-            ...gallery, href: pathFor(locale, gallery.slug),
-            picture: pictureData(image, { sizes: CARD_SIZES, alt: t(image.altKey), eager: index === 0 }),
+            year: null, ...gallery, href: pathFor(locale, gallery.slug),
+            countLabel: photoCountLabel(t, locale, gallery.images.length),
+            picture: pictureData(image, { sizes: index === 0 ? WIDE_SIZES : CARD_SIZES, alt: t(image.altKey), eager: index === 0 }),
           };
         }),
+        ogImage: ogImage(site, (project ?? galleries[0])?.images[0], t),
         jsonLd: project
           ? galleryStructuredData(site, locale, pageUrl, heading, description, project, t)
           : photosStructuredData(site, locale, pageUrl, heading, description, galleries, pathFor, t),

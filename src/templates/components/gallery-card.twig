@@ -1,0 +1,7 @@
+<article class="gallery" id="{{ gallery.slug }}">
+  <a href="{{ gallery.href }}" aria-labelledby="gallery-{{ gallery.slug }}">
+    <span class="photo {{ wide ? 'wide' : 'standard' }}">{% include 'picture.twig' with {picture: gallery.picture} %}</span>
+    <div class="gallery-title"><h2 id="gallery-{{ gallery.slug }}">{{ t(gallery.titleKey) }}</h2>{% if gallery.year %}<span class="year">{{ gallery.year }}</span>{% endif %}</div>
+  </a>
+  <p>{{ t(gallery.descriptionKey) }} <span class="count">{{ gallery.countLabel }}</span></p>
+</article>

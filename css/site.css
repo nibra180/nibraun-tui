@@ -1,494 +1,919 @@
-/* nibraun.de: own styles on top of Fuge. Rules: fuge/DESIGN.md.
-   Colors and sizes come from css/fuge/tokens.css, building blocks from base.css and app.css. */
+/* nibraun.de – the site's only stylesheet. No build step; tokens first, then base, layout and pages. */
 
-/* ==================== Base ==================== */
-html {
-	-webkit-text-size-adjust: 100%;
-	scrollbar-gutter: stable;
-	scroll-padding-top: 64px;
+/* ==================== FONTS ==================== */
+@font-face {
+	font-family: Inter;
+	font-style: normal;
+	font-weight: 400 600;
+	font-display: swap;
+	src: url('/css/fonts/inter-latin-opsz.woff2') format('woff2');
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
+
+@font-face {
+	font-family: Inter;
+	font-style: normal;
+	font-weight: 400 600;
+	font-display: swap;
+	src: url('/css/fonts/inter-latin-ext.woff2') format('woff2');
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* ==================== TOKENS ==================== */
+/* --paper also sits in partials/theme-init.twig and js/theme.js for the browser's theme-color. */
+:root {
+	color-scheme: light;
+	--paper: #f5f5f4;
+	--ink: #181d16;
+	--muted: #61685d;
+	--line: rgb(24 29 22 / 0.13);
+	--plate: rgb(24 29 22 / 0.05);
+	--scrim: rgb(24 29 22 / 0.45);
+	--gutter: clamp(1.25rem, 4vw, 3rem);
+	--ease: cubic-bezier(0.32, 0.72, 0, 1);
+	--radius: 0.25rem;
+	/* Work intro glow, colors taken from the Dolomiti photos. */
+	--glow-gold: #e3c48d;
+	--glow-fog: #d6dae3;
+	--glow-rock: #b3bccd;
+	--glow-grain: 0.45;
+	/* Highlighter behind key phrases in the statements. */
+	--marker: rgb(255 218 70 / 0.82);
+	--marker-blend: multiply;
+	--grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+:root[data-theme='dark'] {
+	color-scheme: dark;
+	--paper: #10120f;
+	--ink: #ececea;
+	--muted: #a3a69f;
+	--line: rgb(236 236 234 / 0.14);
+	--plate: rgb(236 236 234 / 0.06);
+	--scrim: rgb(0 0 0 / 0.6);
+	--glow-gold: #4d3818;
+	--glow-fog: #262a31;
+	--glow-rock: #1f2b40;
+	--glow-grain: 0.3;
+	--marker: rgb(214 160 40 / 0.44);
+	--marker-blend: normal;
+}
+
+/* Without JavaScript nothing sets data-theme, so the system setting decides. */
+@media (prefers-color-scheme: dark) {
+	:root:not([data-theme]) {
+		color-scheme: dark;
+		--paper: #10120f;
+		--ink: #ececea;
+		--muted: #a3a69f;
+		--line: rgb(236 236 234 / 0.14);
+		--plate: rgb(236 236 234 / 0.06);
+		--scrim: rgb(0 0 0 / 0.6);
+		--glow-gold: #4d3818;
+		--glow-fog: #262a31;
+		--glow-rock: #1f2b40;
+		--glow-grain: 0.3;
+		--marker: rgb(214 160 40 / 0.44);
+		--marker-blend: normal;
+	}
+}
+
+/* ==================== BASE ==================== */
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	font-size: min(calc(0.3 * 1.2vw + 1rem), 1.54rem);
+	-webkit-text-size-adjust: 100%;
+	text-size-adjust: 100%;
+	scroll-padding-top: 4rem;
+}
+
 body {
 	display: flex;
 	flex-direction: column;
 	min-height: 100svh;
+	margin: 0;
+	background: var(--paper);
+	color: var(--ink);
+	font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+	font-optical-sizing: auto;
+	line-height: 1.45;
+	letter-spacing: -0.011em;
+	-webkit-font-smoothing: antialiased;
+	text-rendering: optimizeLegibility;
 }
-/* Building blocks set their own display, which would otherwise win over the hidden attribute. */
-[hidden] {
-	display: none !important;
+
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ul,
+ol,
+figure,
+address {
+	margin: 0;
 }
-img {
-	display: block;
-	max-width: 100%;
-	height: auto;
+
+ul,
+ol {
+	padding: 0;
+	list-style: none;
 }
+
 address {
 	font-style: normal;
 }
-a,
-button {
-	-webkit-tap-highlight-color: transparent;
-	touch-action: manipulation;
-}
-.skip-link {
-	position: fixed;
-	top: 12px;
-	left: 12px;
-	z-index: 10;
-	padding: 8px 14px;
-	border-radius: var(--r-full);
-	background: var(--text);
-	color: var(--bg);
-	font-size: var(--fs-sm);
-	font-weight: 500;
-	transform: translateY(-200%);
-}
-.skip-link:focus {
-	transform: none;
-}
-.segments svg {
-	width: 14px;
-	height: 14px;
-}
-.icon-btn:disabled {
-	opacity: 0.55;
-	pointer-events: none;
-}
-.list-row svg {
-	width: 16px;
-	height: 16px;
-	color: var(--muted);
-}
-/* Cards that are links as a whole react like the other controls. */
-a.card {
-	color: var(--text);
-	transition: box-shadow var(--fast);
-}
-a.card:active {
-	box-shadow: inset 0 0 0 999px var(--press);
-	transition-duration: 0s;
-}
-@media (hover: hover) {
-	a.card:hover {
-		box-shadow: inset 0 0 0 999px var(--press);
-		text-decoration: none;
-		transition-duration: 0s;
-	}
+
+img,
+svg {
+	display: block;
 }
 
-/* ==================== Frame ==================== */
-.page {
-	flex: 1;
-	display: flex;
-	flex-direction: column;
-	gap: 24px;
-	width: 100%;
+img {
+	max-width: 100%;
+	height: auto;
 }
+
+svg {
+	width: 1.1rem;
+	height: 1.1rem;
+	flex: none;
+}
+
+h1,
+h2,
+h3 {
+	font-weight: 500;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+	text-wrap: balance;
+}
+
+h1 {
+	font-size: 1.6em;
+}
+
+h2 {
+	font-size: 1.25em;
+}
+
+h3 {
+	font-size: 1em;
+}
+
+a {
+	color: inherit;
+	text-decoration-line: underline;
+	text-decoration-thickness: 1px;
+	text-decoration-color: var(--line);
+	text-underline-offset: 0.22em;
+	transition: text-decoration-color 0.32s var(--ease), color 0.32s var(--ease);
+}
+
+a:hover {
+	text-decoration-color: currentColor;
+}
+
+button {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font: inherit;
+	letter-spacing: inherit;
+	cursor: pointer;
+}
+
+:focus-visible {
+	outline: 2px solid var(--ink);
+	outline-offset: 3px;
+	border-radius: 2px;
+}
+
+::selection {
+	background: var(--ink);
+	color: var(--paper);
+}
+
+[hidden] {
+	display: none !important;
+}
+
+.sr-only {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+.muted {
+	color: var(--muted);
+}
+
+.num {
+	font-variant-numeric: tabular-nums;
+}
+
+.wrap {
+	width: 100%;
+	max-width: 68rem;
+	margin-inline: auto;
+	padding-inline: var(--gutter);
+}
+
+/* A square 2.75rem target around a single icon. */
+.icon-btn {
+	display: inline-grid;
+	place-items: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: var(--radius);
+	color: var(--muted);
+	transition: color 0.32s var(--ease);
+}
+
+.icon-btn:hover,
+.icon-btn[aria-pressed='true'] {
+	color: var(--ink);
+}
+
+.icon-btn:disabled {
+	opacity: 0.35;
+	cursor: default;
+}
+
+/* ==================== SKIP LINK ==================== */
+.skip {
+	position: absolute;
+	left: var(--gutter);
+	top: 0.5rem;
+	z-index: 10;
+	padding: 0.5em 0.8em;
+	background: var(--ink);
+	color: var(--paper);
+	text-decoration: none;
+	border-radius: var(--radius);
+	transform: translateY(-300%);
+}
+
+.skip:focus {
+	transform: none;
+}
+
+/* ==================== HEADER ==================== */
 .site-header {
 	position: sticky;
 	top: 0;
 	z-index: 5;
+	background: var(--paper);
 	border-bottom: 1px solid var(--line);
-	background: var(--bg);
 }
-.site-header-inner {
+
+.site-header .wrap {
 	display: flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: 8px;
-	max-width: 1280px;
-	margin: 0 auto;
-	padding: 8px 24px;
+	gap: clamp(0.75rem, 3vw, 1.75rem);
+	min-height: 3.25rem;
 }
-.header-controls {
-	display: flex;
-	align-items: center;
-	gap: 8px;
-}
-.segments.language-switch > * {
-	padding: 0 9px;
-}
-/* The toggle shows the current scheme: sun in light, moon in dark. */
-.theme-toggle svg + svg {
-	display: none;
-}
-[data-theme='dark'] .theme-toggle svg {
-	display: none;
-}
-[data-theme='dark'] .theme-toggle svg + svg {
-	display: block;
-}
-.site-footer {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: center;
-	justify-content: space-between;
-	gap: 4px 24px;
-	color: var(--muted);
-	font-size: var(--fs-sm);
-}
-.footer-legal {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 4px 16px;
-}
-.footer-legal a {
+
+.site-header a,
+.language-switch span {
 	display: inline-flex;
 	align-items: center;
-	min-height: 32px;
+	min-height: 2.75rem;
+	text-decoration: none;
 }
-.footer-legal [aria-current='page'] {
-	color: var(--text);
+
+.site-name {
+	margin-right: auto;
+	font-weight: 500;
+	letter-spacing: -0.02em;
+	white-space: nowrap;
 }
-@media (max-width: 720px) {
-	.site-header-inner {
-		padding: 8px 16px;
-	}
-	.site-nav {
-		flex: 1;
-		min-width: 0;
-	}
+
+.site-nav ul,
+.site-controls,
+.language-switch {
+	display: flex;
+	align-items: center;
 }
-/* Three labels with icons no longer fit next to the controls. */
-@media (max-width: 419px) {
-	.site-nav svg {
-		display: none;
-	}
+
+.site-nav ul {
+	gap: clamp(0.9rem, 3vw, 1.75rem);
 }
-/* Fingers get a larger target than the 26 px and 32 px controls show. */
-@media (pointer: coarse) {
-	.site-header .segments > *,
-	.icon-btn {
-		position: relative;
-	}
-	.site-header .segments > *::after {
-		content: '';
-		position: absolute;
-		inset: -9px 0;
-	}
-	.icon-btn::after {
-		content: '';
-		position: absolute;
-		inset: -6px;
+
+.site-nav a,
+.language-switch a {
+	color: var(--muted);
+}
+
+.site-nav a:hover,
+.site-nav a[aria-current],
+.language-switch a:hover {
+	color: var(--ink);
+}
+
+.site-controls {
+	gap: 0.25rem;
+}
+
+.language-switch > * {
+	justify-content: center;
+	min-width: 2rem;
+	font-size: 0.8em;
+}
+
+/* One button cycles system, light and dark; the icon shows the current choice. */
+.theme-toggle span,
+:root:not([data-theme-choice]) .theme-toggle {
+	display: none;
+}
+
+[data-theme-choice='system'] .theme-toggle .icon-system,
+[data-theme-choice='light'] .theme-toggle .icon-light,
+[data-theme-choice='dark'] .theme-toggle .icon-dark {
+	display: block;
+}
+
+.site-controls .theme-toggle {
+	margin-right: -0.8rem;
+}
+
+/* ==================== PAGE ==================== */
+main {
+	flex: 1;
+	animation: fade 0.5s var(--ease) both;
+}
+
+@keyframes fade {
+	from {
+		opacity: 0;
 	}
 }
 
-/* ==================== Home ==================== */
-.home-main {
-	flex: 1;
+.intro {
+	padding-block: clamp(3.5rem, 11vw, 8rem) clamp(3rem, 8vw, 6rem);
 }
-.home-card {
-	display: flex;
-	flex-direction: column;
-	gap: 6px;
+
+.statement {
+	max-width: 24em;
+	font-size: clamp(1.6rem, 1.05rem + 1.7vw, 2.5rem);
+	font-weight: 500;
+	line-height: 1.15;
+	letter-spacing: -0.02em;
+	text-wrap: pretty;
 }
-.home-card-image {
+
+.eyebrow {
+	margin-bottom: 1.25rem;
+	color: var(--muted);
+}
+
+.intro .statement + p {
+	max-width: 32em;
+	margin-top: 1.25rem;
+	color: var(--muted);
+	text-wrap: pretty;
+}
+
+.section {
+	padding-block: clamp(2.5rem, 6vw, 4.5rem);
+	border-top: 1px solid var(--line);
+}
+
+.section-head {
+	max-width: 28em;
+	margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+
+.section-head p {
+	margin-top: 0.5rem;
+	color: var(--muted);
+	text-wrap: pretty;
+}
+
+.back {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4rem;
+	min-height: 2.75rem;
+	color: var(--muted);
+	text-decoration: none;
+}
+
+.back:hover {
+	color: var(--ink);
+}
+
+.intro > .back:first-child {
+	margin-bottom: 1rem;
+}
+
+/* ==================== IMAGE SURFACES ==================== */
+.stage,
+.plate,
+.photo {
+	position: relative;
 	display: block;
-	aspect-ratio: 3 / 2;
-	margin-bottom: 6px;
 	overflow: hidden;
-	border-radius: var(--r-sm);
-	background: var(--raised);
+	border-radius: var(--radius);
 }
-.home-card-image .cover,
-.home-card-image picture,
-.home-card-placeholder {
-	display: block;
-	width: 100%;
-	height: 100%;
+
+/* A window screenshot on one of the photographs. */
+.stage {
+	padding: clamp(1.25rem, 5vw, 4rem) clamp(0.75rem, 9vw, 8.5rem);
+	background: #2b2f2a;
 }
-.home-card-image img {
+
+.stage .wallpaper img {
+	position: absolute;
+	inset: 0;
 	width: 100%;
 	height: 100%;
 	object-fit: cover;
 }
-/* A screenshot shows whole; a photo may fill the frame. */
-.home-card-image .cover-screenshot img {
-	object-fit: contain;
-}
-.home-card-heading {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 8px;
-	font-size: var(--fs-xl);
-	font-weight: 500;
-	letter-spacing: -0.01em;
-}
-.home-card-heading svg {
-	width: 20px;
-	height: 20px;
-	color: var(--muted);
-}
 
-/* ==================== Work ==================== */
-.index {
-	flex: 1;
-	display: flex;
-	flex-direction: column;
-	gap: 24px;
-}
-.lead {
-	max-width: 70ch;
-	margin: 16px 0 8px;
-	font-size: var(--fs-xl);
-	font-weight: 400;
-	line-height: 1.4;
-	letter-spacing: -0.01em;
-	text-wrap: pretty;
-}
-.section-title {
-	margin-bottom: 12px;
-	font-size: var(--fs-lg);
-}
-.project-list {
-	padding: 0;
-	list-style: none;
-}
-.project-card {
-	display: flex;
-	flex-direction: column;
-	gap: 16px;
-}
-.project-shot {
-	display: block;
-	cursor: zoom-in;
-}
-.cover {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	aspect-ratio: 3 / 2;
-	border-radius: var(--r-sm);
-	background: var(--raised);
-	color: var(--muted);
-	font-size: var(--fs-xl);
-	font-weight: 500;
-}
-.cover.cover-screenshot {
-	display: block;
-	aspect-ratio: auto;
-	background: none;
-}
-.cover-screenshot img {
+.window {
+	position: relative;
+	z-index: 2;
 	width: 100%;
 }
-.project-title {
-	display: flex;
-	align-items: baseline;
-	justify-content: space-between;
-	gap: 12px;
-}
-.project-title a {
-	color: inherit;
-}
-@media (min-width: 721px) {
-	.project-card.wide {
-		display: grid;
-		grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-		gap: 24px;
-		align-items: start;
-	}
-}
-.timeline > div {
-	display: flex;
-	flex-direction: row-reverse;
-	align-items: baseline;
-	justify-content: space-between;
-	gap: 12px;
-}
-.timeline dt {
-	white-space: nowrap;
-}
-.timeline dd .sub {
-	display: block;
-}
-/* Rows carry their own 12 px inset; the list moves out so their text lines up with the card title. */
-.contact-links {
-	margin: 0 -12px -8px;
-	padding: 0;
-	list-style: none;
+
+/* A window screenshot on plain tinted paper. */
+.plate {
+	padding: clamp(0.75rem, 3vw, 2rem);
+	background: var(--plate);
 }
 
-/* ==================== Project details ==================== */
+.stage::after,
+.plate::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	z-index: 1;
+	background-image: var(--grain);
+	mix-blend-mode: overlay;
+	opacity: 0.55;
+	pointer-events: none;
+}
+
+[data-project-dialog][aria-haspopup='dialog'],
+.photo-open[aria-haspopup='dialog'] {
+	cursor: zoom-in;
+}
+
+.photo {
+	background: var(--plate);
+}
+
+.photo img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	transition: opacity 0.32s var(--ease);
+}
+
+/* The ratio sits on the frame, so a photo inserted by script does not move the page. */
+.photo.wide {
+	aspect-ratio: 16 / 9;
+}
+
+.photo.standard {
+	aspect-ratio: 3 / 2;
+}
+
+a.photo:hover img {
+	opacity: 0.9;
+}
+
+figcaption,
+.caption {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: space-between;
+	gap: 0.15rem 1.5rem;
+	margin-top: 0.6rem;
+	font-size: 0.8em;
+	color: var(--muted);
+}
+
+/* ==================== ROWS ==================== */
+.rows {
+	border-bottom: 1px solid var(--line);
+}
+
+.rows > * {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto 4.5em;
+	gap: 0.1rem 1.5rem;
+	align-items: baseline;
+	padding-block: 0.8rem;
+	border-top: 1px solid var(--line);
+}
+
+.rows .year {
+	text-align: right;
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.rows .kind {
+	color: var(--muted);
+}
+
+.rows a {
+	text-decoration: none;
+}
+
+.rows a::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+}
+
+.rows > :has(a) {
+	position: relative;
+	transition: padding 0.32s var(--ease);
+}
+
+.rows > :has(a:hover) {
+	padding-inline: 0.5rem;
+}
+
+.figure + .rows,
+.figure + .meta {
+	margin-top: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+
+/* Definition rows: label left, value right. */
+.defs {
+	border-bottom: 1px solid var(--line);
+}
+
+.defs > div {
+	display: grid;
+	grid-template-columns: 8.5em minmax(0, 1fr);
+	gap: 0.1rem 1.5rem;
+	padding-block: 0.8rem;
+	border-top: 1px solid var(--line);
+}
+
+.defs dt {
+	color: var(--muted);
+}
+
+.defs dd span {
+	display: block;
+	color: var(--muted);
+}
+
+/* ==================== WORK ==================== */
+.project-text {
+	max-width: 28em;
+	margin-bottom: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+
+.project-text p {
+	margin-top: 0.6rem;
+	color: var(--muted);
+	text-wrap: pretty;
+}
+
+.meta {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 0 1.5rem;
+}
+
+.meta > div {
+	padding-block: 0.8rem;
+	border-top: 1px solid var(--line);
+}
+
+.meta dt {
+	font-size: 0.8em;
+	color: var(--muted);
+}
+
+.meta dd {
+	margin-top: 0.15rem;
+}
+
+.meta dd a {
+	display: block;
+	width: fit-content;
+	padding-block: 0.2rem;
+}
+
+.shots {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(1rem, 2.5vw, 1.75rem);
+	margin-top: clamp(1.5rem, 3.5vw, 2.5rem);
+}
+
+.shots.three {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.shots .plate {
+	display: grid;
+	place-items: center;
+	aspect-ratio: 2 / 1;
+	padding: clamp(0.5rem, 1.5vw, 1rem);
+}
+
+.shots.three .plate {
+	aspect-ratio: 3 / 2;
+}
+
+.shots .window {
+	max-height: 100%;
+	width: auto;
+	max-width: 100%;
+}
+
+/* Text beside the image for projects without a wallpaper stage. */
+.project-split {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: clamp(1.5rem, 4vw, 3.5rem);
+	align-items: start;
+}
+
+.project-split .project-text {
+	margin-bottom: 1.5rem;
+}
+
+.project-split .meta {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.split {
+	display: grid;
+	grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+	gap: 1.25rem clamp(1.5rem, 4vw, 3.5rem);
+	align-items: start;
+}
+
+.links {
+	border-bottom: 1px solid var(--line);
+}
+
+.links li {
+	border-top: 1px solid var(--line);
+}
+
+.links a {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+	min-height: 2.75rem;
+	padding-block: 0.8rem;
+	text-decoration: none;
+	transition: padding 0.32s var(--ease);
+}
+
+.links a:hover {
+	padding-inline: 0.5rem;
+}
+
+.links a span {
+	color: var(--muted);
+	font-size: 0.8em;
+}
+
+/* ==================== PROJECT DETAILS ==================== */
 html.project-dialog-open,
-.project-dialog-open body {
+html.lightbox-open {
 	overflow: hidden;
 }
+
 /* The padding sits on the shell: a click on the dialog element itself then always means the backdrop. */
-dialog.modal.project-dialog {
-	width: min(1120px, calc(100vw - 32px));
+.project-dialog {
+	width: min(72rem, calc(100vw - 2rem));
+	max-width: none;
+	max-height: calc(100dvh - 2rem);
 	padding: 0;
+	border: 1px solid var(--line);
+	border-radius: calc(var(--radius) * 2);
+	background: var(--paper);
+	color: var(--ink);
 	overscroll-behavior: contain;
 }
+
+.project-dialog::backdrop {
+	background: var(--scrim);
+}
+
 .project-dialog-shell {
-	padding: 18px 22px;
+	display: grid;
+	gap: 0.75rem;
+	padding: 0.75rem clamp(0.75rem, 2.5vw, 1.5rem) 1.25rem;
 }
-.project-screens {
+
+.project-dialog-head {
 	display: flex;
-	flex-direction: column;
-	gap: 12px;
+	align-items: center;
+	gap: 0.25rem 1rem;
 }
+
+.project-dialog-title {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 0 0.75rem;
+}
+
+.project-dialog-title h2 {
+	font-size: 1em;
+}
+
+.project-dialog-title span {
+	font-size: 0.8em;
+}
+
+.project-dialog-head .project-dialog-close {
+	margin-left: auto;
+	margin-right: -0.5rem;
+}
+
+.project-screens {
+	display: grid;
+	gap: 0.5rem;
+}
+
 /* The height cap keeps caption and links on screen without scrolling the dialog. */
 .project-screens-stage {
 	display: grid;
-	aspect-ratio: 12 / 7;
-	max-height: max(200px, calc(100dvh - 300px));
-	border-radius: var(--r-sm);
-	background: var(--raised);
+	height: clamp(12rem, 52vw, calc(100dvh - 17rem));
+	border-radius: var(--radius);
+	background: var(--plate);
 }
+
 .project-slide {
 	display: flex;
 	grid-area: 1 / 1;
 	min-width: 0;
 	min-height: 0;
+	padding: clamp(0.5rem, 1.5vw, 1rem);
 }
-.project-slide .cover {
-	width: 100%;
-	height: 100%;
-}
+
 .project-slide img {
+	width: 100%;
 	height: 100%;
 	object-fit: contain;
 }
+
 .project-screens-controls {
 	display: flex;
 	align-items: center;
 	justify-content: center;
-	gap: 16px;
+	gap: 0.5rem;
 }
+
 .project-screens-status {
 	display: flex;
 	flex-wrap: wrap;
 	justify-content: center;
-	gap: 4px 12px;
-	font-size: var(--fs-sm);
+	gap: 0.15rem 0.75rem;
+	min-width: min(16em, 50vw);
+	font-size: 0.8em;
 }
 
-/* ==================== Legal ==================== */
-.legal-main,
-.not-found-main {
-	flex: 1;
+.project-dialog-links {
 	display: flex;
-	flex-direction: column;
-	align-items: flex-start;
-	gap: 16px;
-	width: 100%;
-	max-width: 76ch;
-	overflow-wrap: anywhere;
-}
-.not-found-main {
+	flex-wrap: wrap;
 	justify-content: center;
-}
-.legal-main h1 {
-	hyphens: auto;
-}
-.legal-text {
-	align-self: stretch;
-}
-.legal-section h2 {
-	margin-bottom: 8px;
-	font-size: var(--fs-lg);
-}
-.legal-section p + p,
-.legal-section address + p {
-	margin-top: 12px;
+	gap: 0 1.5rem;
+	font-size: 0.8em;
 }
 
-/* ==================== Photography ==================== */
-.photos-main {
-	flex: 1;
-	display: flex;
-	flex-direction: column;
-	gap: 12px;
-}
-.gallery-back {
-	align-self: flex-start;
-}
-.photos-toolbar {
-	display: flex;
+.project-dialog-links a {
+	display: inline-flex;
 	align-items: center;
-	justify-content: space-between;
-	gap: 16px;
+	min-height: 2.75rem;
 }
-.photos-description {
-	min-width: 0;
-	max-width: 60ch;
-	color: var(--muted);
-}
-.photo-projects {
-	padding: 0;
-	list-style: none;
-}
-/* The link fills its grid cell, so the cards of a row are equally high. */
-.photo-projects > li {
+
+/* ==================== PHOTOS ==================== */
+.galleries {
 	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: clamp(2.5rem, 5vw, 4rem) clamp(1rem, 2.5vw, 1.75rem);
+	padding-bottom: clamp(3rem, 8vw, 6rem);
 }
-.photo-project {
+
+.galleries > :first-child {
+	grid-column: 1 / -1;
+}
+
+.gallery a {
+	display: block;
+	text-decoration: none;
+}
+
+.gallery-title {
 	display: flex;
-	flex-direction: column;
-	gap: 12px;
+	align-items: baseline;
+	justify-content: space-between;
+	gap: 1rem;
+	margin-top: 0.8rem;
 }
-.photo-project img {
-	width: 100%;
-	aspect-ratio: 16 / 9;
-	object-fit: cover;
-	border-radius: var(--r-sm);
+
+.gallery-title h2 {
+	font-size: 1em;
 }
-.photo-project-head {
+
+.gallery p {
+	color: var(--muted);
+}
+
+.gallery .year,
+.gallery .count {
+	color: var(--muted);
+	font-variant-numeric: tabular-nums;
+}
+
+.gallery .count {
+	white-space: nowrap;
+}
+
+.gallery a:hover img {
+	opacity: 0.9;
+}
+
+/* ==================== GALLERY ==================== */
+.gallery-intro {
+	padding-block: clamp(1.5rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 2.5rem);
+}
+
+.gallery-bar {
 	display: flex;
 	align-items: center;
 	justify-content: space-between;
-	gap: 12px;
-}
-.photo-project-head h2 {
-	font-size: var(--fs-lg);
-}
-.photo-project-head svg {
-	width: 16px;
-	height: 16px;
+	gap: 1rem;
+	min-height: 2.75rem;
+	margin-top: 0.75rem;
 	color: var(--muted);
 }
+
+.gallery-bar p {
+	max-width: 32em;
+	text-wrap: pretty;
+}
+
+.gallery-bar .count {
+	white-space: nowrap;
+}
+
+/* Phones only get the sequence view. */
+.view-switch {
+	display: none;
+}
+
 .photo-sequence {
 	display: flex;
 	flex-direction: column;
-	gap: 24px;
-	margin-block: 12px;
+	gap: clamp(1rem, 2.5vw, 1.75rem);
 }
+
 .photo-sequence img {
 	width: 100%;
 }
-.photo-sequence figcaption {
-	margin-top: 8px;
-	color: var(--muted);
-	font-size: var(--fs-sm);
-}
+
 .photo-open {
 	display: block;
 }
+
 .photo-open:focus-visible {
 	outline-offset: -3px;
 }
-.photo-open[aria-haspopup='dialog'] {
-	cursor: zoom-in;
+
+.gallery-end {
+	padding-block: clamp(1.5rem, 4vw, 2.5rem) clamp(3rem, 8vw, 6rem);
 }
-/* Phones only get the sequence view. */
-.segments.view-switch {
-	display: none;
-}
-.segments.view-switch > * {
-	padding: 0 9px;
-}
-.segments.view-switch svg {
-	width: 16px;
-	height: 16px;
-}
+
 @media (max-width: 720px) {
 	/* On phones photos bleed to the viewport edges while text keeps the column. */
 	.photo-open {
-		width: calc(100% + 32px);
-		margin-inline: -16px;
+		margin-inline: calc(var(--gutter) * -1);
+	}
+
+	.photo-sequence figcaption {
+		margin-bottom: 0.5rem;
 	}
 }
+
 /*
  * Justified grid: each figure grows in proportion to its aspect ratio (--ratio,
  * set by the gallery script), so rows fill the width without cropping.
@@ -499,17 +924,20 @@ dialog.modal.project-dialog {
 @media (min-width: 721px) {
 	/* Portrait shots would outgrow the screen; contain keeps the box width, so nothing shifts on load. */
 	.photo-sequence img {
-		max-height: calc(100svh - 80px);
+		max-height: calc(100svh - 5rem);
 		object-fit: contain;
 	}
-	.segments.view-switch {
-		display: inline-flex;
+
+	.view-switch {
+		display: flex;
 		flex: none;
-		margin-left: auto;
+		margin-right: -0.8rem;
 	}
+
 	[data-gallery-view='grid'] body {
 		container-type: inline-size;
 	}
+
 	[data-gallery-view='grid'] .photo-sequence {
 		--row: 40vh;
 		flex-direction: row;
@@ -518,37 +946,39 @@ dialog.modal.project-dialog {
 		width: calc(100cqw - 8px);
 		margin-inline: calc(50% - 50cqw + 4px);
 	}
+
 	[data-gallery-view='grid'] .photo-sequence::after {
 		content: '';
 		flex-grow: 10;
 	}
+
 	[data-gallery-view='grid'] .photo-sequence figure {
 		flex: var(--ratio, 1.5) 1 calc(var(--ratio, 1.5) * min(var(--row), 24cqw));
 		min-width: 0;
 	}
+
 	[data-gallery-view='grid'] .photo-sequence img {
 		max-height: none;
 	}
+
 	[data-gallery-view='grid'] .photo-sequence figcaption {
 		display: none;
 	}
 }
+
 @media (min-width: 721px) and (max-aspect-ratio: 1/1) {
 	[data-gallery-view='grid'] .photo-sequence {
 		--row: 30vh;
 	}
 }
+
 @media (min-width: 721px) and (max-height: 480px) {
 	[data-gallery-view='grid'] .photo-sequence {
 		--row: 80vh;
 	}
 }
 
-/* ==================== Lightbox ==================== */
-html.lightbox-open,
-.lightbox-open body {
-	overflow: hidden;
-}
+/* ==================== LIGHTBOX ==================== */
 .lightbox {
 	display: none;
 	position: fixed;
@@ -558,34 +988,39 @@ html.lightbox-open,
 	height: 100dvh;
 	max-height: none;
 	margin: 0;
-	padding: 12px;
-	padding-top: max(12px, env(safe-area-inset-top));
-	padding-bottom: max(12px, env(safe-area-inset-bottom));
+	padding: 0.5rem var(--gutter);
+	padding-top: max(0.5rem, env(safe-area-inset-top));
+	padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
 	border: 0;
-	background: var(--bg);
-	color: var(--text);
+	background: var(--paper);
+	color: var(--ink);
 	overflow: hidden;
 	cursor: zoom-out;
 }
+
 .lightbox[open] {
 	display: grid;
 	grid-template-rows: auto minmax(0, 1fr) auto;
-	gap: 8px;
+	gap: 0.5rem;
 }
+
 .lightbox::backdrop {
-	background: var(--bg);
+	background: var(--paper);
 }
+
 .lightbox-header,
 .lightbox-footer,
 .lightbox-error {
 	cursor: default;
 }
+
 .lightbox-header {
 	display: flex;
 	align-items: center;
 	justify-content: flex-end;
-	gap: 8px;
+	margin-right: -0.8rem;
 }
+
 .lightbox-stage {
 	display: flex;
 	align-items: center;
@@ -593,50 +1028,456 @@ html.lightbox-open,
 	min-width: 0;
 	min-height: 0;
 }
+
 .lightbox-stage picture:not([hidden]) {
 	display: contents;
 }
+
 .lightbox-stage img {
 	width: auto;
 	max-height: 100%;
 	object-fit: contain;
 	cursor: pointer;
 }
+
 .lightbox-error {
 	max-width: 40ch;
 	text-align: center;
 }
+
 .lightbox-footer {
 	display: flex;
 	flex-direction: column;
 	align-items: center;
-	gap: 8px;
+	gap: 0.15rem;
+	font-size: 0.8em;
+	color: var(--muted);
+	text-align: center;
 }
+
 .lightbox-navigation {
 	display: flex;
 	align-items: center;
-	gap: 16px;
+	gap: 0.5rem;
 }
+
 .lightbox-counter {
 	min-width: 7ch;
-	text-align: center;
 }
-.lightbox-caption,
-.lightbox-hint {
-	max-width: 70ch;
-	color: var(--muted);
-	font-size: var(--fs-sm);
-	text-align: center;
-}
+
 .lightbox-caption {
-	max-height: 4.5em;
-	overflow: auto;
+	color: var(--ink);
 }
-@media (min-width: 721px) {
-	.lightbox {
-		padding: 24px;
+
+/* ==================== LEGAL ==================== */
+.legal {
+	padding-bottom: clamp(3rem, 8vw, 6rem);
+	overflow-wrap: anywhere;
+}
+
+.legal .statement {
+	hyphens: auto;
+}
+
+.legal-text {
+	display: grid;
+	gap: 0.75rem;
+	max-width: 38em;
+}
+
+.legal-section h2 {
+	font-size: 1em;
+}
+
+.legal-updated {
+	padding-top: 1.25rem;
+	border-top: 1px solid var(--line);
+	font-size: 0.8em;
+	color: var(--muted);
+}
+
+/* ==================== NOT FOUND ==================== */
+.not-found .back {
+	margin-top: 1.5rem;
+	color: var(--ink);
+}
+
+/* ==================== FOOTER ==================== */
+.site-footer {
+	border-top: 1px solid var(--line);
+	font-size: 0.8em;
+	color: var(--muted);
+}
+
+.site-footer .wrap {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.25rem 2rem;
+	padding-block: 1.25rem;
+}
+
+.site-footer nav {
+	display: flex;
+	gap: 1.25rem;
+}
+
+.site-footer a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 2.75rem;
+}
+
+.site-footer a[aria-current] {
+	color: var(--ink);
+}
+
+/* ==================== NARROW ==================== */
+@media (max-width: 720px) {
+	.rows > * {
+		grid-template-columns: minmax(0, 1fr) auto;
 	}
-	.lightbox[open] {
-		gap: 12px;
+
+	.rows .kind {
+		grid-row: 2;
+		grid-column: 1 / -1;
+		font-size: 0.8em;
+	}
+
+	.meta,
+	.project-split .meta {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.project-split,
+	.split {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.shots,
+	.shots.three,
+	.galleries {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.defs > div {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* Less wallpaper around the window, so the whole screenshot stays visible. */
+	.stage {
+		padding: 1.25rem 0.75rem;
+	}
+
+	.photo.wide {
+		aspect-ratio: 3 / 2;
+	}
+}
+
+/* The navigation already links to Home, so the name gives its room to the controls. */
+@media (max-width: 560px) {
+	.site-header .site-name {
+		display: none;
+	}
+
+	.site-nav {
+		margin-right: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	main {
+		animation: none;
+	}
+
+	*,
+	*::before,
+	*::after {
+		transition: none !important;
+	}
+}
+
+/* Home intro: contour lines behind the statement */
+.intro.has-topo {
+	position: relative;
+	isolation: isolate;
+}
+.intro-topo {
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	overflow: hidden;
+	pointer-events: none;
+	color: var(--ink);
+	/* Lines fade out toward the text on the left and toward the section below. */
+	-webkit-mask-image: linear-gradient(to right, transparent 8%, #000 62%), linear-gradient(to bottom, #000 72%, transparent);
+	-webkit-mask-composite: source-in;
+	mask-image: linear-gradient(to right, transparent 8%, #000 62%), linear-gradient(to bottom, #000 72%, transparent);
+	mask-composite: intersect;
+}
+.intro-topo .topo {
+	/* Overscan, so the parallax never shows an edge. */
+	position: absolute;
+	inset: -3rem;
+	width: calc(100% + 6rem);
+	height: calc(100% + 6rem);
+	fill: none;
+	stroke: currentColor;
+	stroke-width: 1px;
+	stroke-opacity: 0.13;
+	stroke-linejoin: round;
+	vector-effect: non-scaling-stroke;
+}
+.intro-topo .topo path {
+	/* Contour level, set per path in intro-topo.twig. */
+	--k: 0;
+	vector-effect: non-scaling-stroke;
+}
+.intro-topo .topo .ix {
+	stroke-opacity: 0.24;
+}
+/* Like a label on a map: the lines stop short of the letters. */
+.intro.has-topo .statement {
+	text-shadow:
+		0 0 0.12em var(--paper),
+		0 0 0.12em var(--paper),
+		0 0 0.3em var(--paper),
+		0 0 0.3em var(--paper),
+		0 0 0.6em var(--paper);
+}
+@media (max-width: 720px) {
+	/* The text spans the full width here, so the lines only show below and to the right of it. */
+	.intro-topo {
+		-webkit-mask-image: linear-gradient(to right, rgb(0 0 0 / 0.25), #000), linear-gradient(to bottom, #000 75%, transparent);
+		mask-image: linear-gradient(to right, rgb(0 0 0 / 0.25), #000), linear-gradient(to bottom, #000 75%, transparent);
+	}
+}
+
+/* Draw once on load, from the summit outward; then a slight depth parallax on pointer move. */
+@media (prefers-reduced-motion: no-preference) {
+	.intro-topo .topo path {
+		stroke-dasharray: 1;
+		stroke-dashoffset: 1;
+		animation: topo-draw 2.4s var(--ease) forwards;
+		animation-delay: calc((26 - var(--k)) * 55ms + 150ms);
+	}
+	.intro-topo .topo g {
+		transition: transform 0.8s var(--ease);
+	}
+}
+@keyframes topo-draw {
+	to {
+		stroke-dashoffset: 0;
+	}
+}
+
+/* ==================== SCROLL EFFECTS ==================== */
+/* Scroll-driven animations without JavaScript. Browsers without support and
+   reduced motion keep the static page. A shorthand `animation` resets
+   `animation-timeline`, so the timeline always comes after it. */
+@supports (animation-timeline: view()) {
+	@media (prefers-reduced-motion: no-preference) {
+		/* The header's hairline appears once the page scrolls. */
+		.site-header {
+			animation: header-line linear both;
+			animation-timeline: scroll();
+			animation-range: 0 4rem;
+		}
+
+		/* Sections fade in and rise slightly as they enter the viewport. */
+		main .section > * {
+			animation: reveal linear both;
+			animation-timeline: view();
+			animation-range: entry 0% entry 60%;
+		}
+
+		/* The window moves faster than the photo behind it. The stage clips its
+		   overflow and so is a scroll container itself: its children follow a
+		   named timeline that tracks the stage in the page, not view(). */
+		.stage {
+			--lift: clamp(0.75rem, 3.5vw, 2.75rem);
+			view-timeline: --stage block;
+		}
+
+		.stage .window {
+			animation: window-lift linear both;
+			animation-timeline: --stage;
+		}
+
+		.stage .wallpaper img {
+			scale: 1.14;
+			animation: wallpaper-drift linear both;
+			animation-timeline: --stage;
+		}
+
+		/* The contour lines drift up and fade as the intro scrolls away. */
+		.intro.has-topo {
+			view-timeline: --intro block;
+		}
+
+		.intro-topo .topo {
+			animation: topo-away linear both;
+			animation-timeline: --intro;
+			animation-range: exit 0% exit 100%;
+		}
+	}
+}
+
+@keyframes header-line {
+	from {
+		border-bottom-color: transparent;
+	}
+}
+
+@keyframes reveal {
+	from {
+		opacity: 0;
+		translate: 0 12px;
+	}
+}
+
+@keyframes window-lift {
+	from {
+		translate: 0 var(--lift);
+	}
+	to {
+		translate: 0 calc(var(--lift) * -1);
+	}
+}
+
+@keyframes wallpaper-drift {
+	from {
+		translate: 0 -5%;
+	}
+	to {
+		translate: 0 5%;
+	}
+}
+
+@keyframes topo-away {
+	to {
+		opacity: 0;
+		translate: 0 -12%;
+	}
+}
+
+/* ==================== WORK INTRO GLOW ==================== */
+/* Soft color fields with grain behind the Work statement, across the full width. */
+.intro.has-glow {
+	position: relative;
+	isolation: isolate;
+}
+
+main:has(.intro.has-glow) {
+	overflow-x: clip;
+}
+
+.intro-glow {
+	position: absolute;
+	z-index: -1;
+	inset-block: 0;
+	left: 50%;
+	width: 100vw;
+	translate: -50% 0;
+	overflow: hidden;
+	pointer-events: none;
+	-webkit-mask-image: linear-gradient(transparent, #000 6rem, #000 55%, transparent);
+	mask-image: linear-gradient(transparent, #000 6rem, #000 55%, transparent);
+}
+
+/* --muted is tuned for plain paper; on the color fields the eyebrow needs more weight to keep 4.5:1. */
+.intro.has-glow .eyebrow {
+	color: color-mix(in oklab, var(--ink) 75%, var(--paper));
+}
+
+.intro-glow::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	background-image: var(--grain);
+	mix-blend-mode: overlay;
+	opacity: var(--glow-grain);
+}
+
+.intro-glow i {
+	position: absolute;
+	border-radius: 50%;
+	background: radial-gradient(closest-side, var(--c), transparent);
+}
+
+.intro-glow i:nth-child(1) { --c: var(--glow-gold); width: 66%; height: 125%; right: -16%; top: -22%; }
+.intro-glow i:nth-child(2) { --c: var(--glow-rock); width: 55%; height: 110%; left: 22%; top: -62%; opacity: 0.8; }
+.intro-glow i:nth-child(3) { --c: var(--glow-fog); width: 70%; height: 130%; left: -22%; top: -40%; }
+.intro-glow i:nth-child(4) { --c: var(--glow-gold); width: 40%; height: 70%; left: 34%; top: 38%; opacity: 0.45; }
+
+@media (max-width: 720px) {
+	.intro-glow i:nth-child(1) { width: 125%; height: 70%; right: -50%; top: -8%; }
+	.intro-glow i:nth-child(2) { width: 110%; height: 60%; left: -10%; top: -34%; }
+	.intro-glow i:nth-child(3) { width: 130%; height: 75%; left: -60%; top: -5%; }
+	.intro-glow i:nth-child(4) { width: 100%; height: 50%; left: 20%; top: 34%; }
+}
+
+/* The fields drift slowly, 34 to 52 seconds per direction. */
+@media (prefers-reduced-motion: no-preference) {
+	.intro-glow i { will-change: transform; }
+	.intro-glow i:nth-child(1) { animation: glow-a 34s ease-in-out infinite alternate; }
+	.intro-glow i:nth-child(2) { animation: glow-b 46s ease-in-out infinite alternate; }
+	.intro-glow i:nth-child(3) { animation: glow-c 40s ease-in-out infinite alternate; }
+	.intro-glow i:nth-child(4) { animation: glow-b 52s ease-in-out infinite alternate-reverse; }
+}
+
+@keyframes glow-a { to { transform: translate(-9%, 10%) scale(1.12); } }
+@keyframes glow-b { to { transform: translate(12%, 8%) scale(0.92); } }
+@keyframes glow-c { to { transform: translate(8%, -8%) scale(1.08); } }
+
+/* ==================== MARKER ==================== */
+/* A highlighter stroke behind key phrases: almost the full line height, ends that fade
+   like a felt tip, continued on every line the phrase wraps onto. In the light scheme it
+   multiplies with the paper like real ink. The small end padding keeps punctuation free. */
+.marker {
+	margin-inline: -0.2em -0.04em;
+	padding-inline: 0.2em 0.04em;
+	border-radius: 0.3em 0.15em 0.35em 0.2em;
+	background-image: linear-gradient(100deg,
+		color-mix(in srgb, var(--marker) 20%, transparent),
+		var(--marker) 4%,
+		color-mix(in srgb, var(--marker) 80%, transparent) 92%,
+		color-mix(in srgb, var(--marker) 25%, transparent));
+	background-repeat: no-repeat;
+	background-position: 0 70%;
+	background-size: 100% 78%;
+	mix-blend-mode: var(--marker-blend);
+	-webkit-box-decoration-break: clone;
+	box-decoration-break: clone;
+}
+
+/* The paper halo that keeps the contour lines off the home statement would wash out the stroke. */
+.intro.has-topo .statement .marker {
+	text-shadow: none;
+}
+
+/* Drawn once from left to right after the page appears, the second phrase a little later. */
+@media (prefers-reduced-motion: no-preference) {
+	.marker {
+		animation: marker-draw 0.8s var(--ease) 0.6s both;
+	}
+
+	.marker ~ .marker {
+		animation-delay: 1s;
+	}
+
+	#home .marker {
+		animation-delay: 1.1s;
+	}
+
+	#home .marker ~ .marker {
+		animation-delay: 1.5s;
+	}
+}
+
+@keyframes marker-draw {
+	from {
+		background-size: 0% 78%;
 	}
 }

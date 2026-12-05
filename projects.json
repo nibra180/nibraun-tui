@@ -14,26 +14,23 @@
     "website": "https://drift.warikoda.de",
     "repo": "WariKoda/drift",
     "language": "Go",
+    "wallpaper": { "gallery": "dolomiti", "file": "dolomiti/DSC07117.jpg" },
     "descriptionKey": "work.drift.description"
   },
   {
     "name": "Admin Toolbar",
     "year": "2026",
     "kind": "Shopware 6",
+    "screenshots": [
+      { "file": "admin-toolbar-category.png", "altKey": "work.adminToolbar.categoryAlt", "captionKey": "work.adminToolbar.categoryView" },
+      { "file": "admin-toolbar-variants.png", "altKey": "work.adminToolbar.variantsAlt", "captionKey": "work.adminToolbar.variantsView" },
+      { "file": "admin-toolbar-customer.png", "altKey": "work.adminToolbar.customerAlt", "captionKey": "work.adminToolbar.customerView" },
+      { "file": "admin-toolbar-theme-compile.png", "altKey": "work.adminToolbar.themeCompileAlt", "captionKey": "work.adminToolbar.themeCompileView" }
+    ],
     "stack": "Shopware 6 · PHP · Twig · JavaScript",
     "href": "https://github.com/WariKoda/WakoPluginAdminToolbar",
     "repo": "WariKoda/WakoPluginAdminToolbar",
     "language": "PHP",
     "descriptionKey": "work.adminToolbar.description"
-  },
-  {
-    "name": "Sippy",
-    "year": "2026",
-    "kind": "Rust · GPUI",
-    "stack": "Rust · GPUI · baresip · D-Bus",
-    "href": "https://github.com/nibra180/sippy",
-    "repo": "nibra180/sippy",
-    "language": "Rust",
-    "descriptionKey": "work.goSipTea.description"
   }
 ]

@@ -29,3 +29,6 @@ Thumbs.db
 
 # Local deployment credentials (never commit real secrets)
 .drift/config.toml
+
+# Design drafts kept for reference
+drafts/

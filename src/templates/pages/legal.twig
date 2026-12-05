@@ -1,30 +1,32 @@
 {% extends '../layout.twig' %}
 
 {% block content %}
-<!-- ==================== LEGAL ==================== -->
-<main class="legal-main" id="legal">
-  <a class="gallery-back btn" href="{{ homePath }}">{% include '../icons/arrow-left.twig' %}{{ t('nav.homeLabel') }}</a>
-  <h1>{{ heading }}</h1>
-  <div class="legal-text card rows">
-  {% if activePage == 'imprint' %}<p>{{ t('imprint.intro') }}</p>{% endif %}
-  <section class="legal-section">
+<main class="legal" id="legal">
+  <!-- ==================== INTRO ==================== -->
+  <section class="wrap intro">
+    <h1 class="statement">{{ heading }}</h1>
+    {% if activePage == 'imprint' %}<p>{{ t('imprint.intro') }}</p>{% endif %}
+  </section>
+  <!-- ==================== LEGAL ==================== -->
+  <section class="wrap section split legal-section">
     <h2>{{ t(activePage == 'imprint' ? 'imprint.operator' : 'privacy.controller') }}</h2>
-    {% include '../components/legal-contact.twig' %}
+    <div class="legal-text">{% include '../components/legal-contact.twig' %}</div>
   </section>
   {% for section in sections %}
-  <section class="legal-section">
+  <section class="wrap section split legal-section">
     <h2>{{ section.heading }}</h2>
-    {% if section.hosting %}
-    <p>{{ legal.hosting.name }}<br />{{ legal.hosting.street }}<br />{{ legal.hosting.postalCode }} {{ legal.hosting.city }}<br />{{ t('legal.country') }}</p>
-    {% endif %}
-    {% for paragraph in section.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
-    {% if section.hosting %}
-    <p><a href="{{ legal.hosting.privacyUrl }}">{{ t('privacy.hosting.providerLink') }}</a></p>
-    {% endif %}
-    {% if section.authority %}<p><a href="{{ authorityUrl }}">{{ t('privacy.rights.authority') }}</a></p>{% endif %}
+    <div class="legal-text">
+      {% if section.hosting %}
+      <p>{{ legal.hosting.name }}<br />{{ legal.hosting.street }}<br />{{ legal.hosting.postalCode }} {{ legal.hosting.city }}<br />{{ t('legal.country') }}</p>
+      {% endif %}
+      {% for paragraph in section.paragraphs %}<p>{{ paragraph }}</p>{% endfor %}
+      {% if section.hosting %}
+      <p><a href="{{ legal.hosting.privacyUrl }}">{{ t('privacy.hosting.providerLink') }}</a></p>
+      {% endif %}
+      {% if section.authority %}<p><a href="{{ authorityUrl }}">{{ t('privacy.rights.authority') }}</a></p>{% endif %}
+    </div>
   </section>
   {% endfor %}
-  </div>
-  {% if activePage == 'privacy' %}<p class="sub">{{ t('legal.updated') }}: {{ updatedAt }}</p>{% endif %}
+  {% if activePage == 'privacy' %}<div class="wrap"><p class="legal-updated">{{ t('legal.updated') }}: {{ updatedAt }}</p></div>{% endif %}
 </main>
 {% endblock %}

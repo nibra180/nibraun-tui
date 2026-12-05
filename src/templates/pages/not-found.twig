@@ -2,10 +2,12 @@
 
 {% block content %}
 <!-- ==================== NOT FOUND ==================== -->
-<main class="not-found-main" id="not-found">
-  <p class="sub num">404</p>
-  <h1>{{ heading }}</h1>
-  <p>{{ t('notFound.text') }}</p>
-  <a class="gallery-back btn" href="{{ homePath }}">{% include '../icons/arrow-left.twig' %}{{ t('notFound.home') }}</a>
+<main class="not-found" id="not-found">
+  <section class="wrap intro">
+    <p class="eyebrow num">404</p>
+    <h1 class="statement">{{ heading }}</h1>
+    <p>{{ t('notFound.text') }}</p>
+    <a class="back" href="{{ homePath }}">{% include '../icons/arrow-left.twig' %}{{ t('notFound.home') }}</a>
+  </section>
 </main>
 {% endblock %}

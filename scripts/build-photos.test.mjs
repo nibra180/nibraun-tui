@@ -17,9 +17,9 @@ async function fixture(run) {
     const pages = new Map();
     const options = {
       root, site: "https://example.com", translations, year: "2026",
-      translator: (locale) => (key) => {
+      translator: (locale) => (key, replacements = {}) => {
         if (!translations[locale][key]) throw new Error(`Missing translation: ${key}`);
-        return translations[locale][key];
+        return translations[locale][key].replace(/\{(\w+)\}/g, (match, name) => replacements[name] ?? match);
       },
       write: (file, html) => pages.set(file, html),
     };
@@ -95,13 +95,14 @@ test("gallery produces responsive, stripped, upright variants and localized link
   const { groups } = await buildPhotos(options);
   assert.equal(groups.length, 2);
   const overview = pages.get("de/photos/index.html");
-  assert.match(overview, /class="photo-project card" href="\/de\/photos\/forest\/"/);
+  assert.match(overview, /<article class="gallery" id="forest">\s*<a href="\/de\/photos\/forest\/"/);
   assert.match(overview, /<picture>/);
   assert.match(overview, /alt="A tree\."/);
-  assert.match(overview, /<h2>Forest<\/h2>/);
-  assert.doesNotMatch(overview, /<p>A forest series\.<\/p>/);
+  assert.match(overview, /<h2 id="gallery-forest">Forest<\/h2>/);
+  assert.match(overview, /<p>A forest series\. <span class="count">2 Fotos<\/span><\/p>/);
+  assert.doesNotMatch(overview, /class="year"/, "a gallery without a year shows none");
   const html = pages.get("photos/forest/index.html");
-  assert.match(html, /<p class="photos-description">A forest series\.<\/p>/);
+  assert.match(html, /<p>A forest series\. <span class="count num">2 photos<\/span><\/p>/);
   assert.match(html, /width="600" height="900"/);
   assert.match(html, /loading="eager" fetchpriority="high"/);
   assert.match(html, /loading="lazy"/);
@@ -113,7 +114,6 @@ test("gallery produces responsive, stripped, upright variants and localized link
   assert.equal(eagerSizes.length, 3, "AVIF, WebP and JPEG all declare sizes");
   assert.ok(eagerSizes.every((sizes) => sizes === eagerSizes[0] && !sizes.startsWith("auto")));
   assert.deepEqual(lazySizes, eagerSizes.map((sizes) => `auto, ${sizes}`));
-  assert.match(eagerSizes[0], /min-width: 1280px/);
   assert.match(eagerSizes[0], /min-width: 721px/);
   assert.match(eagerSizes[0], /100vw$/);
   assert.match(pictures[0], /loading="eager" fetchpriority="high"/);

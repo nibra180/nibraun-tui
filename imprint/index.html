@@ -20,89 +20,94 @@
     <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
     
     <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f2f3f7">
+<meta name="theme-color" content="#f5f5f4">
 <script>
 	(() => {
-		let theme = null;
-		let contrast = null;
+		let choice = null;
 		try {
-			theme = localStorage.getItem('fuge-theme');
-			contrast = localStorage.getItem('fuge-contrast');
+			choice = localStorage.getItem('theme');
 		} catch {}
-		if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-		document.documentElement.dataset.theme = theme;
-		if (contrast === 'high') document.documentElement.dataset.contrast = 'high';
-		document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0d0e11' : '#f2f3f7';
+		if (choice !== 'light' && choice !== 'dark') choice = 'system';
+		const dark = choice === 'dark' || (choice === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+		document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+		document.documentElement.dataset.themeChoice = choice;
+		document.querySelector('meta[name="theme-color"]').content = dark ? '#10120f' : '#f5f5f4';
 	})();
 </script>
-    <link rel="preload" href="/css/fuge/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/fuge/fonts.css" />
-    <link rel="stylesheet" href="/css/fuge/tokens.css" />
-    <link rel="stylesheet" href="/css/fuge/base.css" />
-    <link rel="stylesheet" href="/css/fuge/app.css" />
+    <link rel="preload" href="/css/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/site.css" />
               </head>
   <body>
-    <a class="skip-link" href="#legal">Skip to content</a>
+    <a class="skip" href="#legal">Skip to content</a>
     <!-- ==================== HEADER ==================== -->
     <header class="site-header">
-  <div class="site-header-inner">
-  <nav class="segments full-phone site-nav" aria-label="Main menu">
-    <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-Home</a>
-    <a href="/work/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
-Work</a>
-    <a href="/photos/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-Photos</a>
-  </nav>
-  <div class="header-controls">
-    <nav class="segments language-switch" aria-label="Choose language">
-    <span aria-current="true">EN</span>
-  <a href="/de/impressum/" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
-  </nav>
-<button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
-</button>
-  </div>
+  <div class="wrap">
+    <a class="site-name" href="/">Niklas Braun</a>
+    <nav class="site-nav" aria-label="Main menu">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/work/">Work</a></li>
+        <li><a href="/photos/">Photos</a></li>
+      </ul>
+    </nav>
+    <div class="site-controls">
+      <nav class="language-switch" aria-label="Choose language">
+                <span aria-current="true">EN</span>
+        <a href="/de/impressum/" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
+              </nav>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle data-label="Color scheme" data-system="System" data-light="Light" data-dark="Dark" aria-label="Color scheme"><span class="icon-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+</span><span class="icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+</span><span class="icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+</span></button>
+    </div>
   </div>
 </header>
-    <div class="wrap page legal-page">
-      <!-- ==================== LEGAL ==================== -->
-<main class="legal-main" id="legal">
-  <a class="gallery-back btn" href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-Home</a>
-  <h1>Legal notice</h1>
-  <div class="legal-text card rows">
-  <p>Information pursuant to Section 5 of the German Digital Services Act (DDG) and Section 18(1) of the German Interstate Media Treaty (MStV).</p>  <section class="legal-section">
+    <main class="legal" id="legal">
+  <!-- ==================== INTRO ==================== -->
+  <section class="wrap intro">
+    <h1 class="statement">Legal notice</h1>
+    <p>Information pursuant to Section 5 of the German Digital Services Act (DDG) and Section 18(1) of the German Interstate Media Treaty (MStV).</p>  </section>
+  <!-- ==================== LEGAL ==================== -->
+  <section class="wrap section split legal-section">
     <h2>Website operator and contact</h2>
-    <address class="legal-contact">
+    <div class="legal-text"><address>
   Niklas Braun<br />
   Sandloher Straße 19A<br />
   49632 Essen (Oldenburg)<br />
   Germany
 </address>
 <p>Email: <a href="mailto:hello@nibraun.de">hello@nibraun.de</a></p>
+</div>
   </section>
-    </div>
-  </main>
-      <!-- ==================== FOOTER ==================== -->
-      <footer class="site-footer">
-  <span>© 2026 Niklas Braun</span>
-  <nav class="footer-legal" aria-label="Legal information">
-    <a href="/imprint/" aria-current="page">Legal notice</a>
-    <a href="/privacy/">Privacy</a>
-  </nav>
-  </footer>
-    </div>
+    </main>
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Niklas Braun</span>
+        <nav aria-label="Legal information">
+      <a href="/imprint/" aria-current="page">Legal notice</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+  </div>
+</footer>
     
     <script type="module">
-      import { onThemeChange, setTheme } from "/css/fuge/theme.js";
+      import { onThemeChange, setTheme, theme } from "/js/theme.js";
       const root = document.documentElement;
 const themeToggles = [...document.querySelectorAll("[data-theme-toggle]")];
+const themeChoices = ["system", "light", "dark"];
 function syncThemeToggles() {
-  themeToggles.forEach((button) => button.setAttribute("aria-pressed", String(root.dataset.theme === "dark")));
+  const { choice } = theme();
+  themeToggles.forEach((button) => {
+    const label = `${button.dataset.label}: ${button.dataset[choice]}`;
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
+  });
 }
-themeToggles.forEach((button) => button.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark")));
+// Each click moves on to the next choice: system, light, dark.
+themeToggles.forEach((button) => button.addEventListener("click", () => {
+  setTheme(themeChoices[(themeChoices.indexOf(theme().choice) + 1) % themeChoices.length]);
+}));
 onThemeChange(syncThemeToggles);
 syncThemeToggles();
           </script>

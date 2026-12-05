@@ -1,15 +1,17 @@
 {% extends '../layout.twig' %}
 
 {% block content %}
-<!-- ==================== PHOTOS ==================== -->
-<main class="photos-main" id="photos">
-  <h1>{{ heading }}</h1>
+<main id="photos">
+  <!-- ==================== INTRO ==================== -->
+  <section class="wrap intro">
+    <h1 class="statement">{{ heading }}</h1>
+    {% if not galleries|length %}<p>{{ t('photos.empty') }}</p>{% endif %}
+  </section>
+  <!-- ==================== GALLERIES ==================== -->
   {% if galleries|length %}
-  <ul class="photo-projects grid">
-    {% for gallery in galleries %}{% include '../components/photo-card.twig' %}{% endfor %}
-  </ul>
-  {% else %}
-  <p class="empty">{{ t('photos.empty') }}</p>
+  <div class="wrap galleries">
+    {% for gallery in galleries %}{% include '../components/gallery-card.twig' with {wide: loop.first} %}{% endfor %}
+  </div>
   {% endif %}
 </main>
 {% endblock %}

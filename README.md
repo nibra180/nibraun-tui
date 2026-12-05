@@ -1,42 +1,41 @@
 # nibraun.de – Personal Portfolio
 
-Personal website for Niklas Braun, with a Home teaser, a software portfolio under `/work/`, and photography under `/photos/` (German: `/de/`, `/de/work/`, `/de/photos/`). Home shows a Work card and a Photos card, side by side on desktop and stacked on mobile. The Photos card randomly shows one gallery lead image; there is no separate hero photo. Work holds the software portfolio.
+Personal website for Niklas Braun, with a Home teaser, a software portfolio under `/work/`, and photography under `/photos/` (German: `/de/`, `/de/work/`, `/de/photos/`). Home shows a statement, the featured project and a randomly chosen Dolomiti photo. Work holds the software portfolio.
 
 ## Design
 
-The interface follows Fuge, the design system shared by my own web apps. Its rules
-are in `fuge/DESIGN.md`. `css/fuge/` holds unchanged copies of its stylesheets,
-the Inter font and `theme.js`. `css/site.css` holds the site's own styles and
-takes every color and size from the variables in `css/fuge/tokens.css`.
-`fuge.json` sets the App profile and the accent hue; `npm run tokens` rewrites
-`tokens.css` after a change there.
+The site has its own design in one stylesheet, `css/site.css`: a small type scale
+in Inter, warm neutral colors, hairlines instead of cards, and screenshots shown
+as windows on my own photographs. The color tokens (`--paper`, `--ink`,
+`--muted`, `--line`, `--plate`) are at the top of the file.
 
-There is a light and a dark scheme. The first visit picks one from
-`prefers-color-scheme`, the button in the header overrides it, and
-`localStorage` keeps the choice under the key `fuge-theme`.
+There is a light and a dark scheme. The first visit follows
+`prefers-color-scheme`. The button in the header cycles through system, light
+and dark, and `localStorage` keeps an explicit choice under the key `theme`.
+`js/theme.js` applies the change.
 
-Work lists the projects as cards. A project with screenshots takes a full row,
-with its first screenshot beside the text. The screenshot and the screenshots
-button open a native dialog with all screenshots, the description, the stack
-and external links. GitHub projects also link to their documentation and
-releases there. Previous/next buttons and the arrow keys change screenshots; a
-caption and counter identify the current view. The full-resolution link follows
-the selected image. Reopening the dialog starts at the first screenshot.
-Escape, the close button or a click on the backdrop closes the dialog and
-returns focus to the opener. Without JavaScript or dialog support, the
-screenshot links open the full-resolution image. Below the projects,
-experience, stack and contact each take a card.
+Work shows each project as a section with its description, year, type, stack
+and links. A project with a `wallpaper` in `projects.json` shows its first
+screenshot on that gallery photo, and the caption links to the gallery. Other
+projects show text and first screenshot side by side. Every screenshot opens a
+native dialog at that screenshot. GitHub projects link to their documentation
+and releases there. Previous/next buttons and the arrow keys change
+screenshots; a caption and counter identify the current view. The
+full-resolution link follows the selected image. Escape, the close button or a
+click on the backdrop closes the dialog and returns focus to the opener.
+Without JavaScript or dialog support, the screenshot links open the
+full-resolution image. Below the projects are experience, stack and contact.
 
 ## Features
 
-- Project cards; a project with screenshots opens a dialog that shows them all
+- Project sections; every screenshot opens a dialog that shows them all
 - Static English and German Home, Work, photo index and gallery pages; old `?lang=de` links redirect
-- Home with Work/Photos cards; the Photos thumbnail randomly uses one gallery lead image. Links go to `/work/` and `/photos/` (German: `/de/work/` and `/de/photos/`)
-- Photo index with thumbnail cards linking to individual galleries
+- Home with a Work and a Photos section; the photo is a random Dolomiti photo and each row links to a project or gallery
+- Photo index with lead image, year, description and photo count for each gallery
 - Minimal gallery lightbox with keyboard navigation, image counter and optional captions; no animations or runtime dependencies
 - All content, JSON-LD (`ProfilePage`, `Person`, project list), `sitemap.xml`, `robots.txt` and `llms.txt` ship as static files, so crawlers without JavaScript see the full page
-- Light and dark scheme, switchable and stored in `localStorage`
-- One plain, sticky header bar with the navigation on the left, the EN/DE language toggle and theme control on the right and a subtle divider; below 420 px the navigation drops its icons so the bar stays on one line
+- Light and dark scheme; the choice of system, light or dark is stored in `localStorage`
+- One sticky header bar with the name, the navigation, the EN/DE language toggle and the scheme button; below 560 px the name is hidden so the bar stays on one line
 - Visible keyboard focus, enlarged touch targets for header controls and icon buttons, reduced-motion support
 - Static deployment and vanilla JavaScript, no browser runtime dependencies; browser logic handles the theme, Home's random Photos thumbnail, the Work dialog and the gallery
 
@@ -44,8 +43,8 @@ experience, stack and contact each take a card.
 
 - Static Twig.js templates in `src/templates/`, rendered by `scripts/build-html.mjs` with Node; `twig` is an npm dev dependency
 - `sharp` for build-time photo processing; no PHP or Twig runtime is deployed
-- Fuge for the interface: copies in `css/fuge/`, own styles in `css/site.css`, no CSS build
-- Inter, self-hosted in `css/fuge/fonts/` (SIL OFL 1.1)
+- One hand-written stylesheet, `css/site.css`, no CSS build
+- Inter, self-hosted in `css/fonts/` (SIL OFL 1.1)
 - Lucide icons (ISC license), copied into `src/templates/icons/`
 - `translations.json` for German and English content
 - `projects.json` for project links, order, and labels
@@ -56,7 +55,7 @@ experience, stack and contact each take a card.
 ```bash
 npm install
 npm run build     # localized HTML pages, photo variants, sitemap.xml and llms.txt
-npm test          # tests and the Fuge check; both read the built HTML
+npm test          # tests; they read the built HTML, so build first
 npm run serve     # static server on http://localhost:8000
 ```
 
@@ -75,15 +74,14 @@ the static server does not inject live reload. `css/site.css` needs no build.
 templates `pages/{home,work,photos,gallery,legal}.twig` extend it and override blocks
 for page-specific content, metadata and scripts. Includes reuse shared markup:
 
-- `partials/{header,footer,theme-init,language-theme-controls,theme-controls,lightbox}.twig` for shared page elements
-- `components/{picture,cover,home-card,project-card,project-info,project-dialog,project-screens,photo-card}.twig` for images, project displays and photo index cards
-- `icons/*.twig` for Lucide icons, each an unchanged copy of the file in the Fuge repository
+- `partials/{header,footer,theme-init,theme-controls,lightbox}.twig` for shared page elements
+- `components/{picture,project,project-text,project-meta,project-figure,project-dialog,project-screens,gallery-card}.twig` for images, project displays and photo index entries
+- `icons/*.twig` for Lucide icons, each an unchanged copy of the upstream SVG
 - `partials/{theme-script,home-script,work-script,gallery-script}.twig` for browser logic, included in the rendered pages
 
-`partials/theme-init.twig` is the output of `node fuge/fuge.mjs head`. It sets
-the scheme before first paint and carries the page background as `theme-color`.
-Regenerate it after changing the accent or base color in `fuge.json`; a test
-compares the two.
+`partials/theme-init.twig` sets the scheme before first paint and carries the
+page background as `theme-color`. It repeats the `--paper` colors from
+`css/site.css`, as does `js/theme.js`; a test compares the three.
 
 Translations are exposed as `t(key)` with strict validation. Autoescaping is
 enabled; only intentional footer HTML and serialized JSON use `raw`. Keep
@@ -141,9 +139,9 @@ only; the browser no longer loads them.
 
 ## Photography
 
-`/photos/` (English) and `/de/photos/` (German) show thumbnail cards linking to
+`/photos/` (English) and `/de/photos/` (German) show the galleries with their lead images, linking to
 individual galleries. Home links to the photo index and randomly chooses one
-of the galleries' lead images for the Photos card. Until projects are added, the index
+landscape Dolomiti photo for its Photos section, never the one used as a project wallpaper. Until projects are added, the index
 shows a short empty-state message.
 
 Add projects in display order to `photos.json`:
@@ -175,10 +173,10 @@ field stores the year of the series. Place the original in
 never be deployed. Keep a separate backup of the originals.
 
 Set `teaser: true` on one image per gallery. That image is used for the photo
-index thumbnail, included in the Home Photos card's random selection, and placed first in the
+index thumbnail and placed first in the
 gallery. All remaining images keep their relative order from `photos.json`.
 With no marked image, the first entry is used; multiple marked images fail the
-build. The Home Photos card selects from one lead image per gallery, not from all
+build. Home selects from one lead image per gallery, not from all
 photos; without JavaScript it shows the first gallery's lead image.
 
 Run `npm run build`. `sharp` (a build-time dependency only) creates AVIF, WebP
@@ -267,7 +265,8 @@ use root-relative paths, so the site must live at the domain root.
 - `robots.txt`
 - `sitemap.xml`
 - `llms.txt`
-- `css/` (Fuge copies, Inter and `site.css`)
+- `css/` (`site.css` and Inter)
+- `js/` (`theme.js`)
 - `img/`
 
 `npm run deploy` builds, tests and uploads these paths with `rsync` to

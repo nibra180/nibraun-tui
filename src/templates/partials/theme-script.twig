@@ -1,8 +1,17 @@
 const root = document.documentElement;
 const themeToggles = [...document.querySelectorAll("[data-theme-toggle]")];
+const themeChoices = ["system", "light", "dark"];
 function syncThemeToggles() {
-  themeToggles.forEach((button) => button.setAttribute("aria-pressed", String(root.dataset.theme === "dark")));
+  const { choice } = theme();
+  themeToggles.forEach((button) => {
+    const label = `${button.dataset.label}: ${button.dataset[choice]}`;
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
+  });
 }
-themeToggles.forEach((button) => button.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark")));
+// Each click moves on to the next choice: system, light, dark.
+themeToggles.forEach((button) => button.addEventListener("click", () => {
+  setTheme(themeChoices[(themeChoices.indexOf(theme().choice) + 1) % themeChoices.length]);
+}));
 onThemeChange(syncThemeToggles);
 syncThemeToggles();

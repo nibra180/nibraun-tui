@@ -20,115 +20,136 @@
     <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
     
     <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f2f3f7">
+<meta name="theme-color" content="#f5f5f4">
 <script>
 	(() => {
-		let theme = null;
-		let contrast = null;
+		let choice = null;
 		try {
-			theme = localStorage.getItem('fuge-theme');
-			contrast = localStorage.getItem('fuge-contrast');
+			choice = localStorage.getItem('theme');
 		} catch {}
-		if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-		document.documentElement.dataset.theme = theme;
-		if (contrast === 'high') document.documentElement.dataset.contrast = 'high';
-		document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0d0e11' : '#f2f3f7';
+		if (choice !== 'light' && choice !== 'dark') choice = 'system';
+		const dark = choice === 'dark' || (choice === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+		document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+		document.documentElement.dataset.themeChoice = choice;
+		document.querySelector('meta[name="theme-color"]').content = dark ? '#10120f' : '#f5f5f4';
 	})();
 </script>
-    <link rel="preload" href="/css/fuge/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/fuge/fonts.css" />
-    <link rel="stylesheet" href="/css/fuge/tokens.css" />
-    <link rel="stylesheet" href="/css/fuge/base.css" />
-    <link rel="stylesheet" href="/css/fuge/app.css" />
+    <link rel="preload" href="/css/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/site.css" />
               </head>
   <body>
-    <a class="skip-link" href="#legal">Zum Inhalt</a>
+    <a class="skip" href="#legal">Zum Inhalt</a>
     <!-- ==================== HEADER ==================== -->
     <header class="site-header">
-  <div class="site-header-inner">
-  <nav class="segments full-phone site-nav" aria-label="Hauptmenü">
-    <a href="/de/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-Home</a>
-    <a href="/de/work/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
-Arbeit</a>
-    <a href="/de/photos/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-Fotos</a>
-  </nav>
-  <div class="header-controls">
-    <nav class="segments language-switch" aria-label="Sprache wählen">
-    <a href="/privacy/" hreflang="en" lang="en" aria-label="English">EN</a>
-  <span aria-current="true">DE</span>
-  </nav>
-<button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dunkles Farbschema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
-</button>
-  </div>
+  <div class="wrap">
+    <a class="site-name" href="/de/">Niklas Braun</a>
+    <nav class="site-nav" aria-label="Hauptmenü">
+      <ul>
+        <li><a href="/de/">Home</a></li>
+        <li><a href="/de/work/">Arbeit</a></li>
+        <li><a href="/de/photos/">Fotos</a></li>
+      </ul>
+    </nav>
+    <div class="site-controls">
+      <nav class="language-switch" aria-label="Sprache wählen">
+                <a href="/privacy/" hreflang="en" lang="en" aria-label="English">EN</a>
+        <span aria-current="true">DE</span>
+              </nav>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle data-label="Farbschema" data-system="System" data-light="Hell" data-dark="Dunkel" aria-label="Farbschema"><span class="icon-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+</span><span class="icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+</span><span class="icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+</span></button>
+    </div>
   </div>
 </header>
-    <div class="wrap page legal-page">
-      <!-- ==================== LEGAL ==================== -->
-<main class="legal-main" id="legal">
-  <a class="gallery-back btn" href="/de/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-Home</a>
-  <h1>Datenschutzerklärung</h1>
-  <div class="legal-text card rows">
-    <section class="legal-section">
+    <main class="legal" id="legal">
+  <!-- ==================== INTRO ==================== -->
+  <section class="wrap intro">
+    <h1 class="statement">Datenschutzerklärung</h1>
+      </section>
+  <!-- ==================== LEGAL ==================== -->
+  <section class="wrap section split legal-section">
     <h2>Verantwortlicher</h2>
-    <address class="legal-contact">
+    <div class="legal-text"><address>
   Niklas Braun<br />
   Sandloher Straße 19A<br />
   49632 Essen (Oldenburg)<br />
   Deutschland
 </address>
 <p>E-Mail: <a href="mailto:hello@nibraun.de">hello@nibraun.de</a></p>
+</div>
   </section>
-    <section class="legal-section">
+    <section class="wrap section split legal-section">
     <h2>Über diese Website</h2>
-        <p>Diese Website stellt Softwareprojekte und Fotografien vor. Es gibt keine Nutzerkonten, Kontaktformulare, Newsletter oder Marketingwerkzeuge. Für eine Besucherstatistik werten wir die Zugriffslogs des Webservers auf dem eigenen Server aus. Eine automatisierte Entscheidungsfindung einschließlich Profiling findet durch den Betreiber nicht statt.</p>          </section>
-    <section class="legal-section">
+    <div class="legal-text">
+            <p>Diese Website stellt Softwareprojekte und Fotografien vor. Es gibt keine Nutzerkonten, Kontaktformulare, Newsletter oder Marketingwerkzeuge. Für eine Besucherstatistik werten wir die Zugriffslogs des Webservers auf dem eigenen Server aus. Eine automatisierte Entscheidungsfindung einschließlich Profiling findet durch den Betreiber nicht statt.</p>                </div>
+  </section>
+    <section class="wrap section split legal-section">
     <h2>Hosting und Server-Logs</h2>
-        <p>Hetzner Online GmbH<br />Industriestr. 25<br />91710 Gunzenhausen<br />Deutschland</p>
-        <p>Die Website läuft auf einem von uns verwalteten Server der Hetzner Online GmbH in einem Rechenzentrum in Deutschland. Hetzner stellt Server und Netzwerk bereit und verarbeitet die dabei anfallenden Verbindungsdaten in unserem Auftrag.</p><p>Beim Aufruf der Website verarbeitet der Webserver technisch notwendig Ihre IP-Adresse, Datum und Uhrzeit, die angefragte Seite oder Datei sowie die Angaben, die Ihr Browser mitsendet, etwa Herkunftsseite (Referrer) und Browserkennung (User-Agent). Diese Angaben schreibt der Server in ein Zugriffslog, die IP-Adresse jedoch nur gekürzt: Bei IPv4 wird das letzte Byte auf 0 gesetzt, bei IPv6 bleiben nur die ersten 48 Bit erhalten.</p><p>Die Verarbeitung dient der Auslieferung der Website, der Sicherstellung eines stabilen Betriebs sowie der Erkennung und Abwehr von Fehlern und Angriffen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt im sicheren und zuverlässigen Betrieb der Website.</p><p>Zugriffslogs werden spätestens nach 7 Tagen gelöscht. Wenn bei einer Anfrage ein technischer Fehler auftritt, kann die Fehlermeldung des Servers Ihre vollständige IP-Adresse und die angefragte Adresse enthalten. Solche Fehlerlogs werden spätestens nach 14 Tagen gelöscht.</p>        <p><a href="https://www.hetzner.com/de/legal/privacy-policy/">Datenschutzhinweise von Hetzner</a></p>
-          </section>
-    <section class="legal-section">
+    <div class="legal-text">
+            <p>Hetzner Online GmbH<br />Industriestr. 25<br />91710 Gunzenhausen<br />Deutschland</p>
+            <p>Die Website läuft auf einem von uns verwalteten Server der Hetzner Online GmbH in einem Rechenzentrum in Deutschland. Hetzner stellt Server und Netzwerk bereit und verarbeitet die dabei anfallenden Verbindungsdaten in unserem Auftrag.</p><p>Beim Aufruf der Website verarbeitet der Webserver technisch notwendig Ihre IP-Adresse, Datum und Uhrzeit, die angefragte Seite oder Datei sowie die Angaben, die Ihr Browser mitsendet, etwa Herkunftsseite (Referrer) und Browserkennung (User-Agent). Diese Angaben schreibt der Server in ein Zugriffslog, die IP-Adresse jedoch nur gekürzt: Bei IPv4 wird das letzte Byte auf 0 gesetzt, bei IPv6 bleiben nur die ersten 48 Bit erhalten.</p><p>Die Verarbeitung dient der Auslieferung der Website, der Sicherstellung eines stabilen Betriebs sowie der Erkennung und Abwehr von Fehlern und Angriffen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt im sicheren und zuverlässigen Betrieb der Website.</p><p>Zugriffslogs werden spätestens nach 7 Tagen gelöscht. Wenn bei einer Anfrage ein technischer Fehler auftritt, kann die Fehlermeldung des Servers Ihre vollständige IP-Adresse und die angefragte Adresse enthalten. Solche Fehlerlogs werden spätestens nach 14 Tagen gelöscht.</p>            <p><a href="https://www.hetzner.com/de/legal/privacy-policy/">Datenschutzhinweise von Hetzner</a></p>
+                </div>
+  </section>
+    <section class="wrap section split legal-section">
     <h2>Besucherstatistik</h2>
-        <p>Aus dem Zugriffslog erstellt die Open-Source-Software GoatCounter, die wir auf demselben Server betreiben, eine Besucherstatistik. Ausgewertet werden die aufgerufene Seite, die Herkunftsseite, Browser und Betriebssystem aus der Browserkennung sowie das Land, das aus der gekürzten IP-Adresse abgeleitet wird. Gespeichert werden nur zusammengefasste Zählwerte, keine IP-Adressen und keine einzelnen Aufrufe. Im Browser wird dafür kein Script ausgeführt und kein Cookie gesetzt.</p><p>Damit wiederholte Aufrufe nicht mehrfach als Besuch zählen, ordnet GoatCounter Aufrufe mit gleicher Browserkennung und gleicher gekürzter IP-Adresse einer Sitzung zu. Diese Zuordnung hält GoatCounter im Arbeitsspeicher und verwirft sie 8 Stunden nach dem letzten Aufruf. Nur während eines Neustarts des Dienstes liegt sie kurz in dessen Datenbank.</p><p>Die Statistik zeigt uns, welche Inhalte gelesen werden und über welche Seiten Besucher kommen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt darin, die Website anhand dieser Zahlen zu verbessern. Die Daten werden nicht an Dritte weitergegeben.</p>          </section>
-    <section class="legal-section">
+    <div class="legal-text">
+            <p>Aus dem Zugriffslog erstellt die Open-Source-Software GoatCounter, die wir auf demselben Server betreiben, eine Besucherstatistik. Ausgewertet werden die aufgerufene Seite, die Herkunftsseite, Browser und Betriebssystem aus der Browserkennung sowie das Land, das aus der gekürzten IP-Adresse abgeleitet wird. Gespeichert werden nur zusammengefasste Zählwerte, keine IP-Adressen und keine einzelnen Aufrufe. Im Browser wird dafür kein Script ausgeführt und kein Cookie gesetzt.</p><p>Damit wiederholte Aufrufe nicht mehrfach als Besuch zählen, ordnet GoatCounter Aufrufe mit gleicher Browserkennung und gleicher gekürzter IP-Adresse einer Sitzung zu. Diese Zuordnung hält GoatCounter im Arbeitsspeicher und verwirft sie 8 Stunden nach dem letzten Aufruf. Nur während eines Neustarts des Dienstes liegt sie kurz in dessen Datenbank.</p><p>Die Statistik zeigt uns, welche Inhalte gelesen werden und über welche Seiten Besucher kommen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse liegt darin, die Website anhand dieser Zahlen zu verbessern. Die Daten werden nicht an Dritte weitergegeben.</p>                </div>
+  </section>
+    <section class="wrap section split legal-section">
     <h2>Speicherung von Darstellungseinstellungen</h2>
-        <p>Wenn Sie ausdrücklich ein helles oder dunkles Theme auswählen, wird diese Einstellung unter dem Schlüssel „fuge-theme“ im localStorage Ihres Browsers gespeichert. Gespeichert wird nur der Wert „light“ oder „dark“, keine Besucherkennung. Ohne eine eigene Auswahl richtet sich die Darstellung nach der Systemeinstellung; dabei wird keine neue Theme-Einstellung gespeichert. Wenn Sie in einer Fotogalerie zwischen Einzel- und Rasteransicht wechseln, wird die gewählte Ansicht unter dem Schlüssel „galleryView“ gespeichert, nur mit dem Wert „sequence“ oder „grid“.</p><p>Die Speicherung dient ausschließlich dazu, die von Ihnen gewählte Darstellung bei weiteren Seitenaufrufen beizubehalten. Sie wird nicht für Tracking oder Werbung verwendet und nicht an Dritte übertragen. Speicherung und Zugriff erfolgen zur Bereitstellung der ausdrücklich gewünschten Darstellungsfunktionen gemäß § 25 Abs. 2 Nr. 2 TDDDG.</p><p>Die Einträge haben kein automatisches Ablaufdatum. Sie bleiben bestehen, bis Sie die Einstellung ändern oder die Website-Daten in Ihrem Browser löschen. Die Website bleibt auch ohne diese Speicherung nutzbar.</p>          </section>
-    <section class="legal-section">
+    <div class="legal-text">
+            <p>Wenn Sie ausdrücklich ein helles oder dunkles Theme auswählen, wird diese Einstellung unter dem Schlüssel „theme“ im localStorage Ihres Browsers gespeichert. Gespeichert wird nur der Wert „light“ oder „dark“, keine Besucherkennung. Ohne eine eigene Auswahl richtet sich die Darstellung nach der Systemeinstellung; dabei wird keine neue Theme-Einstellung gespeichert. Wenn Sie in einer Fotogalerie zwischen Einzel- und Rasteransicht wechseln, wird die gewählte Ansicht unter dem Schlüssel „galleryView“ gespeichert, nur mit dem Wert „sequence“ oder „grid“.</p><p>Die Speicherung dient ausschließlich dazu, die von Ihnen gewählte Darstellung bei weiteren Seitenaufrufen beizubehalten. Sie wird nicht für Tracking oder Werbung verwendet und nicht an Dritte übertragen. Speicherung und Zugriff erfolgen zur Bereitstellung der ausdrücklich gewünschten Darstellungsfunktionen gemäß § 25 Abs. 2 Nr. 2 TDDDG.</p><p>Die Einträge haben kein automatisches Ablaufdatum. Sie bleiben bestehen, bis Sie die Einstellung ändern oder die Website-Daten in Ihrem Browser löschen. Die Website bleibt auch ohne diese Speicherung nutzbar.</p>                </div>
+  </section>
+    <section class="wrap section split legal-section">
     <h2>Kontakt per E-Mail</h2>
-        <p>Wenn Sie uns per E-Mail kontaktieren, verarbeiten wir Ihre E-Mail-Adresse, gegebenenfalls Ihren Namen, den Inhalt der Nachricht und weitere von Ihnen mitgeteilte Informationen, um Ihre Anfrage zu bearbeiten. Empfang und Speicherung der Nachrichten erfolgen über das E-Mail-Hosting von netcup.</p><p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist die Beantwortung und Bearbeitung Ihrer Anfrage. Soweit die Anfrage der Anbahnung oder Durchführung eines Vertrags mit Ihnen dient, ist Art. 6 Abs. 1 lit. b DSGVO die Rechtsgrundlage.</p><p>Die Nachrichten werden gelöscht, sobald das Anliegen abschließend bearbeitet ist und die Daten nicht mehr benötigt werden. Gesetzliche Aufbewahrungspflichten oder die erforderliche Aufbewahrung zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen bleiben unberührt.</p>          </section>
-    <section class="legal-section">
+    <div class="legal-text">
+            <p>Wenn Sie uns per E-Mail kontaktieren, verarbeiten wir Ihre E-Mail-Adresse, gegebenenfalls Ihren Namen, den Inhalt der Nachricht und weitere von Ihnen mitgeteilte Informationen, um Ihre Anfrage zu bearbeiten. Empfang und Speicherung der Nachrichten erfolgen über das E-Mail-Hosting von netcup.</p><p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist die Beantwortung und Bearbeitung Ihrer Anfrage. Soweit die Anfrage der Anbahnung oder Durchführung eines Vertrags mit Ihnen dient, ist Art. 6 Abs. 1 lit. b DSGVO die Rechtsgrundlage.</p><p>Die Nachrichten werden gelöscht, sobald das Anliegen abschließend bearbeitet ist und die Daten nicht mehr benötigt werden. Gesetzliche Aufbewahrungspflichten oder die erforderliche Aufbewahrung zur Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen bleiben unberührt.</p>                </div>
+  </section>
+    <section class="wrap section split legal-section">
     <h2>Lokale Inhalte und externe Links</h2>
-        <p>Schriftarten, Bilder und Website-Scripts werden vom eigenen Server bereitgestellt. Es werden keine externen Schriftarten, eingebetteten Social-Media-Inhalte oder GitHub-API-Daten im Besucher-Browser geladen. Es werden keine Analyse- oder Marketing-Cookies eingesetzt.</p><p>Links etwa zu GitHub, Instagram, Projektwebsites, Sharpness Solutions und den Hetzner-Informationen sind normale externe Links. Erst wenn Sie ihnen folgen, rufen Sie die jeweilige Website auf. Für die dortige Datenverarbeitung ist der jeweilige Anbieter verantwortlich; es gelten dessen Datenschutzhinweise.</p>          </section>
-    <section class="legal-section">
+    <div class="legal-text">
+            <p>Schriftarten, Bilder und Website-Scripts werden vom eigenen Server bereitgestellt. Es werden keine externen Schriftarten, eingebetteten Social-Media-Inhalte oder GitHub-API-Daten im Besucher-Browser geladen. Es werden keine Analyse- oder Marketing-Cookies eingesetzt.</p><p>Links etwa zu GitHub, Instagram, Projektwebsites, Sharpness Solutions und den Hetzner-Informationen sind normale externe Links. Erst wenn Sie ihnen folgen, rufen Sie die jeweilige Website auf. Für die dortige Datenverarbeitung ist der jeweilige Anbieter verantwortlich; es gelten dessen Datenschutzhinweise.</p>                </div>
+  </section>
+    <section class="wrap section split legal-section">
     <h2>Ihre Rechte</h2>
-        <p>Nach Maßgabe der gesetzlichen Voraussetzungen haben Sie das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Für die Ausübung Ihrer Rechte können Sie sich an die oben genannte Kontaktadresse wenden.</p><p>Soweit eine Verarbeitung auf Art. 6 Abs. 1 lit. f DSGVO beruht, können Sie ihr gemäß Art. 21 DSGVO aus Gründen widersprechen, die sich aus Ihrer besonderen Situation ergeben. Wir verarbeiten die betroffenen Daten dann nicht weiter, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.</p><p>Sie können sich gemäß Art. 77 DSGVO bei einer Datenschutz-Aufsichtsbehörde beschweren, insbesondere am Ort Ihres gewöhnlichen Aufenthalts, Ihres Arbeitsplatzes oder des mutmaßlichen Verstoßes. Für den Betreiber ist die Landesbeauftragte beziehungsweise der Landesbeauftragte für den Datenschutz Niedersachsen die zuständige Aufsichtsbehörde.</p>        <p><a href="https://www.lfd.niedersachsen.de/">Datenschutzaufsicht Niedersachsen</a></p>  </section>
-    <section class="legal-section">
+    <div class="legal-text">
+            <p>Nach Maßgabe der gesetzlichen Voraussetzungen haben Sie das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18) und Datenübertragbarkeit (Art. 20). Für die Ausübung Ihrer Rechte können Sie sich an die oben genannte Kontaktadresse wenden.</p><p>Soweit eine Verarbeitung auf Art. 6 Abs. 1 lit. f DSGVO beruht, können Sie ihr gemäß Art. 21 DSGVO aus Gründen widersprechen, die sich aus Ihrer besonderen Situation ergeben. Wir verarbeiten die betroffenen Daten dann nicht weiter, es sei denn, wir können zwingende schutzwürdige Gründe nachweisen, die Ihre Interessen, Rechte und Freiheiten überwiegen, oder die Verarbeitung dient der Geltendmachung, Ausübung oder Verteidigung von Rechtsansprüchen.</p><p>Sie können sich gemäß Art. 77 DSGVO bei einer Datenschutz-Aufsichtsbehörde beschweren, insbesondere am Ort Ihres gewöhnlichen Aufenthalts, Ihres Arbeitsplatzes oder des mutmaßlichen Verstoßes. Für den Betreiber ist die Landesbeauftragte beziehungsweise der Landesbeauftragte für den Datenschutz Niedersachsen die zuständige Aufsichtsbehörde.</p>            <p><a href="https://www.lfd.niedersachsen.de/">Datenschutzaufsicht Niedersachsen</a></p>    </div>
+  </section>
+    <section class="wrap section split legal-section">
     <h2>Bereitstellung von Daten</h2>
-        <p>Die Übermittlung technischer Verbindungsdaten ist für den Abruf der Website erforderlich. Ohne diese Daten kann der Webserver die angefragten Inhalte nicht ausliefern. Eine Kontaktaufnahme per E-Mail ist freiwillig; ohne die dafür erforderlichen Angaben können wir Ihre Anfrage gegebenenfalls nicht beantworten.</p>          </section>
-    </div>
-  <p class="sub">Stand: 1. Dezember 2026</p></main>
-      <!-- ==================== FOOTER ==================== -->
-      <footer class="site-footer">
-  <span>© 2026 Niklas Braun</span>
-  <nav class="footer-legal" aria-label="Rechtliche Informationen">
-    <a href="/de/impressum/">Impressum</a>
-    <a href="/de/datenschutz/" aria-current="page">Datenschutz</a>
-  </nav>
-  </footer>
-    </div>
+    <div class="legal-text">
+            <p>Die Übermittlung technischer Verbindungsdaten ist für den Abruf der Website erforderlich. Ohne diese Daten kann der Webserver die angefragten Inhalte nicht ausliefern. Eine Kontaktaufnahme per E-Mail ist freiwillig; ohne die dafür erforderlichen Angaben können wir Ihre Anfrage gegebenenfalls nicht beantworten.</p>                </div>
+  </section>
+    <div class="wrap"><p class="legal-updated">Stand: 1. Dezember 2026</p></div></main>
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Niklas Braun</span>
+        <nav aria-label="Rechtliche Informationen">
+      <a href="/de/impressum/">Impressum</a>
+      <a href="/de/datenschutz/" aria-current="page">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
     
     <script type="module">
-      import { onThemeChange, setTheme } from "/css/fuge/theme.js";
+      import { onThemeChange, setTheme, theme } from "/js/theme.js";
       const root = document.documentElement;
 const themeToggles = [...document.querySelectorAll("[data-theme-toggle]")];
+const themeChoices = ["system", "light", "dark"];
 function syncThemeToggles() {
-  themeToggles.forEach((button) => button.setAttribute("aria-pressed", String(root.dataset.theme === "dark")));
+  const { choice } = theme();
+  themeToggles.forEach((button) => {
+    const label = `${button.dataset.label}: ${button.dataset[choice]}`;
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
+  });
 }
-themeToggles.forEach((button) => button.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark")));
+// Each click moves on to the next choice: system, light, dark.
+themeToggles.forEach((button) => button.addEventListener("click", () => {
+  setTheme(themeChoices[(themeChoices.indexOf(theme().choice) + 1) % themeChoices.length]);
+}));
 onThemeChange(syncThemeToggles);
 syncThemeToggles();
           </script>

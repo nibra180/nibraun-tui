@@ -5,12 +5,12 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Niklas Braun — Full-Stack Developer</title>
-    <meta name="description" content="Niklas Braun is a full-stack developer with 7+ years of experience in Shopware 6, Flutter, Vue.js, TypeScript, PHP/Symfony, and custom e-commerce solutions." />
+    <meta name="description" content="Niklas Braun is a full-stack developer with 8+ years of experience in Shopware 6, Flutter, Vue.js, TypeScript, PHP/Symfony, and custom e-commerce solutions." />
     <meta name="author" content="Niklas Braun" />
     <meta name="robots" content="index, follow" />
     <meta property="og:type" content="profile" />
     <meta property="og:title" content="Niklas Braun — Full-Stack Developer" />
-    <meta property="og:description" content="Full-stack development with 7+ years of experience in Shopware 6, Flutter, Vue.js, and custom software solutions." />
+    <meta property="og:description" content="Full-stack development with 8+ years of experience in Shopware 6, Flutter, Vue.js, and custom software solutions." />
     <meta property="og:url" content="https://nibraun.de/work/" />
         <meta property="og:locale" content="en_US" />
     <meta property="og:locale:alternate" content="de_DE" />
@@ -20,7 +20,7 @@
     <meta property="og:image:alt" content="Niklas Braun, full-stack developer in Oldenburg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Niklas Braun — Full-Stack Developer" />
-    <meta name="twitter:description" content="Full-stack development with 7+ years of experience in Shopware 6, Flutter, Vue.js, and custom software solutions." />
+    <meta name="twitter:description" content="Full-stack development with 8+ years of experience in Shopware 6, Flutter, Vue.js, and custom software solutions." />
     <meta name="twitter:image" content="https://nibraun.de/img/og-image.png" />
             <link rel="canonical" href="https://nibraun.de/work/" />
     <link rel="alternate" hreflang="en" href="https://nibraun.de/work/" />
@@ -30,170 +30,218 @@
     <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
     
     <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f2f3f7">
+<meta name="theme-color" content="#f5f5f4">
 <script>
 	(() => {
-		let theme = null;
-		let contrast = null;
+		let choice = null;
 		try {
-			theme = localStorage.getItem('fuge-theme');
-			contrast = localStorage.getItem('fuge-contrast');
+			choice = localStorage.getItem('theme');
 		} catch {}
-		if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-		document.documentElement.dataset.theme = theme;
-		if (contrast === 'high') document.documentElement.dataset.contrast = 'high';
-		document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0d0e11' : '#f2f3f7';
+		if (choice !== 'light' && choice !== 'dark') choice = 'system';
+		const dark = choice === 'dark' || (choice === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+		document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+		document.documentElement.dataset.themeChoice = choice;
+		document.querySelector('meta[name="theme-color"]').content = dark ? '#10120f' : '#f5f5f4';
 	})();
 </script>
-    <link rel="preload" href="/css/fuge/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/fuge/fonts.css" />
-    <link rel="stylesheet" href="/css/fuge/tokens.css" />
-    <link rel="stylesheet" href="/css/fuge/base.css" />
-    <link rel="stylesheet" href="/css/fuge/app.css" />
+    <link rel="preload" href="/css/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/site.css" />
         <script>if (new URLSearchParams(location.search).get("lang") === "de") location.replace("/de/work/");</script>
-        <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://nibraun.de/work/#page","url":"https://nibraun.de/work/","name":"Niklas Braun — Full-Stack Developer","description":"Niklas Braun is a full-stack developer with 7+ years of experience in Shopware 6, Flutter, Vue.js, TypeScript, PHP/Symfony, and custom e-commerce solutions.","inLanguage":"en","mainEntity":{"@id":"https://nibraun.de/#person"}},{"@type":"Person","@id":"https://nibraun.de/#person","name":"Niklas Braun","url":"https://nibraun.de/","jobTitle":"Full-stack developer","description":"I'm a full-stack developer focused on Shopware 6. I build plugins, themes and integrations, currently at Sharpness Solutions. In my spare time, I work on mobile apps and open-source projects. Here's a selection of my projects:","worksFor":{"@type":"Organization","name":"Sharpness Solutions GmbH","url":"https://sharpness.de"},"memberOf":{"@type":"Organization","name":"WariKoda","url":"https://github.com/WariKoda"},"address":{"@type":"PostalAddress","addressLocality":"Oldenburg","addressRegion":"Niedersachsen","addressCountry":"DE"},"knowsAbout":["Shopware 6","PHP","Symfony","Twig","Vue.js","TypeScript","TYPO3","Flutter","Dart","Riverpod","Drift (SQLite)","Supabase","Kotlin","Go","Rust","Node.js","Pi","Claude Code","Codex","Herdr","Docker Compose","DDEV","Neovim","Zed","PhpStorm","Git"],"sameAs":["https://github.com/nibra180","https://www.instagram.com/nibraun_/"]},{"@type":"ItemList","@id":"https://nibraun.de/work/#projects","name":"Projects","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/WariKoda/drift","programmingLanguage":"Go","name":"Drift","description":"TUI for browsing, diffing, and syncing files with remote hosts over SFTP/SSH and FTP, including side-by-side diffs and per-file sync directions.","url":"https://drift.warikoda.de","dateCreated":"2026","author":{"@id":"https://nibraun.de/#person"}}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/WariKoda/WakoPluginAdminToolbar","programmingLanguage":"PHP","name":"Admin Toolbar","description":"Shopware 6 plugin that shows an admin toolbar in the storefront — similar to WordPress.","url":"https://github.com/WariKoda/WakoPluginAdminToolbar","dateCreated":"2026","author":{"@id":"https://nibraun.de/#person"}}},{"@type":"ListItem","position":3,"item":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/nibra180/sippy","programmingLanguage":"Rust","name":"Sippy","description":"SIP softphone for the Linux desktop built with Rust and GPUI, designed for Omarchy on Hyprland. Controls baresip over D-Bus and includes contacts, call history, and audio settings.","url":"https://github.com/nibra180/sippy","dateCreated":"2026","author":{"@id":"https://nibraun.de/#person"}}}]}]}</script>      </head>
+        <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://nibraun.de/work/#page","url":"https://nibraun.de/work/","name":"Niklas Braun — Full-Stack Developer","description":"Niklas Braun is a full-stack developer with 8+ years of experience in Shopware 6, Flutter, Vue.js, TypeScript, PHP/Symfony, and custom e-commerce solutions.","inLanguage":"en","mainEntity":{"@id":"https://nibraun.de/#person"}},{"@type":"Person","@id":"https://nibraun.de/#person","name":"Niklas Braun","url":"https://nibraun.de/","jobTitle":"Full-stack developer","description":"I'm a full-stack developer focused on Shopware 6. I build plugins, themes and integrations, currently at Sharpness Solutions. In my spare time, I work on mobile apps and open-source projects. Here's a selection of my projects:","worksFor":{"@type":"Organization","name":"Sharpness Solutions GmbH","url":"https://sharpness.de"},"memberOf":{"@type":"Organization","name":"WariKoda","url":"https://github.com/WariKoda"},"address":{"@type":"PostalAddress","addressLocality":"Oldenburg","addressRegion":"Niedersachsen","addressCountry":"DE"},"knowsAbout":["Shopware 6","PHP","Symfony","Twig","Vue.js","TypeScript","TYPO3","Flutter","Dart","Riverpod","Drift (SQLite)","Supabase","Kotlin","Go","Rust","Node.js","Pi","Claude Code","Codex","Herdr","Docker Compose","DDEV","Neovim","Zed","PhpStorm","Git"],"sameAs":["https://github.com/nibra180","https://www.instagram.com/nibraun_/"]},{"@type":"ItemList","@id":"https://nibraun.de/work/#projects","name":"Projects","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/WariKoda/drift","programmingLanguage":"Go","name":"Drift","description":"TUI for browsing, diffing, and syncing files with remote hosts over SFTP/SSH and FTP, including side-by-side diffs and per-file sync directions.","url":"https://drift.warikoda.de","dateCreated":"2026","author":{"@id":"https://nibraun.de/#person"}}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/WariKoda/WakoPluginAdminToolbar","programmingLanguage":"PHP","name":"Admin Toolbar","description":"Shopware 6 plugin that shows an admin toolbar in the storefront — similar to WordPress.","url":"https://github.com/WariKoda/WakoPluginAdminToolbar","dateCreated":"2026","author":{"@id":"https://nibraun.de/#person"}}}]}]}</script>      </head>
   <body>
-    <a class="skip-link" href="#work">Skip to projects</a>
+    <a class="skip" href="#work">Skip to projects</a>
     <!-- ==================== HEADER ==================== -->
     <header class="site-header">
-  <div class="site-header-inner">
-  <nav class="segments full-phone site-nav" aria-label="Main menu">
-    <a href="/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-Home</a>
-    <a href="/work/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
-Work</a>
-    <a href="/photos/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-Photos</a>
-  </nav>
-  <div class="header-controls">
-    <nav class="segments language-switch" aria-label="Choose language">
-    <span aria-current="true">EN</span>
-  <a href="/de/work/" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
-  </nav>
-<button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
-</button>
-  </div>
+  <div class="wrap">
+    <a class="site-name" href="/">Niklas Braun</a>
+    <nav class="site-nav" aria-label="Main menu">
+      <ul>
+        <li><a href="/">Home</a></li>
+        <li><a href="/work/" aria-current="page">Work</a></li>
+        <li><a href="/photos/">Photos</a></li>
+      </ul>
+    </nav>
+    <div class="site-controls">
+      <nav class="language-switch" aria-label="Choose language">
+                <span aria-current="true">EN</span>
+        <a href="/de/work/" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
+              </nav>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle data-label="Color scheme" data-system="System" data-light="Light" data-dark="Dark" aria-label="Color scheme"><span class="icon-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+</span><span class="icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+</span><span class="icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+</span></button>
+    </div>
   </div>
 </header>
-    <div class="wrap page ">
-      <main class="index">
+    <main id="work">
   <!-- ==================== INTRO ==================== -->
-  <h1 class="lead"><span class="sr-only">Niklas Braun. </span>I&#039;m a full-stack developer focused on Shopware 6. I build plugins, themes and integrations, currently at <a href="https://sharpness.de" target="_blank" rel="noopener noreferrer">Sharpness Solutions</a>. In my spare time, I work on mobile apps and open-source projects. Here&#039;s a selection of my projects:</h1>
-
-  <!-- ==================== PROJECTS ==================== -->
-  <section class="projects" id="work" aria-labelledby="workTitle">
-    <h2 class="section-title" id="workTitle">Projects</h2>
-    <ol class="project-list grid two" id="projectList">
-      <li class="project-card card wide">
-    <a class="project-shot" href="/img/projects/drift-diff.png" target="_blank" rel="noopener noreferrer" data-project-dialog="project-0" aria-label="View screenshots: Drift"><span class="cover cover-screenshot">
-  <img src="/img/projects/drift-diff-1280.webp" srcset="/img/projects/drift-diff-640.webp 640w, /img/projects/drift-diff-1280.webp 1280w, /img/projects/drift-diff-1920.webp 1920w" sizes="(min-width: 1280px) 706px, (min-width: 721px) calc((100vw - 104px) * 0.6), calc(100vw - 64px)" width="2736" height="1596" alt="Drift&#039;s diff view with a file list, sync directions, and color-coded changes in a PHP file." loading="eager" fetchpriority="high" decoding="async" />
-</span>
-</a>
-    <div class="project-info stack">
-    <h3 class="project-title"><a href="https://drift.warikoda.de" target="_blank" rel="noopener noreferrer">Drift</a><span class="sub num">2026</span></h3>
-    <p>TUI for browsing, diffing, and syncing files with remote hosts over SFTP/SSH and FTP, including side-by-side diffs and per-file sync directions.</p>
-  <p class="sub">Go · TUI · SFTP / SSH · FTP</p>
-  <div class="line">
-    <a class="btn" href="https://drift.warikoda.de" target="_blank" rel="noopener noreferrer">View website<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-</a>    <a class="btn" href="https://github.com/WariKoda/drift" target="_blank" rel="noopener noreferrer">View on GitHub<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-</a>
-        <a class="btn screenshot-link" href="/img/projects/drift-diff.png" target="_blank" rel="noopener noreferrer" data-project-dialog="project-0">View screenshots<span class="sr-only">: Drift</span></a>
-  </div>
-</div>
-</li>
-<li class="project-card card">
-    <div class="project-info stack">
-    <h3 class="project-title"><a href="https://github.com/WariKoda/WakoPluginAdminToolbar" target="_blank" rel="noopener noreferrer">Admin Toolbar</a><span class="sub num">2026</span></h3>
-    <p>Shopware 6 plugin that shows an admin toolbar in the storefront — similar to WordPress.</p>
-  <p class="sub">Shopware 6 · PHP · Twig · JavaScript</p>
-  <div class="line">
-        <a class="btn" href="https://github.com/WariKoda/WakoPluginAdminToolbar" target="_blank" rel="noopener noreferrer">View on GitHub<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-</a>
-          </div>
-</div>
-</li>
-<li class="project-card card">
-    <div class="project-info stack">
-    <h3 class="project-title"><a href="https://github.com/nibra180/sippy" target="_blank" rel="noopener noreferrer">Sippy</a><span class="sub num">2026</span></h3>
-    <p>SIP softphone for the Linux desktop built with Rust and GPUI, designed for Omarchy on Hyprland. Controls baresip over D-Bus and includes contacts, call history, and audio settings.</p>
-  <p class="sub">Rust · GPUI · baresip · D-Bus</p>
-  <div class="line">
-        <a class="btn" href="https://github.com/nibra180/sippy" target="_blank" rel="noopener noreferrer">View on GitHub<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-</a>
-          </div>
-</div>
-</li>
-    </ol>
+  <section class="wrap intro has-glow">
+    <div class="intro-glow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p class="eyebrow">Full-stack developer · Oldenburg</p>
+    <h1 class="statement"><span class="sr-only">Niklas Braun. </span>I&#39;m a full-stack developer focused on <span class="marker">Shopware 6</span>. I build plugins, themes and integrations, currently at <a href="https://sharpness.de" target="_blank" rel="noopener noreferrer">Sharpness Solutions</a>. In my spare time, I work on mobile apps and <span class="marker">open-source projects</span>. Here&#39;s a selection of my projects:</h1>
   </section>
 
-  <div class="grid">
-    <!-- ==================== EXPERIENCE ==================== -->
-    <section class="card" aria-labelledby="pathTitle">
-      <h2 class="label" id="pathTitle">Experience</h2>
-      <dl class="timeline rows">
-        <div><dt class="sub num">2025–now</dt><dd>Full-stack developer<span class="sub">Sharpness Solutions</span></dd></div>
-        <div><dt class="sub num">2021–2025</dt><dd>Frontend developer &amp; web designer<span class="sub">WL Online</span></dd></div>
-        <div><dt class="sub num">2018–2021</dt><dd>Apprenticeship in digital/print media design<span class="sub">WL Online</span></dd></div>
-      </dl>
-    </section>
-
-    <!-- ==================== STACK ==================== -->
-    <section class="card" aria-labelledby="stackTitle">
-      <h2 class="label" id="stackTitle">Stack</h2>
-      <dl class="rows">
-                <div><dt class="sub">E-commerce</dt><dd>Shopware 6, PHP, Symfony, Twig, Vue.js, TypeScript, TYPO3</dd></div>
-                <div><dt class="sub">Mobile</dt><dd>Flutter, Dart, Riverpod, Drift (SQLite), Supabase, Kotlin</dd></div>
-                <div><dt class="sub">Tools</dt><dd>Go, Rust, Node.js</dd></div>
-                <div><dt class="sub">Agents</dt><dd>Pi, Claude Code, Codex, Herdr</dd></div>
-                <div><dt class="sub">Workflow</dt><dd>Docker Compose, DDEV, Neovim, Zed, PhpStorm, Git</dd></div>
-              </dl>
-    </section>
-
-    <!-- ==================== CONTACT ==================== -->
-    <section class="card" aria-labelledby="contactTitle">
-      <h2 class="label" id="contactTitle">Contact</h2>
-      <ul class="contact-links list">
-        <li><a class="list-row" href="https://www.sharpness.de/kontakt" target="_blank" rel="noopener noreferrer"><b>Enquire via Sharpness</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-</a></li>
-        <li><a class="list-row" href="https://github.com/nibra180" target="_blank" rel="noopener noreferrer me"><b>GitHub</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-</a></li>
-        <li><a class="list-row" href="https://github.com/WariKoda" target="_blank" rel="noopener noreferrer"><b>WariKoda</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-</a></li>
-        <li><a class="list-row" href="https://www.instagram.com/nibraun_/" target="_blank" rel="noopener noreferrer me"><b>Instagram</b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-</a></li>
-      </ul>
-    </section>
+  <!-- ==================== PROJECTS ==================== -->
+  <section class="wrap section" id="drift" aria-labelledby="drift-title">
+    <div class="project-text">
+  <h2 id="drift-title">Drift</h2>
+  <p>TUI for browsing, diffing, and syncing files with remote hosts over SFTP/SSH and FTP, including side-by-side diffs and per-file sync directions.</p>
+</div>
+  
+<figure class="figure">
+  <a class="stage" href="/img/projects/drift-diff.png" target="_blank" rel="noopener noreferrer" data-project-dialog="drift-details" data-project-screen="0">
+    <span class="wallpaper"><picture>
+  <source type="image/avif" srcset="/img/photos/add16ec0f87367567c4a-480.avif 480w, /img/photos/add16ec0f87367567c4a-800.avif 800w, /img/photos/add16ec0f87367567c4a-1200.avif 1200w, /img/photos/add16ec0f87367567c4a-1800.avif 1800w, /img/photos/add16ec0f87367567c4a-2560.avif 2560w" sizes="(min-width: 2400px) 1528px, 92vw" />
+  <source type="image/webp" srcset="/img/photos/add16ec0f87367567c4a-480.webp 480w, /img/photos/add16ec0f87367567c4a-800.webp 800w, /img/photos/add16ec0f87367567c4a-1200.webp 1200w, /img/photos/add16ec0f87367567c4a-1800.webp 1800w, /img/photos/add16ec0f87367567c4a-2560.webp 2560w" sizes="(min-width: 2400px) 1528px, 92vw" />
+  <img src="/img/photos/add16ec0f87367567c4a-1200.jpg" srcset="/img/photos/add16ec0f87367567c4a-480.jpg 480w, /img/photos/add16ec0f87367567c4a-800.jpg 800w, /img/photos/add16ec0f87367567c4a-1200.jpg 1200w, /img/photos/add16ec0f87367567c4a-1800.jpg 1800w, /img/photos/add16ec0f87367567c4a-2560.jpg 2560w" sizes="(min-width: 2400px) 1528px, 92vw" width="6000" height="4000" alt="" loading="eager" fetchpriority="high" decoding="async" />
+</picture>
+</span>    <img class="window" src="/img/projects/drift-diff-1280.webp" srcset="/img/projects/drift-diff-640.webp 640w, /img/projects/drift-diff-1280.webp 1280w, /img/projects/drift-diff-1920.webp 1920w" sizes="(min-width: 2400px) 1110px, (min-width: 721px) 74vw, 86vw" width="2736" height="1596" alt="Drift&#039;s diff view with a file list, sync directions, and color-coded changes in a PHP file." loading="eager" fetchpriority="high" decoding="async" />
+  </a>
+    <figcaption>
+    <span>Diff view</span>
+    <span>Wallpaper: <a href="/photos/dolomiti/">Dolomiti, 2024</a></span>  </figcaption>
+  </figure>
+  <dl class="meta">
+  <div><dt>Year</dt><dd class="num">2026</dd></div>  <div><dt>Type</dt><dd>Go · TUI</dd></div>
+  <div><dt>Stack</dt><dd>Go · TUI · SFTP / SSH · FTP</dd></div>
+  <div><dt>Links</dt><dd>
+    <a href="https://drift.warikoda.de" target="_blank" rel="noopener noreferrer">View website</a>    <a href="https://github.com/WariKoda/drift" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+  </dd></div>
+</dl>
+      
+    <div class="shots">
+        
+<figure>
+  <a class="plate" href="/img/projects/drift-browser.png" target="_blank" rel="noopener noreferrer" data-project-dialog="drift-details" data-project-screen="1">
+        <img class="window" src="/img/projects/drift-browser-1280.webp" srcset="/img/projects/drift-browser-640.webp 640w, /img/projects/drift-browser-1280.webp 1280w, /img/projects/drift-browser-1920.webp 1920w" sizes="(min-width: 2400px) 720px, (min-width: 721px) 43vw, 88vw" width="2736" height="1200" alt="Drift&#039;s file browser with local files on the left and staging server files on the right; marked files are highlighted in color." loading="lazy" decoding="async" />
+  </a>
+    <figcaption>
+    <span>File browser</span>
+      </figcaption>
+  </figure>
+        
+<figure>
+  <a class="plate" href="/img/projects/drift-dashboard.png" target="_blank" rel="noopener noreferrer" data-project-dialog="drift-details" data-project-screen="2">
+        <img class="window" src="/img/projects/drift-dashboard-1280.webp" srcset="/img/projects/drift-dashboard-640.webp 640w, /img/projects/drift-dashboard-1280.webp 1280w, /img/projects/drift-dashboard-1920.webp 1920w" sizes="(min-width: 2400px) 720px, (min-width: 721px) 43vw, 88vw" width="2232" height="1056" alt="Drift&#039;s project dashboard showing four projects, their local paths, and keyboard shortcuts to open, create, and edit projects." loading="lazy" decoding="async" />
+  </a>
+    <figcaption>
+    <span>Project dashboard</span>
+      </figcaption>
+  </figure>
+      </div>
+  </section>
+<section class="wrap section" id="admin-toolbar" aria-labelledby="admin-toolbar-title">
+    <div class="project-split">
+    <div>
+      <div class="project-text">
+  <h2 id="admin-toolbar-title">Admin Toolbar</h2>
+  <p>Shopware 6 plugin that shows an admin toolbar in the storefront — similar to WordPress.</p>
+</div>
+      <dl class="meta">
+  <div><dt>Year</dt><dd class="num">2026</dd></div>  <div><dt>Type</dt><dd>Shopware 6</dd></div>
+  <div><dt>Stack</dt><dd>Shopware 6 · PHP · Twig · JavaScript</dd></div>
+  <div><dt>Links</dt><dd>
+        <a href="https://github.com/WariKoda/WakoPluginAdminToolbar" target="_blank" rel="noopener noreferrer">View on GitHub</a>
+  </dd></div>
+</dl>
+    </div>
+    
+<figure>
+  <a class="plate" href="/img/projects/admin-toolbar-category.png" target="_blank" rel="noopener noreferrer" data-project-dialog="admin-toolbar-details" data-project-screen="0">
+        <img class="window" src="/img/projects/admin-toolbar-category-1280.webp" srcset="/img/projects/admin-toolbar-category-640.webp 640w, /img/projects/admin-toolbar-category-1280.webp 1280w, /img/projects/admin-toolbar-category-1920.webp 1920w" sizes="(min-width: 2400px) 800px, (min-width: 721px) 48vw, 84vw" width="3168" height="2160" alt="Home page of a stationery and ceramics shop with the blue admin toolbar at the top: links to the category and shopping experience, the page type home.page, a copyable category ID, and a button that clears the cache." loading="lazy" decoding="async" />
+  </a>
+    <figcaption>
+    <span>Toolbar in the storefront</span>
+      </figcaption>
+  </figure>
   </div>
+      
+    <div class="shots three">
+        
+<figure>
+  <a class="plate" href="/img/projects/admin-toolbar-variants.png" target="_blank" rel="noopener noreferrer" data-project-dialog="admin-toolbar-details" data-project-screen="1">
+        <img class="window" src="/img/projects/admin-toolbar-variants-1280.webp" srcset="/img/projects/admin-toolbar-variants-640.webp 640w, /img/projects/admin-toolbar-variants-1280.webp 1280w, /img/projects/admin-toolbar-variants-1920.webp 1920w" sizes="(min-width: 2400px) 460px, (min-width: 721px) 27vw, 88vw" width="3168" height="2160" alt="Product page of the Linnen notebook; the toolbar&#039;s “Produkt bearbeiten” menu is open and lists six variants by color and size." loading="lazy" decoding="async" />
+  </a>
+    <figcaption>
+    <span>Editing variants</span>
+      </figcaption>
+  </figure>
+        
+<figure>
+  <a class="plate" href="/img/projects/admin-toolbar-customer.png" target="_blank" rel="noopener noreferrer" data-project-dialog="admin-toolbar-details" data-project-screen="2">
+        <img class="window" src="/img/projects/admin-toolbar-customer-1280.webp" srcset="/img/projects/admin-toolbar-customer-640.webp 640w, /img/projects/admin-toolbar-customer-1280.webp 1280w, /img/projects/admin-toolbar-customer-1920.webp 1920w" sizes="(min-width: 2400px) 460px, (min-width: 721px) 27vw, 88vw" width="3168" height="2160" alt="Product page with the toolbar&#039;s customer menu open: name, customer number, and email of the signed-in customer, plus two active rules." loading="lazy" decoding="async" />
+  </a>
+    <figcaption>
+    <span>Customer context</span>
+      </figcaption>
+  </figure>
+        
+<figure>
+  <a class="plate" href="/img/projects/admin-toolbar-theme-compile.png" target="_blank" rel="noopener noreferrer" data-project-dialog="admin-toolbar-details" data-project-screen="3">
+        <img class="window" src="/img/projects/admin-toolbar-theme-compile-1280.webp" srcset="/img/projects/admin-toolbar-theme-compile-640.webp 640w, /img/projects/admin-toolbar-theme-compile-1280.webp 1280w, /img/projects/admin-toolbar-theme-compile-1920.webp 1920w" sizes="(min-width: 2400px) 460px, (min-width: 721px) 27vw, 88vw" width="3168" height="2160" alt="Shopware Administration showing the Linnen notebook with the “Theme kompilieren” dialog open and the Papier &amp; Ton sales channel selected." loading="lazy" decoding="async" />
+  </a>
+    <figcaption>
+    <span>Theme compilation</span>
+      </figcaption>
+  </figure>
+      </div>
+  </section>
+
+  <!-- ==================== EXPERIENCE ==================== -->
+  <section class="wrap section split" aria-labelledby="pathTitle">
+    <h2 id="pathTitle">Experience</h2>
+    <dl class="defs">
+      <div><dt class="num">2025–now</dt><dd>Full-stack developer<span>Sharpness Solutions</span></dd></div>
+      <div><dt class="num">2021–2025</dt><dd>Frontend developer &amp; web designer<span>WL Online</span></dd></div>
+      <div><dt class="num">2018–2021</dt><dd>Apprenticeship in digital/print media design<span>WL Online</span></dd></div>
+    </dl>
+  </section>
+
+  <!-- ==================== STACK ==================== -->
+  <section class="wrap section split" aria-labelledby="stackTitle">
+    <h2 id="stackTitle">Stack</h2>
+    <dl class="defs">
+            <div><dt>E-commerce</dt><dd>Shopware 6, PHP, Symfony, Twig, Vue.js, TypeScript, TYPO3</dd></div>
+            <div><dt>Mobile</dt><dd>Flutter, Dart, Riverpod, Drift (SQLite), Supabase, Kotlin</dd></div>
+            <div><dt>Tools</dt><dd>Go, Rust, Node.js</dd></div>
+            <div><dt>Agents</dt><dd>Pi, Claude Code, Codex, Herdr</dd></div>
+            <div><dt>Workflow</dt><dd>Docker Compose, DDEV, Neovim, Zed, PhpStorm, Git</dd></div>
+          </dl>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section class="wrap section split" aria-labelledby="contactTitle">
+    <h2 id="contactTitle">Contact</h2>
+    <ul class="links">
+      <li><a href="https://www.sharpness.de/kontakt" target="_blank" rel="noopener noreferrer">Enquire via Sharpness <span>sharpness.de</span></a></li>
+      <li><a href="https://github.com/nibra180" target="_blank" rel="noopener noreferrer me">GitHub <span>nibra180</span></a></li>
+      <li><a href="https://github.com/WariKoda" target="_blank" rel="noopener noreferrer">WariKoda <span>github.com/WariKoda</span></a></li>
+      <li><a href="https://www.instagram.com/nibraun_/" target="_blank" rel="noopener noreferrer me">Instagram <span>nibraun_</span></a></li>
+    </ul>
+  </section>
 </main>
 
 <!-- ==================== PROJECT SCREENSHOTS ==================== -->
-<dialog class="modal project-dialog" id="project-0" aria-labelledby="project-0-title">
+<dialog class="project-dialog" id="drift-details" aria-labelledby="drift-details-title">
   <div class="project-dialog-shell">
-    <div class="modal-head">
-      <h2 id="project-0-title">Drift</h2>
-      <span class="sub">Go · TUI · 2026</span>
+    <div class="project-dialog-head">
+      <div class="project-dialog-title">
+        <h2 id="drift-details-title">Drift</h2>
+        <span class="muted">Go · TUI · 2026</span>
+      </div>
       <button class="icon-btn project-dialog-close" type="button" aria-label="Close project details" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
 </button>
     </div>
-    <div class="stack">
-      <div class="project-screens">
+    <div class="project-screens">
   <div class="project-screens-stage">
         <div class="project-slide" data-full-image="/img/projects/drift-diff.png" data-caption="Diff view">
-      <span class="cover cover-screenshot">
-  <img src="/img/projects/drift-diff-1280.webp" srcset="/img/projects/drift-diff-640.webp 640w, /img/projects/drift-diff-1280.webp 1280w, /img/projects/drift-diff-1920.webp 1920w" sizes="(min-width: 1152px) 1076px, calc(100vw - 76px)" width="2736" height="1596" alt="Drift&#039;s diff view with a file list, sync directions, and color-coded changes in a PHP file." loading="lazy" decoding="async" />
-</span>
+      <img src="/img/projects/drift-diff-1280.webp" srcset="/img/projects/drift-diff-640.webp 640w, /img/projects/drift-diff-1280.webp 1280w, /img/projects/drift-diff-1920.webp 1920w" sizes="(min-width: 1250px) 1100px, 90vw" width="2736" height="1596" alt="Drift&#039;s diff view with a file list, sync directions, and color-coded changes in a PHP file." loading="lazy" decoding="async" />
     </div>
         <div class="project-slide" data-full-image="/img/projects/drift-browser.png" data-caption="File browser" hidden>
-      <span class="cover cover-screenshot">
-  <img src="/img/projects/drift-browser-1280.webp" srcset="/img/projects/drift-browser-640.webp 640w, /img/projects/drift-browser-1280.webp 1280w, /img/projects/drift-browser-1920.webp 1920w" sizes="(min-width: 1152px) 1076px, calc(100vw - 76px)" width="2736" height="1200" alt="Drift&#039;s file browser with local files on the left and staging server files on the right; marked files are highlighted in color." loading="lazy" decoding="async" />
-</span>
+      <img src="/img/projects/drift-browser-1280.webp" srcset="/img/projects/drift-browser-640.webp 640w, /img/projects/drift-browser-1280.webp 1280w, /img/projects/drift-browser-1920.webp 1920w" sizes="(min-width: 1250px) 1100px, 90vw" width="2736" height="1200" alt="Drift&#039;s file browser with local files on the left and staging server files on the right; marked files are highlighted in color." loading="lazy" decoding="async" />
     </div>
         <div class="project-slide" data-full-image="/img/projects/drift-dashboard.png" data-caption="Project dashboard" hidden>
-      <span class="cover cover-screenshot">
-  <img src="/img/projects/drift-dashboard-1280.webp" srcset="/img/projects/drift-dashboard-640.webp 640w, /img/projects/drift-dashboard-1280.webp 1280w, /img/projects/drift-dashboard-1920.webp 1920w" sizes="(min-width: 1152px) 1076px, calc(100vw - 76px)" width="2232" height="1056" alt="Drift&#039;s project dashboard showing four projects, their local paths, and keyboard shortcuts to open, create, and edit projects." loading="lazy" decoding="async" />
-</span>
+      <img src="/img/projects/drift-dashboard-1280.webp" srcset="/img/projects/drift-dashboard-640.webp 640w, /img/projects/drift-dashboard-1280.webp 1280w, /img/projects/drift-dashboard-1920.webp 1920w" sizes="(min-width: 1250px) 1100px, 90vw" width="2232" height="1056" alt="Drift&#039;s project dashboard showing four projects, their local paths, and keyboard shortcuts to open, create, and edit projects." loading="lazy" decoding="async" />
     </div>
       </div>
     <div class="project-screens-controls" hidden>
@@ -201,56 +249,98 @@ Photos</a>
 </button>
     <div class="project-screens-status" role="status" aria-atomic="true">
       <span class="project-screens-caption"></span>
-      <span class="project-screens-count sub num"></span>
+      <span class="project-screens-count muted num"></span>
     </div>
     <button class="icon-btn project-screens-next" type="button" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
 </button>
   </div>
   </div>
-      <div class="project-info stack">
-    <p>TUI for browsing, diffing, and syncing files with remote hosts over SFTP/SSH and FTP, including side-by-side diffs and per-file sync directions.</p>
-  <p class="sub">Go · TUI · SFTP / SSH · FTP</p>
-  <div class="line">
-    <a class="btn" href="https://drift.warikoda.de" target="_blank" rel="noopener noreferrer">View website<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-</a>    <a class="btn" href="https://github.com/WariKoda/drift" target="_blank" rel="noopener noreferrer">View on GitHub<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-</a>
-          <a class="btn" href="https://github.com/WariKoda/drift#readme" target="_blank" rel="noopener noreferrer">Documentation<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-</a><a class="btn" href="https://github.com/WariKoda/drift/releases" target="_blank" rel="noopener noreferrer">Releases<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-</a>        <a class="btn screenshot-link" href="/img/projects/drift-diff.png" target="_blank" rel="noopener noreferrer">View screenshot<span class="sr-only">: Drift</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>
-</a>
-  </div>
-</div>
-    </div>
+    <p class="project-dialog-links">
+      <a class="screenshot-link" href="/img/projects/drift-diff.png" target="_blank" rel="noopener noreferrer">View screenshot</a>
+      <a href="https://github.com/WariKoda/drift#readme" target="_blank" rel="noopener noreferrer">Documentation</a><a href="https://github.com/WariKoda/drift/releases" target="_blank" rel="noopener noreferrer">Releases</a>    </p>
   </div>
 </dialog>
-      <!-- ==================== FOOTER ==================== -->
-      <footer class="site-footer">
-  <span>© 2026 Niklas Braun</span>
-  <nav class="footer-legal" aria-label="Legal information">
-    <a href="/imprint/">Legal notice</a>
-    <a href="/privacy/">Privacy</a>
-  </nav>
-  <span>Open source at <a href="https://github.com/WariKoda" target="_blank" rel="noopener noreferrer">WariKoda</a> with <a href="https://github.com/bdgraue" target="_blank" rel="noopener noreferrer">@bdgraue</a></span></footer>
+<dialog class="project-dialog" id="admin-toolbar-details" aria-labelledby="admin-toolbar-details-title">
+  <div class="project-dialog-shell">
+    <div class="project-dialog-head">
+      <div class="project-dialog-title">
+        <h2 id="admin-toolbar-details-title">Admin Toolbar</h2>
+        <span class="muted">Shopware 6 · 2026</span>
+      </div>
+      <button class="icon-btn project-dialog-close" type="button" aria-label="Close project details" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+</button>
     </div>
+    <div class="project-screens">
+  <div class="project-screens-stage">
+        <div class="project-slide" data-full-image="/img/projects/admin-toolbar-category.png" data-caption="Toolbar in the storefront">
+      <img src="/img/projects/admin-toolbar-category-1280.webp" srcset="/img/projects/admin-toolbar-category-640.webp 640w, /img/projects/admin-toolbar-category-1280.webp 1280w, /img/projects/admin-toolbar-category-1920.webp 1920w" sizes="(min-width: 1250px) 1100px, 90vw" width="3168" height="2160" alt="Home page of a stationery and ceramics shop with the blue admin toolbar at the top: links to the category and shopping experience, the page type home.page, a copyable category ID, and a button that clears the cache." loading="lazy" decoding="async" />
+    </div>
+        <div class="project-slide" data-full-image="/img/projects/admin-toolbar-variants.png" data-caption="Editing variants" hidden>
+      <img src="/img/projects/admin-toolbar-variants-1280.webp" srcset="/img/projects/admin-toolbar-variants-640.webp 640w, /img/projects/admin-toolbar-variants-1280.webp 1280w, /img/projects/admin-toolbar-variants-1920.webp 1920w" sizes="(min-width: 1250px) 1100px, 90vw" width="3168" height="2160" alt="Product page of the Linnen notebook; the toolbar&#039;s “Produkt bearbeiten” menu is open and lists six variants by color and size." loading="lazy" decoding="async" />
+    </div>
+        <div class="project-slide" data-full-image="/img/projects/admin-toolbar-customer.png" data-caption="Customer context" hidden>
+      <img src="/img/projects/admin-toolbar-customer-1280.webp" srcset="/img/projects/admin-toolbar-customer-640.webp 640w, /img/projects/admin-toolbar-customer-1280.webp 1280w, /img/projects/admin-toolbar-customer-1920.webp 1920w" sizes="(min-width: 1250px) 1100px, 90vw" width="3168" height="2160" alt="Product page with the toolbar&#039;s customer menu open: name, customer number, and email of the signed-in customer, plus two active rules." loading="lazy" decoding="async" />
+    </div>
+        <div class="project-slide" data-full-image="/img/projects/admin-toolbar-theme-compile.png" data-caption="Theme compilation" hidden>
+      <img src="/img/projects/admin-toolbar-theme-compile-1280.webp" srcset="/img/projects/admin-toolbar-theme-compile-640.webp 640w, /img/projects/admin-toolbar-theme-compile-1280.webp 1280w, /img/projects/admin-toolbar-theme-compile-1920.webp 1920w" sizes="(min-width: 1250px) 1100px, 90vw" width="3168" height="2160" alt="Shopware Administration showing the Linnen notebook with the “Theme kompilieren” dialog open and the Papier &amp; Ton sales channel selected." loading="lazy" decoding="async" />
+    </div>
+      </div>
+    <div class="project-screens-controls" hidden>
+    <button class="icon-btn project-screens-previous" type="button" aria-label="Previous screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+</button>
+    <div class="project-screens-status" role="status" aria-atomic="true">
+      <span class="project-screens-caption"></span>
+      <span class="project-screens-count muted num"></span>
+    </div>
+    <button class="icon-btn project-screens-next" type="button" aria-label="Next screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+</button>
+  </div>
+  </div>
+    <p class="project-dialog-links">
+      <a class="screenshot-link" href="/img/projects/admin-toolbar-category.png" target="_blank" rel="noopener noreferrer">View screenshot</a>
+      <a href="https://github.com/WariKoda/WakoPluginAdminToolbar#readme" target="_blank" rel="noopener noreferrer">Documentation</a><a href="https://github.com/WariKoda/WakoPluginAdminToolbar/releases" target="_blank" rel="noopener noreferrer">Releases</a>    </p>
+  </div>
+</dialog>
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Niklas Braun</span>
+    <span>Open source at <a href="https://github.com/WariKoda" target="_blank" rel="noopener noreferrer">WariKoda</a> with <a href="https://github.com/bdgraue" target="_blank" rel="noopener noreferrer">@bdgraue</a></span>    <nav aria-label="Legal information">
+      <a href="/imprint/">Legal notice</a>
+      <a href="/privacy/">Privacy</a>
+    </nav>
+  </div>
+</footer>
     
     <script type="module">
-      import { onThemeChange, setTheme } from "/css/fuge/theme.js";
+      import { onThemeChange, setTheme, theme } from "/js/theme.js";
       const root = document.documentElement;
 const themeToggles = [...document.querySelectorAll("[data-theme-toggle]")];
+const themeChoices = ["system", "light", "dark"];
 function syncThemeToggles() {
-  themeToggles.forEach((button) => button.setAttribute("aria-pressed", String(root.dataset.theme === "dark")));
+  const { choice } = theme();
+  themeToggles.forEach((button) => {
+    const label = `${button.dataset.label}: ${button.dataset[choice]}`;
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
+  });
 }
-themeToggles.forEach((button) => button.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark")));
+// Each click moves on to the next choice: system, light, dark.
+themeToggles.forEach((button) => button.addEventListener("click", () => {
+  setTheme(themeChoices[(themeChoices.indexOf(theme().choice) + 1) % themeChoices.length]);
+}));
 onThemeChange(syncThemeToggles);
 syncThemeToggles();
       let openProjectDialog = null;
 let projectDialogOpener = null;
+const projectScreens = new Map();
 
+// Returns a function that shows the screenshot at an index; it does nothing for a single screenshot.
 function setupProjectScreens(dialog) {
   const gallery = dialog.querySelector(".project-screens");
-  if (!gallery) return;
+  if (!gallery) return () => {};
   const slides = [...gallery.querySelectorAll(".project-slide")];
-  if (slides.length < 2) return;
+  if (slides.length < 2) return () => {};
   const previous = gallery.querySelector(".project-screens-previous");
   const next = gallery.querySelector(".project-screens-next");
   const caption = gallery.querySelector(".project-screens-caption");
@@ -278,11 +368,12 @@ function setupProjectScreens(dialog) {
   dialog.addEventListener("close", () => showScreen(0));
   showScreen(0);
   gallery.querySelector(".project-screens-controls").hidden = false;
+  return showScreen;
 }
 
 document.querySelectorAll(".project-dialog").forEach((dialog) => {
   if (typeof dialog.showModal !== "function") return;
-  setupProjectScreens(dialog);
+  projectScreens.set(dialog, setupProjectScreens(dialog));
   dialog.querySelector(".project-dialog-close").addEventListener("click", () => dialog.close());
   let startedOnBackdrop = false;
   dialog.addEventListener("pointerdown", (event) => { startedOnBackdrop = event.target === dialog; });
@@ -310,6 +401,8 @@ document.querySelectorAll("[data-project-dialog]").forEach((opener) => {
     event.preventDefault();
     projectDialogOpener = opener;
     openProjectDialog = dialog;
+    // Each screenshot on the page opens the dialog at its own slide.
+    projectScreens.get(dialog)?.(Number(opener.dataset.projectScreen) || 0);
     dialog.showModal();
     root.classList.add("project-dialog-open");
     dialog.querySelector(".project-dialog-close").focus({ preventScroll: true });

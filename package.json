@@ -5,9 +5,7 @@
   "main": "index.html",
   "scripts": {
     "build": "node scripts/build-html.mjs",
-    "tokens": "node fuge/fuge.mjs tokens",
-    "check": "node fuge/fuge.mjs check",
-    "test": "node --test scripts/*.test.mjs && node fuge/fuge.mjs check",
+    "test": "node --test scripts/*.test.mjs",
     "serve": "python3 -m http.server 8000",
     "deploy": "scripts/deploy.sh"
   },

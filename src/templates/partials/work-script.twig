@@ -1,11 +1,13 @@
 let openProjectDialog = null;
 let projectDialogOpener = null;
+const projectScreens = new Map();
 
+// Returns a function that shows the screenshot at an index; it does nothing for a single screenshot.
 function setupProjectScreens(dialog) {
   const gallery = dialog.querySelector(".project-screens");
-  if (!gallery) return;
+  if (!gallery) return () => {};
   const slides = [...gallery.querySelectorAll(".project-slide")];
-  if (slides.length < 2) return;
+  if (slides.length < 2) return () => {};
   const previous = gallery.querySelector(".project-screens-previous");
   const next = gallery.querySelector(".project-screens-next");
   const caption = gallery.querySelector(".project-screens-caption");
@@ -33,11 +35,12 @@ function setupProjectScreens(dialog) {
   dialog.addEventListener("close", () => showScreen(0));
   showScreen(0);
   gallery.querySelector(".project-screens-controls").hidden = false;
+  return showScreen;
 }
 
 document.querySelectorAll(".project-dialog").forEach((dialog) => {
   if (typeof dialog.showModal !== "function") return;
-  setupProjectScreens(dialog);
+  projectScreens.set(dialog, setupProjectScreens(dialog));
   dialog.querySelector(".project-dialog-close").addEventListener("click", () => dialog.close());
   let startedOnBackdrop = false;
   dialog.addEventListener("pointerdown", (event) => { startedOnBackdrop = event.target === dialog; });
@@ -65,6 +68,8 @@ document.querySelectorAll("[data-project-dialog]").forEach((opener) => {
     event.preventDefault();
     projectDialogOpener = opener;
     openProjectDialog = dialog;
+    // Each screenshot on the page opens the dialog at its own slide.
+    projectScreens.get(dialog)?.(Number(opener.dataset.projectScreen) || 0);
     dialog.showModal();
     root.classList.add("project-dialog-open");
     dialog.querySelector(".project-dialog-close").focus({ preventScroll: true });

@@ -1,50 +1,47 @@
 {% extends '../layout.twig' %}
 
 {% block content %}
-<main class="index">
+<main id="work">
   <!-- ==================== INTRO ==================== -->
-  <h1 class="lead"><span class="sr-only">Niklas Braun. </span>{{ t('intro.lead')|escape|replace({'Sharpness Solutions': '<a href="https://sharpness.de" target="_blank" rel="noopener noreferrer">Sharpness Solutions</a>'})|raw }}</h1>
-
-  <!-- ==================== PROJECTS ==================== -->
-  <section class="projects" id="work" aria-labelledby="workTitle">
-    <h2 class="section-title" id="workTitle">{{ t('work.title') }}</h2>
-    <ol class="project-list grid two" id="projectList">
-      {% for project in projects %}{% include '../components/project-card.twig' %}{% endfor %}
-    </ol>
+  <section class="wrap intro has-glow">
+    <div class="intro-glow" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <p class="eyebrow">{{ t('intro.role') }}</p>
+    <h1 class="statement"><span class="sr-only">Niklas Braun. </span>{{ marked('intro.lead')|replace({'Sharpness Solutions': '<a href="https://sharpness.de" target="_blank" rel="noopener noreferrer">Sharpness Solutions</a>'})|raw }}</h1>
   </section>
 
-  <div class="grid">
-    <!-- ==================== EXPERIENCE ==================== -->
-    <section class="card" aria-labelledby="pathTitle">
-      <h2 class="label" id="pathTitle">{{ t('path.title') }}</h2>
-      <dl class="timeline rows">
-        <div><dt class="sub num">2025–{{ t('path.now') }}</dt><dd>{{ t('path.role1') }}<span class="sub">Sharpness Solutions</span></dd></div>
-        <div><dt class="sub num">2021–2025</dt><dd>{{ t('path.role2') }}<span class="sub">WL Online</span></dd></div>
-        <div><dt class="sub num">2018–2021</dt><dd>{{ t('path.role3') }}<span class="sub">WL Online</span></dd></div>
-      </dl>
-    </section>
+  <!-- ==================== PROJECTS ==================== -->
+  {% for project in projects %}{% include '../components/project.twig' %}{% endfor %}
 
-    <!-- ==================== STACK ==================== -->
-    <section class="card" aria-labelledby="stackTitle">
-      <h2 class="label" id="stackTitle">{{ t('stack.title') }}</h2>
-      <dl class="rows">
-        {% for group in stack %}
-        <div><dt class="sub">{{ t(group.labelKey) }}</dt><dd>{% for label in group.labels %}{{ label }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>
-        {% endfor %}
-      </dl>
-    </section>
+  <!-- ==================== EXPERIENCE ==================== -->
+  <section class="wrap section split" aria-labelledby="pathTitle">
+    <h2 id="pathTitle">{{ t('path.title') }}</h2>
+    <dl class="defs">
+      <div><dt class="num">2025–{{ t('path.now') }}</dt><dd>{{ t('path.role1') }}<span>Sharpness Solutions</span></dd></div>
+      <div><dt class="num">2021–2025</dt><dd>{{ t('path.role2') }}<span>WL Online</span></dd></div>
+      <div><dt class="num">2018–2021</dt><dd>{{ t('path.role3') }}<span>WL Online</span></dd></div>
+    </dl>
+  </section>
 
-    <!-- ==================== CONTACT ==================== -->
-    <section class="card" aria-labelledby="contactTitle">
-      <h2 class="label" id="contactTitle">{{ t('contact.title') }}</h2>
-      <ul class="contact-links list">
-        <li><a class="list-row" href="https://www.sharpness.de/kontakt" target="_blank" rel="noopener noreferrer"><b>{{ t('contact.cta') }}</b>{% include '../icons/arrow-up-right.twig' %}</a></li>
-        <li><a class="list-row" href="https://github.com/nibra180" target="_blank" rel="noopener noreferrer me"><b>GitHub</b>{% include '../icons/arrow-up-right.twig' %}</a></li>
-        <li><a class="list-row" href="https://github.com/WariKoda" target="_blank" rel="noopener noreferrer"><b>WariKoda</b>{% include '../icons/arrow-up-right.twig' %}</a></li>
-        <li><a class="list-row" href="https://www.instagram.com/nibraun_/" target="_blank" rel="noopener noreferrer me"><b>Instagram</b>{% include '../icons/arrow-up-right.twig' %}</a></li>
-      </ul>
-    </section>
-  </div>
+  <!-- ==================== STACK ==================== -->
+  <section class="wrap section split" aria-labelledby="stackTitle">
+    <h2 id="stackTitle">{{ t('stack.title') }}</h2>
+    <dl class="defs">
+      {% for group in stack %}
+      <div><dt>{{ t(group.labelKey) }}</dt><dd>{% for label in group.labels %}{{ label }}{% if not loop.last %}, {% endif %}{% endfor %}</dd></div>
+      {% endfor %}
+    </dl>
+  </section>
+
+  <!-- ==================== CONTACT ==================== -->
+  <section class="wrap section split" aria-labelledby="contactTitle">
+    <h2 id="contactTitle">{{ t('contact.title') }}</h2>
+    <ul class="links">
+      <li><a href="https://www.sharpness.de/kontakt" target="_blank" rel="noopener noreferrer">{{ t('contact.cta') }} <span>sharpness.de</span></a></li>
+      <li><a href="https://github.com/nibra180" target="_blank" rel="noopener noreferrer me">GitHub <span>nibra180</span></a></li>
+      <li><a href="https://github.com/WariKoda" target="_blank" rel="noopener noreferrer">WariKoda <span>github.com/WariKoda</span></a></li>
+      <li><a href="https://www.instagram.com/nibraun_/" target="_blank" rel="noopener noreferrer me">Instagram <span>nibraun_</span></a></li>
+    </ul>
+  </section>
 </main>
 
 <!-- ==================== PROJECT SCREENSHOTS ==================== -->

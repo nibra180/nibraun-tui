@@ -12,7 +12,15 @@
     <meta property="og:title" content="Fotografie — Niklas Braun" />
     <meta property="og:description" content="Private Fotoprojekte von Niklas Braun, hauptsächlich Naturfotografie." />
     <meta property="og:url" content="https://nibraun.de/de/photos/" />
-                <link rel="canonical" href="https://nibraun.de/de/photos/" />
+            <meta property="og:image" content="https://nibraun.de/img/photos/b8dcf9caf687e96a7e10-1200.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="800" />
+    <meta property="og:image:alt" content="Ein Wanderweg führt über einen grasigen Hang zu Felsgipfeln im Nebel." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Fotografie — Niklas Braun" />
+    <meta name="twitter:description" content="Private Fotoprojekte von Niklas Braun, hauptsächlich Naturfotografie." />
+    <meta name="twitter:image" content="https://nibraun.de/img/photos/b8dcf9caf687e96a7e10-1200.jpg" />
+            <link rel="canonical" href="https://nibraun.de/de/photos/" />
     <link rel="alternate" hreflang="en" href="https://nibraun.de/photos/" />
     <link rel="alternate" hreflang="de" href="https://nibraun.de/de/photos/" />
     <link rel="alternate" hreflang="x-default" href="https://nibraun.de/photos/" />
@@ -20,122 +28,145 @@
     <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
     
     <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f2f3f7">
+<meta name="theme-color" content="#f5f5f4">
 <script>
 	(() => {
-		let theme = null;
-		let contrast = null;
+		let choice = null;
 		try {
-			theme = localStorage.getItem('fuge-theme');
-			contrast = localStorage.getItem('fuge-contrast');
+			choice = localStorage.getItem('theme');
 		} catch {}
-		if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-		document.documentElement.dataset.theme = theme;
-		if (contrast === 'high') document.documentElement.dataset.contrast = 'high';
-		document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0d0e11' : '#f2f3f7';
+		if (choice !== 'light' && choice !== 'dark') choice = 'system';
+		const dark = choice === 'dark' || (choice === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+		document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+		document.documentElement.dataset.themeChoice = choice;
+		document.querySelector('meta[name="theme-color"]').content = dark ? '#10120f' : '#f5f5f4';
 	})();
 </script>
-    <link rel="preload" href="/css/fuge/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/fuge/fonts.css" />
-    <link rel="stylesheet" href="/css/fuge/tokens.css" />
-    <link rel="stylesheet" href="/css/fuge/base.css" />
-    <link rel="stylesheet" href="/css/fuge/app.css" />
+    <link rel="preload" href="/css/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/site.css" />
         <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://nibraun.de/de/photos/#page","url":"https://nibraun.de/de/photos/","name":"Fotografie","description":"Private Fotoprojekte von Niklas Braun, hauptsächlich Naturfotografie.","inLanguage":"de","author":{"@type":"Person","name":"Niklas Braun","url":"https://nibraun.de/"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"ImageGallery","name":"Dolomiti","description":"2024 - Zwischen Wolken, Fels und Bergseen.","url":"https://nibraun.de/de/photos/dolomiti/"}},{"@type":"ListItem","position":2,"item":{"@type":"ImageGallery","name":"Sylt","description":"2023 - Dünen, Strand und Nordsee.","url":"https://nibraun.de/de/photos/sylt/"}},{"@type":"ListItem","position":3,"item":{"@type":"ImageGallery","name":"Norge","description":"2022 - Zwischen Fjorden, Wäldern und langen Sommerabenden.","url":"https://nibraun.de/de/photos/norge/"}},{"@type":"ListItem","position":4,"item":{"@type":"ImageGallery","name":"Brocken, Harz","description":"2021 - Verschneite Wälder und Abendlicht am See.","url":"https://nibraun.de/de/photos/brocken-harz/"}},{"@type":"ListItem","position":5,"item":{"@type":"ImageGallery","name":"MISC","description":"Einzelaufnahmen von Stadt, Musik und Natur.","url":"https://nibraun.de/de/photos/misc/"}}]}}</script>      </head>
   <body>
-    <a class="skip-link" href="#photos">Zu den Fotos</a>
+    <a class="skip" href="#photos">Zu den Fotos</a>
     <!-- ==================== HEADER ==================== -->
     <header class="site-header">
-  <div class="site-header-inner">
-  <nav class="segments full-phone site-nav" aria-label="Hauptmenü">
-    <a href="/de/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-Home</a>
-    <a href="/de/work/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
-Arbeit</a>
-    <a href="/de/photos/" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-Fotos</a>
-  </nav>
-  <div class="header-controls">
-    <nav class="segments language-switch" aria-label="Sprache wählen">
-    <a href="/photos/" hreflang="en" lang="en" aria-label="English">EN</a>
-  <span aria-current="true">DE</span>
-  </nav>
-<button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dunkles Farbschema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
-</button>
-  </div>
+  <div class="wrap">
+    <a class="site-name" href="/de/">Niklas Braun</a>
+    <nav class="site-nav" aria-label="Hauptmenü">
+      <ul>
+        <li><a href="/de/">Home</a></li>
+        <li><a href="/de/work/">Arbeit</a></li>
+        <li><a href="/de/photos/" aria-current="page">Fotos</a></li>
+      </ul>
+    </nav>
+    <div class="site-controls">
+      <nav class="language-switch" aria-label="Sprache wählen">
+                <a href="/photos/" hreflang="en" lang="en" aria-label="English">EN</a>
+        <span aria-current="true">DE</span>
+              </nav>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle data-label="Farbschema" data-system="System" data-light="Hell" data-dark="Dunkel" aria-label="Farbschema"><span class="icon-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+</span><span class="icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+</span><span class="icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+</span></button>
+    </div>
   </div>
 </header>
-    <div class="wrap page photos-page">
-      <!-- ==================== PHOTOS ==================== -->
-<main class="photos-main" id="photos">
-  <h1>Fotografie</h1>
-    <ul class="photo-projects grid">
-    <li><a class="photo-project card" href="/de/photos/dolomiti/">
-  <picture>
-  <source type="image/avif" srcset="/img/photos/b8dcf9caf687e96a7e10-480.avif 480w, /img/photos/b8dcf9caf687e96a7e10-800.avif 800w, /img/photos/b8dcf9caf687e96a7e10-1200.avif 1200w, /img/photos/b8dcf9caf687e96a7e10-1800.avif 1800w, /img/photos/b8dcf9caf687e96a7e10-2560.avif 2560w" sizes="(min-width: 1280px) 371px, (min-width: 972px) calc((100vw - 72px) / 3 - 32px), (min-width: 721px) calc(50vw - 62px), (min-width: 644px) calc(50vw - 54px), calc(100vw - 64px)" />
-  <source type="image/webp" srcset="/img/photos/b8dcf9caf687e96a7e10-480.webp 480w, /img/photos/b8dcf9caf687e96a7e10-800.webp 800w, /img/photos/b8dcf9caf687e96a7e10-1200.webp 1200w, /img/photos/b8dcf9caf687e96a7e10-1800.webp 1800w, /img/photos/b8dcf9caf687e96a7e10-2560.webp 2560w" sizes="(min-width: 1280px) 371px, (min-width: 972px) calc((100vw - 72px) / 3 - 32px), (min-width: 721px) calc(50vw - 62px), (min-width: 644px) calc(50vw - 54px), calc(100vw - 64px)" />
-  <img src="/img/photos/b8dcf9caf687e96a7e10-1200.jpg" srcset="/img/photos/b8dcf9caf687e96a7e10-480.jpg 480w, /img/photos/b8dcf9caf687e96a7e10-800.jpg 800w, /img/photos/b8dcf9caf687e96a7e10-1200.jpg 1200w, /img/photos/b8dcf9caf687e96a7e10-1800.jpg 1800w, /img/photos/b8dcf9caf687e96a7e10-2560.jpg 2560w" sizes="(min-width: 1280px) 371px, (min-width: 972px) calc((100vw - 72px) / 3 - 32px), (min-width: 721px) calc(50vw - 62px), (min-width: 644px) calc(50vw - 54px), calc(100vw - 64px)" width="6000" height="4000" alt="Ein Wanderweg führt über einen grasigen Hang zu Felsgipfeln im Nebel." loading="eager" fetchpriority="high" decoding="async" />
+    <main id="photos">
+  <!-- ==================== INTRO ==================== -->
+  <section class="wrap intro">
+    <h1 class="statement">Fotografie</h1>
+      </section>
+  <!-- ==================== GALLERIES ==================== -->
+    <div class="wrap galleries">
+    <article class="gallery" id="dolomiti">
+  <a href="/de/photos/dolomiti/" aria-labelledby="gallery-dolomiti">
+    <span class="photo wide"><picture>
+  <source type="image/avif" srcset="/img/photos/b8dcf9caf687e96a7e10-480.avif 480w, /img/photos/b8dcf9caf687e96a7e10-800.avif 800w, /img/photos/b8dcf9caf687e96a7e10-1200.avif 1200w, /img/photos/b8dcf9caf687e96a7e10-1800.avif 1800w, /img/photos/b8dcf9caf687e96a7e10-2560.avif 2560w" sizes="(min-width: 2400px) 1528px, 92vw" />
+  <source type="image/webp" srcset="/img/photos/b8dcf9caf687e96a7e10-480.webp 480w, /img/photos/b8dcf9caf687e96a7e10-800.webp 800w, /img/photos/b8dcf9caf687e96a7e10-1200.webp 1200w, /img/photos/b8dcf9caf687e96a7e10-1800.webp 1800w, /img/photos/b8dcf9caf687e96a7e10-2560.webp 2560w" sizes="(min-width: 2400px) 1528px, 92vw" />
+  <img src="/img/photos/b8dcf9caf687e96a7e10-1200.jpg" srcset="/img/photos/b8dcf9caf687e96a7e10-480.jpg 480w, /img/photos/b8dcf9caf687e96a7e10-800.jpg 800w, /img/photos/b8dcf9caf687e96a7e10-1200.jpg 1200w, /img/photos/b8dcf9caf687e96a7e10-1800.jpg 1800w, /img/photos/b8dcf9caf687e96a7e10-2560.jpg 2560w" sizes="(min-width: 2400px) 1528px, 92vw" width="6000" height="4000" alt="Ein Wanderweg führt über einen grasigen Hang zu Felsgipfeln im Nebel." loading="eager" fetchpriority="high" decoding="async" />
 </picture>
-  <div class="photo-project-head"><h2>Dolomiti</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-</div>
-</a></li>
-<li><a class="photo-project card" href="/de/photos/sylt/">
-  <picture>
-  <source type="image/avif" srcset="/img/photos/db0620fd41fb60d3d946-480.avif 480w, /img/photos/db0620fd41fb60d3d946-800.avif 800w, /img/photos/db0620fd41fb60d3d946-1200.avif 1200w, /img/photos/db0620fd41fb60d3d946-1800.avif 1800w, /img/photos/db0620fd41fb60d3d946-2560.avif 2560w" sizes="(min-width: 1280px) 371px, (min-width: 972px) calc((100vw - 72px) / 3 - 32px), (min-width: 721px) calc(50vw - 62px), (min-width: 644px) calc(50vw - 54px), calc(100vw - 64px)" />
-  <source type="image/webp" srcset="/img/photos/db0620fd41fb60d3d946-480.webp 480w, /img/photos/db0620fd41fb60d3d946-800.webp 800w, /img/photos/db0620fd41fb60d3d946-1200.webp 1200w, /img/photos/db0620fd41fb60d3d946-1800.webp 1800w, /img/photos/db0620fd41fb60d3d946-2560.webp 2560w" sizes="(min-width: 1280px) 371px, (min-width: 972px) calc((100vw - 72px) / 3 - 32px), (min-width: 721px) calc(50vw - 62px), (min-width: 644px) calc(50vw - 54px), calc(100vw - 64px)" />
-  <img src="/img/photos/db0620fd41fb60d3d946-1200.jpg" srcset="/img/photos/db0620fd41fb60d3d946-480.jpg 480w, /img/photos/db0620fd41fb60d3d946-800.jpg 800w, /img/photos/db0620fd41fb60d3d946-1200.jpg 1200w, /img/photos/db0620fd41fb60d3d946-1800.jpg 1800w, /img/photos/db0620fd41fb60d3d946-2560.jpg 2560w" sizes="(min-width: 1280px) 371px, (min-width: 972px) calc((100vw - 72px) / 3 - 32px), (min-width: 721px) calc(50vw - 62px), (min-width: 644px) calc(50vw - 54px), calc(100vw - 64px)" width="5959" height="3973" alt="Eine Holztreppe führt durch grasbewachsene Dünen zu einer blauen Hütte mit Blick auf Strand und Meer." loading="lazy" decoding="async" />
+</span>
+    <div class="gallery-title"><h2 id="gallery-dolomiti">Dolomiti</h2><span class="year">2024</span></div>
+  </a>
+  <p>Zwischen Wolken, Fels und Bergseen. <span class="count">10 Fotos</span></p>
+</article>
+<article class="gallery" id="sylt">
+  <a href="/de/photos/sylt/" aria-labelledby="gallery-sylt">
+    <span class="photo standard"><picture>
+  <source type="image/avif" srcset="/img/photos/db0620fd41fb60d3d946-480.avif 480w, /img/photos/db0620fd41fb60d3d946-800.avif 800w, /img/photos/db0620fd41fb60d3d946-1200.avif 1200w, /img/photos/db0620fd41fb60d3d946-1800.avif 1800w, /img/photos/db0620fd41fb60d3d946-2560.avif 2560w" sizes="(min-width: 2400px) 750px, (min-width: 721px) 45vw, 92vw" />
+  <source type="image/webp" srcset="/img/photos/db0620fd41fb60d3d946-480.webp 480w, /img/photos/db0620fd41fb60d3d946-800.webp 800w, /img/photos/db0620fd41fb60d3d946-1200.webp 1200w, /img/photos/db0620fd41fb60d3d946-1800.webp 1800w, /img/photos/db0620fd41fb60d3d946-2560.webp 2560w" sizes="(min-width: 2400px) 750px, (min-width: 721px) 45vw, 92vw" />
+  <img src="/img/photos/db0620fd41fb60d3d946-1200.jpg" srcset="/img/photos/db0620fd41fb60d3d946-480.jpg 480w, /img/photos/db0620fd41fb60d3d946-800.jpg 800w, /img/photos/db0620fd41fb60d3d946-1200.jpg 1200w, /img/photos/db0620fd41fb60d3d946-1800.jpg 1800w, /img/photos/db0620fd41fb60d3d946-2560.jpg 2560w" sizes="(min-width: 2400px) 750px, (min-width: 721px) 45vw, 92vw" width="5959" height="3973" alt="Eine Holztreppe führt durch grasbewachsene Dünen zu einer blauen Hütte mit Blick auf Strand und Meer." loading="lazy" decoding="async" />
 </picture>
-  <div class="photo-project-head"><h2>Sylt</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-</div>
-</a></li>
-<li><a class="photo-project card" href="/de/photos/norge/">
-  <picture>
-  <source type="image/avif" srcset="/img/photos/ebdda74a6e14dc92f21c-480.avif 480w, /img/photos/ebdda74a6e14dc92f21c-800.avif 800w, /img/photos/ebdda74a6e14dc92f21c-1200.avif 1200w, /img/photos/ebdda74a6e14dc92f21c-1800.avif 1800w, /img/photos/ebdda74a6e14dc92f21c-2560.avif 2560w" sizes="(min-width: 1280px) 371px, (min-width: 972px) calc((100vw - 72px) / 3 - 32px), (min-width: 721px) calc(50vw - 62px), (min-width: 644px) calc(50vw - 54px), calc(100vw - 64px)" />
-  <source type="image/webp" srcset="/img/photos/ebdda74a6e14dc92f21c-480.webp 480w, /img/photos/ebdda74a6e14dc92f21c-800.webp 800w, /img/photos/ebdda74a6e14dc92f21c-1200.webp 1200w, /img/photos/ebdda74a6e14dc92f21c-1800.webp 1800w, /img/photos/ebdda74a6e14dc92f21c-2560.webp 2560w" sizes="(min-width: 1280px) 371px, (min-width: 972px) calc((100vw - 72px) / 3 - 32px), (min-width: 721px) calc(50vw - 62px), (min-width: 644px) calc(50vw - 54px), calc(100vw - 64px)" />
-  <img src="/img/photos/ebdda74a6e14dc92f21c-1200.jpg" srcset="/img/photos/ebdda74a6e14dc92f21c-480.jpg 480w, /img/photos/ebdda74a6e14dc92f21c-800.jpg 800w, /img/photos/ebdda74a6e14dc92f21c-1200.jpg 1200w, /img/photos/ebdda74a6e14dc92f21c-1800.jpg 1800w, /img/photos/ebdda74a6e14dc92f21c-2560.jpg 2560w" sizes="(min-width: 1280px) 371px, (min-width: 972px) calc((100vw - 72px) / 3 - 32px), (min-width: 721px) calc(50vw - 62px), (min-width: 644px) calc(50vw - 54px), calc(100vw - 64px)" width="6000" height="4000" alt="Hohe Kiefern an einem grasbewachsenen Hang mit Blick durch die Stämme auf Wasser und Berge." loading="lazy" decoding="async" />
+</span>
+    <div class="gallery-title"><h2 id="gallery-sylt">Sylt</h2><span class="year">2023</span></div>
+  </a>
+  <p>Dünen, Strand und Nordsee. <span class="count">7 Fotos</span></p>
+</article>
+<article class="gallery" id="norge">
+  <a href="/de/photos/norge/" aria-labelledby="gallery-norge">
+    <span class="photo standard"><picture>
+  <source type="image/avif" srcset="/img/photos/ebdda74a6e14dc92f21c-480.avif 480w, /img/photos/ebdda74a6e14dc92f21c-800.avif 800w, /img/photos/ebdda74a6e14dc92f21c-1200.avif 1200w, /img/photos/ebdda74a6e14dc92f21c-1800.avif 1800w, /img/photos/ebdda74a6e14dc92f21c-2560.avif 2560w" sizes="(min-width: 2400px) 750px, (min-width: 721px) 45vw, 92vw" />
+  <source type="image/webp" srcset="/img/photos/ebdda74a6e14dc92f21c-480.webp 480w, /img/photos/ebdda74a6e14dc92f21c-800.webp 800w, /img/photos/ebdda74a6e14dc92f21c-1200.webp 1200w, /img/photos/ebdda74a6e14dc92f21c-1800.webp 1800w, /img/photos/ebdda74a6e14dc92f21c-2560.webp 2560w" sizes="(min-width: 2400px) 750px, (min-width: 721px) 45vw, 92vw" />
+  <img src="/img/photos/ebdda74a6e14dc92f21c-1200.jpg" srcset="/img/photos/ebdda74a6e14dc92f21c-480.jpg 480w, /img/photos/ebdda74a6e14dc92f21c-800.jpg 800w, /img/photos/ebdda74a6e14dc92f21c-1200.jpg 1200w, /img/photos/ebdda74a6e14dc92f21c-1800.jpg 1800w, /img/photos/ebdda74a6e14dc92f21c-2560.jpg 2560w" sizes="(min-width: 2400px) 750px, (min-width: 721px) 45vw, 92vw" width="6000" height="4000" alt="Hohe Kiefern an einem grasbewachsenen Hang mit Blick durch die Stämme auf Wasser und Berge." loading="lazy" decoding="async" />
 </picture>
-  <div class="photo-project-head"><h2>Norge</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-</div>
-</a></li>
-<li><a class="photo-project card" href="/de/photos/brocken-harz/">
-  <picture>
-  <source type="image/avif" srcset="/img/photos/22385e710000878d0162-480.avif 480w, /img/photos/22385e710000878d0162-800.avif 800w, /img/photos/22385e710000878d0162-1200.avif 1200w, /img/photos/22385e710000878d0162-1800.avif 1800w, /img/photos/22385e710000878d0162-2560.avif 2560w" sizes="(min-width: 1280px) 371px, (min-width: 972px) calc((100vw - 72px) / 3 - 32px), (min-width: 721px) calc(50vw - 62px), (min-width: 644px) calc(50vw - 54px), calc(100vw - 64px)" />
-  <source type="image/webp" srcset="/img/photos/22385e710000878d0162-480.webp 480w, /img/photos/22385e710000878d0162-800.webp 800w, /img/photos/22385e710000878d0162-1200.webp 1200w, /img/photos/22385e710000878d0162-1800.webp 1800w, /img/photos/22385e710000878d0162-2560.webp 2560w" sizes="(min-width: 1280px) 371px, (min-width: 972px) calc((100vw - 72px) / 3 - 32px), (min-width: 721px) calc(50vw - 62px), (min-width: 644px) calc(50vw - 54px), calc(100vw - 64px)" />
-  <img src="/img/photos/22385e710000878d0162-1200.jpg" srcset="/img/photos/22385e710000878d0162-480.jpg 480w, /img/photos/22385e710000878d0162-800.jpg 800w, /img/photos/22385e710000878d0162-1200.jpg 1200w, /img/photos/22385e710000878d0162-1800.jpg 1800w, /img/photos/22385e710000878d0162-2560.jpg 2560w" sizes="(min-width: 1280px) 371px, (min-width: 972px) calc((100vw - 72px) / 3 - 32px), (min-width: 721px) calc(50vw - 62px), (min-width: 644px) calc(50vw - 54px), calc(100vw - 64px)" width="6000" height="4000" alt="Schneebedecktes Holzschild des Nationalparks Harz unter einem hölzernen Dach." loading="lazy" decoding="async" />
+</span>
+    <div class="gallery-title"><h2 id="gallery-norge">Norge</h2><span class="year">2022</span></div>
+  </a>
+  <p>Zwischen Fjorden, Wäldern und langen Sommerabenden. <span class="count">12 Fotos</span></p>
+</article>
+<article class="gallery" id="brocken-harz">
+  <a href="/de/photos/brocken-harz/" aria-labelledby="gallery-brocken-harz">
+    <span class="photo standard"><picture>
+  <source type="image/avif" srcset="/img/photos/22385e710000878d0162-480.avif 480w, /img/photos/22385e710000878d0162-800.avif 800w, /img/photos/22385e710000878d0162-1200.avif 1200w, /img/photos/22385e710000878d0162-1800.avif 1800w, /img/photos/22385e710000878d0162-2560.avif 2560w" sizes="(min-width: 2400px) 750px, (min-width: 721px) 45vw, 92vw" />
+  <source type="image/webp" srcset="/img/photos/22385e710000878d0162-480.webp 480w, /img/photos/22385e710000878d0162-800.webp 800w, /img/photos/22385e710000878d0162-1200.webp 1200w, /img/photos/22385e710000878d0162-1800.webp 1800w, /img/photos/22385e710000878d0162-2560.webp 2560w" sizes="(min-width: 2400px) 750px, (min-width: 721px) 45vw, 92vw" />
+  <img src="/img/photos/22385e710000878d0162-1200.jpg" srcset="/img/photos/22385e710000878d0162-480.jpg 480w, /img/photos/22385e710000878d0162-800.jpg 800w, /img/photos/22385e710000878d0162-1200.jpg 1200w, /img/photos/22385e710000878d0162-1800.jpg 1800w, /img/photos/22385e710000878d0162-2560.jpg 2560w" sizes="(min-width: 2400px) 750px, (min-width: 721px) 45vw, 92vw" width="6000" height="4000" alt="Schneebedecktes Holzschild des Nationalparks Harz unter einem hölzernen Dach." loading="lazy" decoding="async" />
 </picture>
-  <div class="photo-project-head"><h2>Brocken, Harz</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-</div>
-</a></li>
-<li><a class="photo-project card" href="/de/photos/misc/">
-  <picture>
-  <source type="image/avif" srcset="/img/photos/d61009fc864bf6cefee7-480.avif 480w, /img/photos/d61009fc864bf6cefee7-800.avif 800w, /img/photos/d61009fc864bf6cefee7-1200.avif 1200w, /img/photos/d61009fc864bf6cefee7-1800.avif 1800w, /img/photos/d61009fc864bf6cefee7-2560.avif 2560w" sizes="(min-width: 1280px) 371px, (min-width: 972px) calc((100vw - 72px) / 3 - 32px), (min-width: 721px) calc(50vw - 62px), (min-width: 644px) calc(50vw - 54px), calc(100vw - 64px)" />
-  <source type="image/webp" srcset="/img/photos/d61009fc864bf6cefee7-480.webp 480w, /img/photos/d61009fc864bf6cefee7-800.webp 800w, /img/photos/d61009fc864bf6cefee7-1200.webp 1200w, /img/photos/d61009fc864bf6cefee7-1800.webp 1800w, /img/photos/d61009fc864bf6cefee7-2560.webp 2560w" sizes="(min-width: 1280px) 371px, (min-width: 972px) calc((100vw - 72px) / 3 - 32px), (min-width: 721px) calc(50vw - 62px), (min-width: 644px) calc(50vw - 54px), calc(100vw - 64px)" />
-  <img src="/img/photos/d61009fc864bf6cefee7-1200.jpg" srcset="/img/photos/d61009fc864bf6cefee7-480.jpg 480w, /img/photos/d61009fc864bf6cefee7-800.jpg 800w, /img/photos/d61009fc864bf6cefee7-1200.jpg 1200w, /img/photos/d61009fc864bf6cefee7-1800.jpg 1800w, /img/photos/d61009fc864bf6cefee7-2560.jpg 2560w" sizes="(min-width: 1280px) 371px, (min-width: 972px) calc((100vw - 72px) / 3 - 32px), (min-width: 721px) calc(50vw - 62px), (min-width: 644px) calc(50vw - 54px), calc(100vw - 64px)" width="6000" height="3376" alt="Schwarz-Weiß-Aufnahme der Elbphilharmonie und des Hamburger Hafens unter dunklen Wolken mit Sonnenstrahlen." loading="lazy" decoding="async" />
+</span>
+    <div class="gallery-title"><h2 id="gallery-brocken-harz">Brocken, Harz</h2><span class="year">2021</span></div>
+  </a>
+  <p>Verschneite Wälder und Abendlicht am See. <span class="count">6 Fotos</span></p>
+</article>
+<article class="gallery" id="misc">
+  <a href="/de/photos/misc/" aria-labelledby="gallery-misc">
+    <span class="photo standard"><picture>
+  <source type="image/avif" srcset="/img/photos/d61009fc864bf6cefee7-480.avif 480w, /img/photos/d61009fc864bf6cefee7-800.avif 800w, /img/photos/d61009fc864bf6cefee7-1200.avif 1200w, /img/photos/d61009fc864bf6cefee7-1800.avif 1800w, /img/photos/d61009fc864bf6cefee7-2560.avif 2560w" sizes="(min-width: 2400px) 750px, (min-width: 721px) 45vw, 92vw" />
+  <source type="image/webp" srcset="/img/photos/d61009fc864bf6cefee7-480.webp 480w, /img/photos/d61009fc864bf6cefee7-800.webp 800w, /img/photos/d61009fc864bf6cefee7-1200.webp 1200w, /img/photos/d61009fc864bf6cefee7-1800.webp 1800w, /img/photos/d61009fc864bf6cefee7-2560.webp 2560w" sizes="(min-width: 2400px) 750px, (min-width: 721px) 45vw, 92vw" />
+  <img src="/img/photos/d61009fc864bf6cefee7-1200.jpg" srcset="/img/photos/d61009fc864bf6cefee7-480.jpg 480w, /img/photos/d61009fc864bf6cefee7-800.jpg 800w, /img/photos/d61009fc864bf6cefee7-1200.jpg 1200w, /img/photos/d61009fc864bf6cefee7-1800.jpg 1800w, /img/photos/d61009fc864bf6cefee7-2560.jpg 2560w" sizes="(min-width: 2400px) 750px, (min-width: 721px) 45vw, 92vw" width="6000" height="3376" alt="Schwarz-Weiß-Aufnahme der Elbphilharmonie und des Hamburger Hafens unter dunklen Wolken mit Sonnenstrahlen." loading="lazy" decoding="async" />
 </picture>
-  <div class="photo-project-head"><h2>MISC</h2><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-</div>
-</a></li>
-  </ul>
+</span>
+    <div class="gallery-title"><h2 id="gallery-misc">MISC</h2></div>
+  </a>
+  <p>Einzelaufnahmen von Stadt, Musik und Natur. <span class="count">7 Fotos</span></p>
+</article>
+  </div>
   </main>
-      <!-- ==================== FOOTER ==================== -->
-      <footer class="site-footer">
-  <span>© 2026 Niklas Braun</span>
-  <nav class="footer-legal" aria-label="Rechtliche Informationen">
-    <a href="/de/impressum/">Impressum</a>
-    <a href="/de/datenschutz/">Datenschutz</a>
-  </nav>
-  </footer>
-    </div>
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Niklas Braun</span>
+        <nav aria-label="Rechtliche Informationen">
+      <a href="/de/impressum/">Impressum</a>
+      <a href="/de/datenschutz/">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
     
     <script type="module">
-      import { onThemeChange, setTheme } from "/css/fuge/theme.js";
+      import { onThemeChange, setTheme, theme } from "/js/theme.js";
       const root = document.documentElement;
 const themeToggles = [...document.querySelectorAll("[data-theme-toggle]")];
+const themeChoices = ["system", "light", "dark"];
 function syncThemeToggles() {
-  themeToggles.forEach((button) => button.setAttribute("aria-pressed", String(root.dataset.theme === "dark")));
+  const { choice } = theme();
+  themeToggles.forEach((button) => {
+    const label = `${button.dataset.label}: ${button.dataset[choice]}`;
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
+  });
 }
-themeToggles.forEach((button) => button.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark")));
+// Each click moves on to the next choice: system, light, dark.
+themeToggles.forEach((button) => button.addEventListener("click", () => {
+  setTheme(themeChoices[(themeChoices.indexOf(theme().choice) + 1) % themeChoices.length]);
+}));
 onThemeChange(syncThemeToggles);
 syncThemeToggles();
           </script>

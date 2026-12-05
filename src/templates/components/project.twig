@@ -1,0 +1,27 @@
+<section class="wrap section" id="{{ project.slug }}" aria-labelledby="{{ project.slug }}-title">
+  {% if project.screenshot and project.wallpaper %}
+  {% include 'project-text.twig' %}
+  {% include 'project-figure.twig' with {screenshot: project.screenshot, screenIndex: 0, lead: true, href: project.screenshot.full, opensDialog: true, showName: false, sizes: stageSizes, eager: project.featured} %}
+  {% include 'project-meta.twig' %}
+  {% elseif project.screenshot %}
+  <div class="project-split">
+    <div>
+      {% include 'project-text.twig' %}
+      {% include 'project-meta.twig' %}
+    </div>
+    {% include 'project-figure.twig' with {screenshot: project.screenshot, screenIndex: 0, lead: false, href: project.screenshot.full, opensDialog: true, showName: false, sizes: splitSizes, eager: false} %}
+  </div>
+  {% else %}
+  {% include 'project-text.twig' %}
+  {% include 'project-meta.twig' %}
+  {% endif %}
+  {% if project.screenshots|length > 1 %}
+  {# Three columns when the remaining screenshots fill whole rows of three. #}
+  {% set three = (project.screenshots|length - 1) % 3 == 0 %}
+  <div class="shots{% if three %} three{% endif %}">
+    {% for screenshot in project.screenshots %}{% if not loop.first %}
+    {% include 'project-figure.twig' with {screenshot: screenshot, screenIndex: loop.index0, lead: false, href: screenshot.full, opensDialog: true, showName: false, sizes: three ? shotSizesThree : shotSizes, eager: false} %}
+    {% endif %}{% endfor %}
+  </div>
+  {% endif %}
+</section>

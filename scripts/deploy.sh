@@ -19,7 +19,7 @@ cd "$(dirname "$0")/.."
 
 if ! ssh -o BatchMode=yes -o ConnectTimeout=10 "$HOST" true 2>/dev/null; then
     echo "No SSH connection to $HOST (agent: $SSH_AUTH_SOCK)." >&2
-    echo "Load the key: SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/ssh-agent.socket ssh-add ~/.ssh/ed25519-ithaka-host" >&2
+    echo "Load the key: SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/ssh-agent.socket ssh-add ~/.ssh/ed25519-hafen-host" >&2
     echo "If SSH_AUTH_SOCK points to another agent, run: SSH_AUTH_SOCK=$XDG_RUNTIME_DIR/ssh-agent.socket npm run deploy" >&2
     exit 1
 fi
@@ -33,7 +33,7 @@ ssh "$HOST" "mkdir -p '$REMOTE_DIR'"
 # Caddy reads the files as its own user, so they must be world-readable.
 rsync -azR --chmod=D755,F644 --no-owner --no-group \
     index.html 404.html work/ photos/ imprint/ privacy/ de/ \
-    css/ img/ robots.txt sitemap.xml llms.txt \
+    css/ js/ img/ robots.txt sitemap.xml llms.txt \
     "$HOST:$REMOTE_DIR/"
 
 echo "==> Done"

@@ -1,0 +1,9 @@
+<dl class="meta">
+  {% if project.year %}<div><dt>{{ t('work.colYear') }}</dt><dd class="num">{{ project.year }}</dd></div>{% endif %}
+  <div><dt>{{ t('work.colKind') }}</dt><dd>{{ project.kind }}</dd></div>
+  <div><dt>{{ t('stack.title') }}</dt><dd>{{ project.stack }}</dd></div>
+  <div><dt>{{ t('work.links') }}</dt><dd>
+    {% if project.website %}<a href="{{ project.website }}" target="_blank" rel="noopener noreferrer">{{ t('work.openWebsite') }}</a>{% endif %}
+    <a href="{{ project.href }}" target="_blank" rel="noopener noreferrer">{{ t(project.repo ? 'work.openOn' : 'work.openWebsite') }}</a>
+  </dd></div>
+</dl>

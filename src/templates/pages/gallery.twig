@@ -9,28 +9,35 @@
 {% endblock %}
 
 {% block content %}
-<!-- ==================== PHOTOS ==================== -->
-<main class="photos-main" id="photos">
-  <a class="gallery-back btn" href="{{ backPath }}">{% include '../icons/arrow-left.twig' %}{{ t('photos.back') }}</a>
-  <h1>{{ heading }}</h1>
-  <div class="photos-toolbar">
-  <p class="photos-description">{{ description }}</p>
-  <div class="segments view-switch" role="group" aria-label="{{ t('photos.view') }}" hidden>
-    <button type="button" data-gallery-view="sequence" aria-pressed="false" aria-label="{{ t('photos.view.sequence') }}">{% include '../icons/rows-2.twig' %}</button>
-    <button type="button" data-gallery-view="grid" aria-pressed="true" aria-label="{{ t('photos.view.grid') }}">{% include '../icons/layout-grid.twig' %}</button>
+<main id="photos">
+  <!-- ==================== INTRO ==================== -->
+  <section class="wrap intro gallery-intro">
+    <a class="back" href="{{ backPath }}">{% include '../icons/arrow-left.twig' %}{{ t('photos.back') }}</a>
+    <h1 class="statement">{{ heading }}</h1>
+    <div class="gallery-bar">
+      <p>{{ text }} <span class="count num">{% if galleryYear %}{{ galleryYear }} · {% endif %}{{ countLabel }}</span></p>
+      <div class="view-switch" role="group" aria-label="{{ t('photos.view') }}" hidden>
+        <button class="icon-btn" type="button" data-gallery-view="sequence" aria-pressed="false" aria-label="{{ t('photos.view.sequence') }}">{% include '../icons/rows-2.twig' %}</button>
+        <button class="icon-btn" type="button" data-gallery-view="grid" aria-pressed="true" aria-label="{{ t('photos.view.grid') }}">{% include '../icons/layout-grid.twig' %}</button>
+      </div>
+    </div>
+  </section>
+  <!-- ==================== PHOTOS ==================== -->
+  <div class="wrap">
+    <div class="photo-sequence">
+      {% for image in images %}
+      <figure>
+        <a class="photo-open" href="{{ image.fullImageUrl }}" aria-label="{{ t('photos.lightbox.open') ~ ': ' ~ image.picture.alt }}">
+          {% include '../components/picture.twig' with {picture: image.picture} %}
+        </a>
+        {% if image.captionKey is defined and image.captionKey %}<figcaption>{{ t(image.captionKey) }}</figcaption>{% endif %}
+      </figure>
+      {% endfor %}
+    </div>
   </div>
+  <div class="wrap gallery-end">
+    <a class="back" href="{{ backPath }}">{% include '../icons/arrow-left.twig' %}{{ t('photos.back') }}</a>
   </div>
-  <div class="photo-sequence">
-    {% for image in images %}
-    <figure>
-      <a class="photo-open" href="{{ image.fullImageUrl }}" aria-label="{{ t('photos.lightbox.open') ~ ': ' ~ image.picture.alt }}">
-        {% include '../components/picture.twig' with {picture: image.picture} %}
-      </a>
-      {% if image.captionKey is defined and image.captionKey %}<figcaption>{{ t(image.captionKey) }}</figcaption>{% endif %}
-    </figure>
-    {% endfor %}
-  </div>
-  <a class="gallery-back btn" href="{{ backPath }}">{% include '../icons/arrow-left.twig' %}{{ t('photos.back') }}</a>
 </main>
 {% endblock %}
 

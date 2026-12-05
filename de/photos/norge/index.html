@@ -12,7 +12,15 @@
     <meta property="og:title" content="Norge — Niklas Braun" />
     <meta property="og:description" content="2022 - Zwischen Fjorden, Wäldern und langen Sommerabenden." />
     <meta property="og:url" content="https://nibraun.de/de/photos/norge/" />
-                <link rel="canonical" href="https://nibraun.de/de/photos/norge/" />
+            <meta property="og:image" content="https://nibraun.de/img/photos/ebdda74a6e14dc92f21c-1200.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="800" />
+    <meta property="og:image:alt" content="Hohe Kiefern an einem grasbewachsenen Hang mit Blick durch die Stämme auf Wasser und Berge." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Norge — Niklas Braun" />
+    <meta name="twitter:description" content="2022 - Zwischen Fjorden, Wäldern und langen Sommerabenden." />
+    <meta name="twitter:image" content="https://nibraun.de/img/photos/ebdda74a6e14dc92f21c-1200.jpg" />
+            <link rel="canonical" href="https://nibraun.de/de/photos/norge/" />
     <link rel="alternate" hreflang="en" href="https://nibraun.de/photos/norge/" />
     <link rel="alternate" hreflang="de" href="https://nibraun.de/de/photos/norge/" />
     <link rel="alternate" hreflang="x-default" href="https://nibraun.de/photos/norge/" />
@@ -20,26 +28,21 @@
     <link rel="icon" href="/img/favicon.svg" type="image/svg+xml" />
     
     <meta name="color-scheme" content="light dark">
-<meta name="theme-color" content="#f2f3f7">
+<meta name="theme-color" content="#f5f5f4">
 <script>
 	(() => {
-		let theme = null;
-		let contrast = null;
+		let choice = null;
 		try {
-			theme = localStorage.getItem('fuge-theme');
-			contrast = localStorage.getItem('fuge-contrast');
+			choice = localStorage.getItem('theme');
 		} catch {}
-		if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-		document.documentElement.dataset.theme = theme;
-		if (contrast === 'high') document.documentElement.dataset.contrast = 'high';
-		document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0d0e11' : '#f2f3f7';
+		if (choice !== 'light' && choice !== 'dark') choice = 'system';
+		const dark = choice === 'dark' || (choice === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+		document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+		document.documentElement.dataset.themeChoice = choice;
+		document.querySelector('meta[name="theme-color"]').content = dark ? '#10120f' : '#f5f5f4';
 	})();
 </script>
-    <link rel="preload" href="/css/fuge/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/fuge/fonts.css" />
-    <link rel="stylesheet" href="/css/fuge/tokens.css" />
-    <link rel="stylesheet" href="/css/fuge/base.css" />
-    <link rel="stylesheet" href="/css/fuge/app.css" />
+    <link rel="preload" href="/css/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/css/site.css" />
         <script type="application/ld+json">{"@context":"https://schema.org","@type":"ImageGallery","@id":"https://nibraun.de/de/photos/norge/#gallery","url":"https://nibraun.de/de/photos/norge/","name":"Norge","description":"2022 - Zwischen Fjorden, Wäldern und langen Sommerabenden.","inLanguage":"de","dateCreated":"2022","author":{"@type":"Person","name":"Niklas Braun","url":"https://nibraun.de/"},"image":[{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/ebdda74a6e14dc92f21c-2560.jpg","width":6000,"height":4000,"name":"Hohe Kiefern an einem grasbewachsenen Hang mit Blick durch die Stämme auf Wasser und Berge."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/ebcc8aa69c817308322e-2560.jpg","width":6000,"height":4000,"name":"Zwei Personen blicken vom Heck einer Fähre über die Kielwasserspur auf eine ferne Küste unter weißen Wolken."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/86850227196d129e97fe-2560.jpg","width":6000,"height":4000,"name":"Blick entlang der gelb-weißen Bordwand einer Fähre auf schäumendes türkisfarbenes Wasser."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/57ddbf94e6f7be5be57a-2560.jpg","width":5922,"height":3948,"name":"Ein Ruderboot liegt an einem Holzsteg am stillen See, umgeben von Schilf und bewaldeten Ufern im Abendlicht."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/a312577df418b237ffbe-2560.jpg","width":6000,"height":4000,"name":"Grüne Weiden mit verstreuten Felsen und Bäumen vor einer weiten Berglandschaft unter grauen Wolken."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/236946fc4b7419b557a1-2560.jpg","width":5770,"height":3847,"name":"Kleine menschliche Silhouetten auf einer steilen Felsplattform, die im dichten Nebel verschwindet."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/faaefff6d853efb7b974-2560.jpg","width":4000,"height":6000,"name":"Abendsonne beleuchtet einen grünen Berghang über einer schattigen Wiese mit Holzzaun."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/7055fee281a34cdd16e3-2560.jpg","width":6000,"height":4000,"name":"Tief stehende Sonne hinter einer geschichteten Felswand mit Lichtreflexen über der felsigen Landschaft."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/c7d13acec0c81be0ee6b-2560.jpg","width":5815,"height":3877,"name":"Ein rotes Zelt auf einer Wiese am Wasser, mit Kiefern, Picknickbänken und hohen Felswänden im Sonnenlicht."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/2ee9b52adba52cf73a7e-2560.jpg","width":4000,"height":6000,"name":"Wasser fließt zwischen glatten Felsen unter einer steilen Felswand und einem wolkigen Abendhimmel."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/6e9bd99c983c6b6c8409-2560.jpg","width":6000,"height":4000,"name":"Rosa und orange leuchtende Wolken über dunklen, zerklüfteten Felswänden bei Sonnenuntergang."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/031100169ebb3dd98839-2560.jpg","width":4000,"height":6000,"name":"Eine gerade Straße mit gelber Mittellinie führt zwischen grünen Berghängen unter einem blauen Himmel mit weißen Wolken hindurch."}]}</script>    <script>
   // Apply the stored gallery view before first paint to avoid a layout jump.
@@ -48,175 +51,192 @@
 </script>
   </head>
   <body>
-    <a class="skip-link" href="#photos">Zu den Fotos</a>
+    <a class="skip" href="#photos">Zu den Fotos</a>
     <!-- ==================== HEADER ==================== -->
     <header class="site-header">
-  <div class="site-header-inner">
-  <nav class="segments full-phone site-nav" aria-label="Hauptmenü">
-    <a href="/de/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
-Home</a>
-    <a href="/de/work/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 16 4-4-4-4"/><path d="m6 8-4 4 4 4"/><path d="m14.5 4-5 16"/></svg>
-Arbeit</a>
-    <a href="/de/photos/" aria-current="location"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
-Fotos</a>
-  </nav>
-  <div class="header-controls">
-    <nav class="segments language-switch" aria-label="Sprache wählen">
-    <a href="/photos/norge/" hreflang="en" lang="en" aria-label="English">EN</a>
-  <span aria-current="true">DE</span>
-  </nav>
-<button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dunkles Farbschema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
-</button>
-  </div>
+  <div class="wrap">
+    <a class="site-name" href="/de/">Niklas Braun</a>
+    <nav class="site-nav" aria-label="Hauptmenü">
+      <ul>
+        <li><a href="/de/">Home</a></li>
+        <li><a href="/de/work/">Arbeit</a></li>
+        <li><a href="/de/photos/" aria-current="location">Fotos</a></li>
+      </ul>
+    </nav>
+    <div class="site-controls">
+      <nav class="language-switch" aria-label="Sprache wählen">
+                <a href="/photos/norge/" hreflang="en" lang="en" aria-label="English">EN</a>
+        <span aria-current="true">DE</span>
+              </nav>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle data-label="Farbschema" data-system="System" data-light="Hell" data-dark="Dunkel" aria-label="Farbschema"><span class="icon-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+</span><span class="icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+</span><span class="icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+</span></button>
+    </div>
   </div>
 </header>
-    <div class="wrap page photos-page">
-      <!-- ==================== PHOTOS ==================== -->
-<main class="photos-main" id="photos">
-  <a class="gallery-back btn" href="/de/photos/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+    <main id="photos">
+  <!-- ==================== INTRO ==================== -->
+  <section class="wrap intro gallery-intro">
+    <a class="back" href="/de/photos/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
 Zurück</a>
-  <h1>Norge</h1>
-  <div class="photos-toolbar">
-  <p class="photos-description">2022 - Zwischen Fjorden, Wäldern und langen Sommerabenden.</p>
-  <div class="segments view-switch" role="group" aria-label="Ansicht wählen" hidden>
-    <button type="button" data-gallery-view="sequence" aria-pressed="false" aria-label="Einzeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 12h18"/></svg>
+    <h1 class="statement">Norge</h1>
+    <div class="gallery-bar">
+      <p>Zwischen Fjorden, Wäldern und langen Sommerabenden. <span class="count num">2022 · 12 Fotos</span></p>
+      <div class="view-switch" role="group" aria-label="Ansicht wählen" hidden>
+        <button class="icon-btn" type="button" data-gallery-view="sequence" aria-pressed="false" aria-label="Einzeln"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M3 12h18"/></svg>
 </button>
-    <button type="button" data-gallery-view="grid" aria-pressed="true" aria-label="Raster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+        <button class="icon-btn" type="button" data-gallery-view="grid" aria-pressed="true" aria-label="Raster"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
 </button>
-  </div>
-  </div>
-  <div class="photo-sequence">
-        <figure>
-      <a class="photo-open" href="/img/photos/ebdda74a6e14dc92f21c-2560.jpg" aria-label="Bild vergrößern: Hohe Kiefern an einem grasbewachsenen Hang mit Blick durch die Stämme auf Wasser und Berge.">
-        <picture>
-  <source type="image/avif" srcset="/img/photos/ebdda74a6e14dc92f21c-480.avif 480w, /img/photos/ebdda74a6e14dc92f21c-800.avif 800w, /img/photos/ebdda74a6e14dc92f21c-1200.avif 1200w, /img/photos/ebdda74a6e14dc92f21c-1800.avif 1800w, /img/photos/ebdda74a6e14dc92f21c-2560.avif 2560w" sizes="(min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <source type="image/webp" srcset="/img/photos/ebdda74a6e14dc92f21c-480.webp 480w, /img/photos/ebdda74a6e14dc92f21c-800.webp 800w, /img/photos/ebdda74a6e14dc92f21c-1200.webp 1200w, /img/photos/ebdda74a6e14dc92f21c-1800.webp 1800w, /img/photos/ebdda74a6e14dc92f21c-2560.webp 2560w" sizes="(min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <img src="/img/photos/ebdda74a6e14dc92f21c-1200.jpg" srcset="/img/photos/ebdda74a6e14dc92f21c-480.jpg 480w, /img/photos/ebdda74a6e14dc92f21c-800.jpg 800w, /img/photos/ebdda74a6e14dc92f21c-1200.jpg 1200w, /img/photos/ebdda74a6e14dc92f21c-1800.jpg 1800w, /img/photos/ebdda74a6e14dc92f21c-2560.jpg 2560w" sizes="(min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" width="6000" height="4000" alt="Hohe Kiefern an einem grasbewachsenen Hang mit Blick durch die Stämme auf Wasser und Berge." loading="eager" fetchpriority="high" decoding="async" />
-</picture>
-      </a>
-          </figure>
-        <figure>
-      <a class="photo-open" href="/img/photos/ebcc8aa69c817308322e-2560.jpg" aria-label="Bild vergrößern: Zwei Personen blicken vom Heck einer Fähre über die Kielwasserspur auf eine ferne Küste unter weißen Wolken.">
-        <picture>
-  <source type="image/avif" srcset="/img/photos/ebcc8aa69c817308322e-480.avif 480w, /img/photos/ebcc8aa69c817308322e-800.avif 800w, /img/photos/ebcc8aa69c817308322e-1200.avif 1200w, /img/photos/ebcc8aa69c817308322e-1800.avif 1800w, /img/photos/ebcc8aa69c817308322e-2560.avif 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <source type="image/webp" srcset="/img/photos/ebcc8aa69c817308322e-480.webp 480w, /img/photos/ebcc8aa69c817308322e-800.webp 800w, /img/photos/ebcc8aa69c817308322e-1200.webp 1200w, /img/photos/ebcc8aa69c817308322e-1800.webp 1800w, /img/photos/ebcc8aa69c817308322e-2560.webp 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <img src="/img/photos/ebcc8aa69c817308322e-1200.jpg" srcset="/img/photos/ebcc8aa69c817308322e-480.jpg 480w, /img/photos/ebcc8aa69c817308322e-800.jpg 800w, /img/photos/ebcc8aa69c817308322e-1200.jpg 1200w, /img/photos/ebcc8aa69c817308322e-1800.jpg 1800w, /img/photos/ebcc8aa69c817308322e-2560.jpg 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" width="6000" height="4000" alt="Zwei Personen blicken vom Heck einer Fähre über die Kielwasserspur auf eine ferne Küste unter weißen Wolken." loading="lazy" decoding="async" />
-</picture>
-      </a>
-          </figure>
-        <figure>
-      <a class="photo-open" href="/img/photos/86850227196d129e97fe-2560.jpg" aria-label="Bild vergrößern: Blick entlang der gelb-weißen Bordwand einer Fähre auf schäumendes türkisfarbenes Wasser.">
-        <picture>
-  <source type="image/avif" srcset="/img/photos/86850227196d129e97fe-480.avif 480w, /img/photos/86850227196d129e97fe-800.avif 800w, /img/photos/86850227196d129e97fe-1200.avif 1200w, /img/photos/86850227196d129e97fe-1800.avif 1800w, /img/photos/86850227196d129e97fe-2560.avif 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <source type="image/webp" srcset="/img/photos/86850227196d129e97fe-480.webp 480w, /img/photos/86850227196d129e97fe-800.webp 800w, /img/photos/86850227196d129e97fe-1200.webp 1200w, /img/photos/86850227196d129e97fe-1800.webp 1800w, /img/photos/86850227196d129e97fe-2560.webp 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <img src="/img/photos/86850227196d129e97fe-1200.jpg" srcset="/img/photos/86850227196d129e97fe-480.jpg 480w, /img/photos/86850227196d129e97fe-800.jpg 800w, /img/photos/86850227196d129e97fe-1200.jpg 1200w, /img/photos/86850227196d129e97fe-1800.jpg 1800w, /img/photos/86850227196d129e97fe-2560.jpg 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" width="6000" height="4000" alt="Blick entlang der gelb-weißen Bordwand einer Fähre auf schäumendes türkisfarbenes Wasser." loading="lazy" decoding="async" />
-</picture>
-      </a>
-          </figure>
-        <figure>
-      <a class="photo-open" href="/img/photos/57ddbf94e6f7be5be57a-2560.jpg" aria-label="Bild vergrößern: Ein Ruderboot liegt an einem Holzsteg am stillen See, umgeben von Schilf und bewaldeten Ufern im Abendlicht.">
-        <picture>
-  <source type="image/avif" srcset="/img/photos/57ddbf94e6f7be5be57a-480.avif 480w, /img/photos/57ddbf94e6f7be5be57a-800.avif 800w, /img/photos/57ddbf94e6f7be5be57a-1200.avif 1200w, /img/photos/57ddbf94e6f7be5be57a-1800.avif 1800w, /img/photos/57ddbf94e6f7be5be57a-2560.avif 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <source type="image/webp" srcset="/img/photos/57ddbf94e6f7be5be57a-480.webp 480w, /img/photos/57ddbf94e6f7be5be57a-800.webp 800w, /img/photos/57ddbf94e6f7be5be57a-1200.webp 1200w, /img/photos/57ddbf94e6f7be5be57a-1800.webp 1800w, /img/photos/57ddbf94e6f7be5be57a-2560.webp 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <img src="/img/photos/57ddbf94e6f7be5be57a-1200.jpg" srcset="/img/photos/57ddbf94e6f7be5be57a-480.jpg 480w, /img/photos/57ddbf94e6f7be5be57a-800.jpg 800w, /img/photos/57ddbf94e6f7be5be57a-1200.jpg 1200w, /img/photos/57ddbf94e6f7be5be57a-1800.jpg 1800w, /img/photos/57ddbf94e6f7be5be57a-2560.jpg 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" width="5922" height="3948" alt="Ein Ruderboot liegt an einem Holzsteg am stillen See, umgeben von Schilf und bewaldeten Ufern im Abendlicht." loading="lazy" decoding="async" />
-</picture>
-      </a>
-          </figure>
-        <figure>
-      <a class="photo-open" href="/img/photos/a312577df418b237ffbe-2560.jpg" aria-label="Bild vergrößern: Grüne Weiden mit verstreuten Felsen und Bäumen vor einer weiten Berglandschaft unter grauen Wolken.">
-        <picture>
-  <source type="image/avif" srcset="/img/photos/a312577df418b237ffbe-480.avif 480w, /img/photos/a312577df418b237ffbe-800.avif 800w, /img/photos/a312577df418b237ffbe-1200.avif 1200w, /img/photos/a312577df418b237ffbe-1800.avif 1800w, /img/photos/a312577df418b237ffbe-2560.avif 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <source type="image/webp" srcset="/img/photos/a312577df418b237ffbe-480.webp 480w, /img/photos/a312577df418b237ffbe-800.webp 800w, /img/photos/a312577df418b237ffbe-1200.webp 1200w, /img/photos/a312577df418b237ffbe-1800.webp 1800w, /img/photos/a312577df418b237ffbe-2560.webp 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <img src="/img/photos/a312577df418b237ffbe-1200.jpg" srcset="/img/photos/a312577df418b237ffbe-480.jpg 480w, /img/photos/a312577df418b237ffbe-800.jpg 800w, /img/photos/a312577df418b237ffbe-1200.jpg 1200w, /img/photos/a312577df418b237ffbe-1800.jpg 1800w, /img/photos/a312577df418b237ffbe-2560.jpg 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" width="6000" height="4000" alt="Grüne Weiden mit verstreuten Felsen und Bäumen vor einer weiten Berglandschaft unter grauen Wolken." loading="lazy" decoding="async" />
-</picture>
-      </a>
-          </figure>
-        <figure>
-      <a class="photo-open" href="/img/photos/236946fc4b7419b557a1-2560.jpg" aria-label="Bild vergrößern: Kleine menschliche Silhouetten auf einer steilen Felsplattform, die im dichten Nebel verschwindet.">
-        <picture>
-  <source type="image/avif" srcset="/img/photos/236946fc4b7419b557a1-480.avif 480w, /img/photos/236946fc4b7419b557a1-800.avif 800w, /img/photos/236946fc4b7419b557a1-1200.avif 1200w, /img/photos/236946fc4b7419b557a1-1800.avif 1800w, /img/photos/236946fc4b7419b557a1-2560.avif 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <source type="image/webp" srcset="/img/photos/236946fc4b7419b557a1-480.webp 480w, /img/photos/236946fc4b7419b557a1-800.webp 800w, /img/photos/236946fc4b7419b557a1-1200.webp 1200w, /img/photos/236946fc4b7419b557a1-1800.webp 1800w, /img/photos/236946fc4b7419b557a1-2560.webp 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <img src="/img/photos/236946fc4b7419b557a1-1200.jpg" srcset="/img/photos/236946fc4b7419b557a1-480.jpg 480w, /img/photos/236946fc4b7419b557a1-800.jpg 800w, /img/photos/236946fc4b7419b557a1-1200.jpg 1200w, /img/photos/236946fc4b7419b557a1-1800.jpg 1800w, /img/photos/236946fc4b7419b557a1-2560.jpg 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" width="5770" height="3847" alt="Kleine menschliche Silhouetten auf einer steilen Felsplattform, die im dichten Nebel verschwindet." loading="lazy" decoding="async" />
-</picture>
-      </a>
-          </figure>
-        <figure>
-      <a class="photo-open" href="/img/photos/faaefff6d853efb7b974-2560.jpg" aria-label="Bild vergrößern: Abendsonne beleuchtet einen grünen Berghang über einer schattigen Wiese mit Holzzaun.">
-        <picture>
-  <source type="image/avif" srcset="/img/photos/faaefff6d853efb7b974-480.avif 480w, /img/photos/faaefff6d853efb7b974-800.avif 800w, /img/photos/faaefff6d853efb7b974-1200.avif 1200w, /img/photos/faaefff6d853efb7b974-1800.avif 1800w, /img/photos/faaefff6d853efb7b974-2560.avif 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <source type="image/webp" srcset="/img/photos/faaefff6d853efb7b974-480.webp 480w, /img/photos/faaefff6d853efb7b974-800.webp 800w, /img/photos/faaefff6d853efb7b974-1200.webp 1200w, /img/photos/faaefff6d853efb7b974-1800.webp 1800w, /img/photos/faaefff6d853efb7b974-2560.webp 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <img src="/img/photos/faaefff6d853efb7b974-1200.jpg" srcset="/img/photos/faaefff6d853efb7b974-480.jpg 480w, /img/photos/faaefff6d853efb7b974-800.jpg 800w, /img/photos/faaefff6d853efb7b974-1200.jpg 1200w, /img/photos/faaefff6d853efb7b974-1800.jpg 1800w, /img/photos/faaefff6d853efb7b974-2560.jpg 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" width="4000" height="6000" alt="Abendsonne beleuchtet einen grünen Berghang über einer schattigen Wiese mit Holzzaun." loading="lazy" decoding="async" />
-</picture>
-      </a>
-          </figure>
-        <figure>
-      <a class="photo-open" href="/img/photos/7055fee281a34cdd16e3-2560.jpg" aria-label="Bild vergrößern: Tief stehende Sonne hinter einer geschichteten Felswand mit Lichtreflexen über der felsigen Landschaft.">
-        <picture>
-  <source type="image/avif" srcset="/img/photos/7055fee281a34cdd16e3-480.avif 480w, /img/photos/7055fee281a34cdd16e3-800.avif 800w, /img/photos/7055fee281a34cdd16e3-1200.avif 1200w, /img/photos/7055fee281a34cdd16e3-1800.avif 1800w, /img/photos/7055fee281a34cdd16e3-2560.avif 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <source type="image/webp" srcset="/img/photos/7055fee281a34cdd16e3-480.webp 480w, /img/photos/7055fee281a34cdd16e3-800.webp 800w, /img/photos/7055fee281a34cdd16e3-1200.webp 1200w, /img/photos/7055fee281a34cdd16e3-1800.webp 1800w, /img/photos/7055fee281a34cdd16e3-2560.webp 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <img src="/img/photos/7055fee281a34cdd16e3-1200.jpg" srcset="/img/photos/7055fee281a34cdd16e3-480.jpg 480w, /img/photos/7055fee281a34cdd16e3-800.jpg 800w, /img/photos/7055fee281a34cdd16e3-1200.jpg 1200w, /img/photos/7055fee281a34cdd16e3-1800.jpg 1800w, /img/photos/7055fee281a34cdd16e3-2560.jpg 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" width="6000" height="4000" alt="Tief stehende Sonne hinter einer geschichteten Felswand mit Lichtreflexen über der felsigen Landschaft." loading="lazy" decoding="async" />
-</picture>
-      </a>
-          </figure>
-        <figure>
-      <a class="photo-open" href="/img/photos/c7d13acec0c81be0ee6b-2560.jpg" aria-label="Bild vergrößern: Ein rotes Zelt auf einer Wiese am Wasser, mit Kiefern, Picknickbänken und hohen Felswänden im Sonnenlicht.">
-        <picture>
-  <source type="image/avif" srcset="/img/photos/c7d13acec0c81be0ee6b-480.avif 480w, /img/photos/c7d13acec0c81be0ee6b-800.avif 800w, /img/photos/c7d13acec0c81be0ee6b-1200.avif 1200w, /img/photos/c7d13acec0c81be0ee6b-1800.avif 1800w, /img/photos/c7d13acec0c81be0ee6b-2560.avif 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <source type="image/webp" srcset="/img/photos/c7d13acec0c81be0ee6b-480.webp 480w, /img/photos/c7d13acec0c81be0ee6b-800.webp 800w, /img/photos/c7d13acec0c81be0ee6b-1200.webp 1200w, /img/photos/c7d13acec0c81be0ee6b-1800.webp 1800w, /img/photos/c7d13acec0c81be0ee6b-2560.webp 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <img src="/img/photos/c7d13acec0c81be0ee6b-1200.jpg" srcset="/img/photos/c7d13acec0c81be0ee6b-480.jpg 480w, /img/photos/c7d13acec0c81be0ee6b-800.jpg 800w, /img/photos/c7d13acec0c81be0ee6b-1200.jpg 1200w, /img/photos/c7d13acec0c81be0ee6b-1800.jpg 1800w, /img/photos/c7d13acec0c81be0ee6b-2560.jpg 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" width="5815" height="3877" alt="Ein rotes Zelt auf einer Wiese am Wasser, mit Kiefern, Picknickbänken und hohen Felswänden im Sonnenlicht." loading="lazy" decoding="async" />
-</picture>
-      </a>
-          </figure>
-        <figure>
-      <a class="photo-open" href="/img/photos/2ee9b52adba52cf73a7e-2560.jpg" aria-label="Bild vergrößern: Wasser fließt zwischen glatten Felsen unter einer steilen Felswand und einem wolkigen Abendhimmel.">
-        <picture>
-  <source type="image/avif" srcset="/img/photos/2ee9b52adba52cf73a7e-480.avif 480w, /img/photos/2ee9b52adba52cf73a7e-800.avif 800w, /img/photos/2ee9b52adba52cf73a7e-1200.avif 1200w, /img/photos/2ee9b52adba52cf73a7e-1800.avif 1800w, /img/photos/2ee9b52adba52cf73a7e-2560.avif 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <source type="image/webp" srcset="/img/photos/2ee9b52adba52cf73a7e-480.webp 480w, /img/photos/2ee9b52adba52cf73a7e-800.webp 800w, /img/photos/2ee9b52adba52cf73a7e-1200.webp 1200w, /img/photos/2ee9b52adba52cf73a7e-1800.webp 1800w, /img/photos/2ee9b52adba52cf73a7e-2560.webp 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <img src="/img/photos/2ee9b52adba52cf73a7e-1200.jpg" srcset="/img/photos/2ee9b52adba52cf73a7e-480.jpg 480w, /img/photos/2ee9b52adba52cf73a7e-800.jpg 800w, /img/photos/2ee9b52adba52cf73a7e-1200.jpg 1200w, /img/photos/2ee9b52adba52cf73a7e-1800.jpg 1800w, /img/photos/2ee9b52adba52cf73a7e-2560.jpg 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" width="4000" height="6000" alt="Wasser fließt zwischen glatten Felsen unter einer steilen Felswand und einem wolkigen Abendhimmel." loading="lazy" decoding="async" />
-</picture>
-      </a>
-          </figure>
-        <figure>
-      <a class="photo-open" href="/img/photos/6e9bd99c983c6b6c8409-2560.jpg" aria-label="Bild vergrößern: Rosa und orange leuchtende Wolken über dunklen, zerklüfteten Felswänden bei Sonnenuntergang.">
-        <picture>
-  <source type="image/avif" srcset="/img/photos/6e9bd99c983c6b6c8409-480.avif 480w, /img/photos/6e9bd99c983c6b6c8409-800.avif 800w, /img/photos/6e9bd99c983c6b6c8409-1200.avif 1200w, /img/photos/6e9bd99c983c6b6c8409-1800.avif 1800w, /img/photos/6e9bd99c983c6b6c8409-2560.avif 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <source type="image/webp" srcset="/img/photos/6e9bd99c983c6b6c8409-480.webp 480w, /img/photos/6e9bd99c983c6b6c8409-800.webp 800w, /img/photos/6e9bd99c983c6b6c8409-1200.webp 1200w, /img/photos/6e9bd99c983c6b6c8409-1800.webp 1800w, /img/photos/6e9bd99c983c6b6c8409-2560.webp 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <img src="/img/photos/6e9bd99c983c6b6c8409-1200.jpg" srcset="/img/photos/6e9bd99c983c6b6c8409-480.jpg 480w, /img/photos/6e9bd99c983c6b6c8409-800.jpg 800w, /img/photos/6e9bd99c983c6b6c8409-1200.jpg 1200w, /img/photos/6e9bd99c983c6b6c8409-1800.jpg 1800w, /img/photos/6e9bd99c983c6b6c8409-2560.jpg 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" width="6000" height="4000" alt="Rosa und orange leuchtende Wolken über dunklen, zerklüfteten Felswänden bei Sonnenuntergang." loading="lazy" decoding="async" />
-</picture>
-      </a>
-          </figure>
-        <figure>
-      <a class="photo-open" href="/img/photos/031100169ebb3dd98839-2560.jpg" aria-label="Bild vergrößern: Eine gerade Straße mit gelber Mittellinie führt zwischen grünen Berghängen unter einem blauen Himmel mit weißen Wolken hindurch.">
-        <picture>
-  <source type="image/avif" srcset="/img/photos/031100169ebb3dd98839-480.avif 480w, /img/photos/031100169ebb3dd98839-800.avif 800w, /img/photos/031100169ebb3dd98839-1200.avif 1200w, /img/photos/031100169ebb3dd98839-1800.avif 1800w, /img/photos/031100169ebb3dd98839-2560.avif 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <source type="image/webp" srcset="/img/photos/031100169ebb3dd98839-480.webp 480w, /img/photos/031100169ebb3dd98839-800.webp 800w, /img/photos/031100169ebb3dd98839-1200.webp 1200w, /img/photos/031100169ebb3dd98839-1800.webp 1800w, /img/photos/031100169ebb3dd98839-2560.webp 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" />
-  <img src="/img/photos/031100169ebb3dd98839-1200.jpg" srcset="/img/photos/031100169ebb3dd98839-480.jpg 480w, /img/photos/031100169ebb3dd98839-800.jpg 800w, /img/photos/031100169ebb3dd98839-1200.jpg 1200w, /img/photos/031100169ebb3dd98839-1800.jpg 1800w, /img/photos/031100169ebb3dd98839-2560.jpg 2560w" sizes="auto, (min-width: 1280px) 1232px, (min-width: 721px) calc(100vw - 48px), 100vw" width="4000" height="6000" alt="Eine gerade Straße mit gelber Mittellinie führt zwischen grünen Berghängen unter einem blauen Himmel mit weißen Wolken hindurch." loading="lazy" decoding="async" />
-</picture>
-      </a>
-          </figure>
       </div>
-  <a class="gallery-back btn" href="/de/photos/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
-Zurück</a>
-</main>
-      <!-- ==================== FOOTER ==================== -->
-      <footer class="site-footer">
-  <span>© 2026 Niklas Braun</span>
-  <nav class="footer-legal" aria-label="Rechtliche Informationen">
-    <a href="/de/impressum/">Impressum</a>
-    <a href="/de/datenschutz/">Datenschutz</a>
-  </nav>
-  </footer>
     </div>
+  </section>
+  <!-- ==================== PHOTOS ==================== -->
+  <div class="wrap">
+    <div class="photo-sequence">
+            <figure>
+        <a class="photo-open" href="/img/photos/ebdda74a6e14dc92f21c-2560.jpg" aria-label="Bild vergrößern: Hohe Kiefern an einem grasbewachsenen Hang mit Blick durch die Stämme auf Wasser und Berge.">
+          <picture>
+  <source type="image/avif" srcset="/img/photos/ebdda74a6e14dc92f21c-480.avif 480w, /img/photos/ebdda74a6e14dc92f21c-800.avif 800w, /img/photos/ebdda74a6e14dc92f21c-1200.avif 1200w, /img/photos/ebdda74a6e14dc92f21c-1800.avif 1800w, /img/photos/ebdda74a6e14dc92f21c-2560.avif 2560w" sizes="(min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <source type="image/webp" srcset="/img/photos/ebdda74a6e14dc92f21c-480.webp 480w, /img/photos/ebdda74a6e14dc92f21c-800.webp 800w, /img/photos/ebdda74a6e14dc92f21c-1200.webp 1200w, /img/photos/ebdda74a6e14dc92f21c-1800.webp 1800w, /img/photos/ebdda74a6e14dc92f21c-2560.webp 2560w" sizes="(min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <img src="/img/photos/ebdda74a6e14dc92f21c-1200.jpg" srcset="/img/photos/ebdda74a6e14dc92f21c-480.jpg 480w, /img/photos/ebdda74a6e14dc92f21c-800.jpg 800w, /img/photos/ebdda74a6e14dc92f21c-1200.jpg 1200w, /img/photos/ebdda74a6e14dc92f21c-1800.jpg 1800w, /img/photos/ebdda74a6e14dc92f21c-2560.jpg 2560w" sizes="(min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" width="6000" height="4000" alt="Hohe Kiefern an einem grasbewachsenen Hang mit Blick durch die Stämme auf Wasser und Berge." loading="eager" fetchpriority="high" decoding="async" />
+</picture>
+        </a>
+              </figure>
+            <figure>
+        <a class="photo-open" href="/img/photos/ebcc8aa69c817308322e-2560.jpg" aria-label="Bild vergrößern: Zwei Personen blicken vom Heck einer Fähre über die Kielwasserspur auf eine ferne Küste unter weißen Wolken.">
+          <picture>
+  <source type="image/avif" srcset="/img/photos/ebcc8aa69c817308322e-480.avif 480w, /img/photos/ebcc8aa69c817308322e-800.avif 800w, /img/photos/ebcc8aa69c817308322e-1200.avif 1200w, /img/photos/ebcc8aa69c817308322e-1800.avif 1800w, /img/photos/ebcc8aa69c817308322e-2560.avif 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <source type="image/webp" srcset="/img/photos/ebcc8aa69c817308322e-480.webp 480w, /img/photos/ebcc8aa69c817308322e-800.webp 800w, /img/photos/ebcc8aa69c817308322e-1200.webp 1200w, /img/photos/ebcc8aa69c817308322e-1800.webp 1800w, /img/photos/ebcc8aa69c817308322e-2560.webp 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <img src="/img/photos/ebcc8aa69c817308322e-1200.jpg" srcset="/img/photos/ebcc8aa69c817308322e-480.jpg 480w, /img/photos/ebcc8aa69c817308322e-800.jpg 800w, /img/photos/ebcc8aa69c817308322e-1200.jpg 1200w, /img/photos/ebcc8aa69c817308322e-1800.jpg 1800w, /img/photos/ebcc8aa69c817308322e-2560.jpg 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" width="6000" height="4000" alt="Zwei Personen blicken vom Heck einer Fähre über die Kielwasserspur auf eine ferne Küste unter weißen Wolken." loading="lazy" decoding="async" />
+</picture>
+        </a>
+              </figure>
+            <figure>
+        <a class="photo-open" href="/img/photos/86850227196d129e97fe-2560.jpg" aria-label="Bild vergrößern: Blick entlang der gelb-weißen Bordwand einer Fähre auf schäumendes türkisfarbenes Wasser.">
+          <picture>
+  <source type="image/avif" srcset="/img/photos/86850227196d129e97fe-480.avif 480w, /img/photos/86850227196d129e97fe-800.avif 800w, /img/photos/86850227196d129e97fe-1200.avif 1200w, /img/photos/86850227196d129e97fe-1800.avif 1800w, /img/photos/86850227196d129e97fe-2560.avif 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <source type="image/webp" srcset="/img/photos/86850227196d129e97fe-480.webp 480w, /img/photos/86850227196d129e97fe-800.webp 800w, /img/photos/86850227196d129e97fe-1200.webp 1200w, /img/photos/86850227196d129e97fe-1800.webp 1800w, /img/photos/86850227196d129e97fe-2560.webp 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <img src="/img/photos/86850227196d129e97fe-1200.jpg" srcset="/img/photos/86850227196d129e97fe-480.jpg 480w, /img/photos/86850227196d129e97fe-800.jpg 800w, /img/photos/86850227196d129e97fe-1200.jpg 1200w, /img/photos/86850227196d129e97fe-1800.jpg 1800w, /img/photos/86850227196d129e97fe-2560.jpg 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" width="6000" height="4000" alt="Blick entlang der gelb-weißen Bordwand einer Fähre auf schäumendes türkisfarbenes Wasser." loading="lazy" decoding="async" />
+</picture>
+        </a>
+              </figure>
+            <figure>
+        <a class="photo-open" href="/img/photos/57ddbf94e6f7be5be57a-2560.jpg" aria-label="Bild vergrößern: Ein Ruderboot liegt an einem Holzsteg am stillen See, umgeben von Schilf und bewaldeten Ufern im Abendlicht.">
+          <picture>
+  <source type="image/avif" srcset="/img/photos/57ddbf94e6f7be5be57a-480.avif 480w, /img/photos/57ddbf94e6f7be5be57a-800.avif 800w, /img/photos/57ddbf94e6f7be5be57a-1200.avif 1200w, /img/photos/57ddbf94e6f7be5be57a-1800.avif 1800w, /img/photos/57ddbf94e6f7be5be57a-2560.avif 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <source type="image/webp" srcset="/img/photos/57ddbf94e6f7be5be57a-480.webp 480w, /img/photos/57ddbf94e6f7be5be57a-800.webp 800w, /img/photos/57ddbf94e6f7be5be57a-1200.webp 1200w, /img/photos/57ddbf94e6f7be5be57a-1800.webp 1800w, /img/photos/57ddbf94e6f7be5be57a-2560.webp 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <img src="/img/photos/57ddbf94e6f7be5be57a-1200.jpg" srcset="/img/photos/57ddbf94e6f7be5be57a-480.jpg 480w, /img/photos/57ddbf94e6f7be5be57a-800.jpg 800w, /img/photos/57ddbf94e6f7be5be57a-1200.jpg 1200w, /img/photos/57ddbf94e6f7be5be57a-1800.jpg 1800w, /img/photos/57ddbf94e6f7be5be57a-2560.jpg 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" width="5922" height="3948" alt="Ein Ruderboot liegt an einem Holzsteg am stillen See, umgeben von Schilf und bewaldeten Ufern im Abendlicht." loading="lazy" decoding="async" />
+</picture>
+        </a>
+              </figure>
+            <figure>
+        <a class="photo-open" href="/img/photos/a312577df418b237ffbe-2560.jpg" aria-label="Bild vergrößern: Grüne Weiden mit verstreuten Felsen und Bäumen vor einer weiten Berglandschaft unter grauen Wolken.">
+          <picture>
+  <source type="image/avif" srcset="/img/photos/a312577df418b237ffbe-480.avif 480w, /img/photos/a312577df418b237ffbe-800.avif 800w, /img/photos/a312577df418b237ffbe-1200.avif 1200w, /img/photos/a312577df418b237ffbe-1800.avif 1800w, /img/photos/a312577df418b237ffbe-2560.avif 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <source type="image/webp" srcset="/img/photos/a312577df418b237ffbe-480.webp 480w, /img/photos/a312577df418b237ffbe-800.webp 800w, /img/photos/a312577df418b237ffbe-1200.webp 1200w, /img/photos/a312577df418b237ffbe-1800.webp 1800w, /img/photos/a312577df418b237ffbe-2560.webp 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <img src="/img/photos/a312577df418b237ffbe-1200.jpg" srcset="/img/photos/a312577df418b237ffbe-480.jpg 480w, /img/photos/a312577df418b237ffbe-800.jpg 800w, /img/photos/a312577df418b237ffbe-1200.jpg 1200w, /img/photos/a312577df418b237ffbe-1800.jpg 1800w, /img/photos/a312577df418b237ffbe-2560.jpg 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" width="6000" height="4000" alt="Grüne Weiden mit verstreuten Felsen und Bäumen vor einer weiten Berglandschaft unter grauen Wolken." loading="lazy" decoding="async" />
+</picture>
+        </a>
+              </figure>
+            <figure>
+        <a class="photo-open" href="/img/photos/236946fc4b7419b557a1-2560.jpg" aria-label="Bild vergrößern: Kleine menschliche Silhouetten auf einer steilen Felsplattform, die im dichten Nebel verschwindet.">
+          <picture>
+  <source type="image/avif" srcset="/img/photos/236946fc4b7419b557a1-480.avif 480w, /img/photos/236946fc4b7419b557a1-800.avif 800w, /img/photos/236946fc4b7419b557a1-1200.avif 1200w, /img/photos/236946fc4b7419b557a1-1800.avif 1800w, /img/photos/236946fc4b7419b557a1-2560.avif 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <source type="image/webp" srcset="/img/photos/236946fc4b7419b557a1-480.webp 480w, /img/photos/236946fc4b7419b557a1-800.webp 800w, /img/photos/236946fc4b7419b557a1-1200.webp 1200w, /img/photos/236946fc4b7419b557a1-1800.webp 1800w, /img/photos/236946fc4b7419b557a1-2560.webp 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <img src="/img/photos/236946fc4b7419b557a1-1200.jpg" srcset="/img/photos/236946fc4b7419b557a1-480.jpg 480w, /img/photos/236946fc4b7419b557a1-800.jpg 800w, /img/photos/236946fc4b7419b557a1-1200.jpg 1200w, /img/photos/236946fc4b7419b557a1-1800.jpg 1800w, /img/photos/236946fc4b7419b557a1-2560.jpg 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" width="5770" height="3847" alt="Kleine menschliche Silhouetten auf einer steilen Felsplattform, die im dichten Nebel verschwindet." loading="lazy" decoding="async" />
+</picture>
+        </a>
+              </figure>
+            <figure>
+        <a class="photo-open" href="/img/photos/faaefff6d853efb7b974-2560.jpg" aria-label="Bild vergrößern: Abendsonne beleuchtet einen grünen Berghang über einer schattigen Wiese mit Holzzaun.">
+          <picture>
+  <source type="image/avif" srcset="/img/photos/faaefff6d853efb7b974-480.avif 480w, /img/photos/faaefff6d853efb7b974-800.avif 800w, /img/photos/faaefff6d853efb7b974-1200.avif 1200w, /img/photos/faaefff6d853efb7b974-1800.avif 1800w, /img/photos/faaefff6d853efb7b974-2560.avif 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <source type="image/webp" srcset="/img/photos/faaefff6d853efb7b974-480.webp 480w, /img/photos/faaefff6d853efb7b974-800.webp 800w, /img/photos/faaefff6d853efb7b974-1200.webp 1200w, /img/photos/faaefff6d853efb7b974-1800.webp 1800w, /img/photos/faaefff6d853efb7b974-2560.webp 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <img src="/img/photos/faaefff6d853efb7b974-1200.jpg" srcset="/img/photos/faaefff6d853efb7b974-480.jpg 480w, /img/photos/faaefff6d853efb7b974-800.jpg 800w, /img/photos/faaefff6d853efb7b974-1200.jpg 1200w, /img/photos/faaefff6d853efb7b974-1800.jpg 1800w, /img/photos/faaefff6d853efb7b974-2560.jpg 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" width="4000" height="6000" alt="Abendsonne beleuchtet einen grünen Berghang über einer schattigen Wiese mit Holzzaun." loading="lazy" decoding="async" />
+</picture>
+        </a>
+              </figure>
+            <figure>
+        <a class="photo-open" href="/img/photos/7055fee281a34cdd16e3-2560.jpg" aria-label="Bild vergrößern: Tief stehende Sonne hinter einer geschichteten Felswand mit Lichtreflexen über der felsigen Landschaft.">
+          <picture>
+  <source type="image/avif" srcset="/img/photos/7055fee281a34cdd16e3-480.avif 480w, /img/photos/7055fee281a34cdd16e3-800.avif 800w, /img/photos/7055fee281a34cdd16e3-1200.avif 1200w, /img/photos/7055fee281a34cdd16e3-1800.avif 1800w, /img/photos/7055fee281a34cdd16e3-2560.avif 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <source type="image/webp" srcset="/img/photos/7055fee281a34cdd16e3-480.webp 480w, /img/photos/7055fee281a34cdd16e3-800.webp 800w, /img/photos/7055fee281a34cdd16e3-1200.webp 1200w, /img/photos/7055fee281a34cdd16e3-1800.webp 1800w, /img/photos/7055fee281a34cdd16e3-2560.webp 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <img src="/img/photos/7055fee281a34cdd16e3-1200.jpg" srcset="/img/photos/7055fee281a34cdd16e3-480.jpg 480w, /img/photos/7055fee281a34cdd16e3-800.jpg 800w, /img/photos/7055fee281a34cdd16e3-1200.jpg 1200w, /img/photos/7055fee281a34cdd16e3-1800.jpg 1800w, /img/photos/7055fee281a34cdd16e3-2560.jpg 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" width="6000" height="4000" alt="Tief stehende Sonne hinter einer geschichteten Felswand mit Lichtreflexen über der felsigen Landschaft." loading="lazy" decoding="async" />
+</picture>
+        </a>
+              </figure>
+            <figure>
+        <a class="photo-open" href="/img/photos/c7d13acec0c81be0ee6b-2560.jpg" aria-label="Bild vergrößern: Ein rotes Zelt auf einer Wiese am Wasser, mit Kiefern, Picknickbänken und hohen Felswänden im Sonnenlicht.">
+          <picture>
+  <source type="image/avif" srcset="/img/photos/c7d13acec0c81be0ee6b-480.avif 480w, /img/photos/c7d13acec0c81be0ee6b-800.avif 800w, /img/photos/c7d13acec0c81be0ee6b-1200.avif 1200w, /img/photos/c7d13acec0c81be0ee6b-1800.avif 1800w, /img/photos/c7d13acec0c81be0ee6b-2560.avif 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <source type="image/webp" srcset="/img/photos/c7d13acec0c81be0ee6b-480.webp 480w, /img/photos/c7d13acec0c81be0ee6b-800.webp 800w, /img/photos/c7d13acec0c81be0ee6b-1200.webp 1200w, /img/photos/c7d13acec0c81be0ee6b-1800.webp 1800w, /img/photos/c7d13acec0c81be0ee6b-2560.webp 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <img src="/img/photos/c7d13acec0c81be0ee6b-1200.jpg" srcset="/img/photos/c7d13acec0c81be0ee6b-480.jpg 480w, /img/photos/c7d13acec0c81be0ee6b-800.jpg 800w, /img/photos/c7d13acec0c81be0ee6b-1200.jpg 1200w, /img/photos/c7d13acec0c81be0ee6b-1800.jpg 1800w, /img/photos/c7d13acec0c81be0ee6b-2560.jpg 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" width="5815" height="3877" alt="Ein rotes Zelt auf einer Wiese am Wasser, mit Kiefern, Picknickbänken und hohen Felswänden im Sonnenlicht." loading="lazy" decoding="async" />
+</picture>
+        </a>
+              </figure>
+            <figure>
+        <a class="photo-open" href="/img/photos/2ee9b52adba52cf73a7e-2560.jpg" aria-label="Bild vergrößern: Wasser fließt zwischen glatten Felsen unter einer steilen Felswand und einem wolkigen Abendhimmel.">
+          <picture>
+  <source type="image/avif" srcset="/img/photos/2ee9b52adba52cf73a7e-480.avif 480w, /img/photos/2ee9b52adba52cf73a7e-800.avif 800w, /img/photos/2ee9b52adba52cf73a7e-1200.avif 1200w, /img/photos/2ee9b52adba52cf73a7e-1800.avif 1800w, /img/photos/2ee9b52adba52cf73a7e-2560.avif 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <source type="image/webp" srcset="/img/photos/2ee9b52adba52cf73a7e-480.webp 480w, /img/photos/2ee9b52adba52cf73a7e-800.webp 800w, /img/photos/2ee9b52adba52cf73a7e-1200.webp 1200w, /img/photos/2ee9b52adba52cf73a7e-1800.webp 1800w, /img/photos/2ee9b52adba52cf73a7e-2560.webp 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <img src="/img/photos/2ee9b52adba52cf73a7e-1200.jpg" srcset="/img/photos/2ee9b52adba52cf73a7e-480.jpg 480w, /img/photos/2ee9b52adba52cf73a7e-800.jpg 800w, /img/photos/2ee9b52adba52cf73a7e-1200.jpg 1200w, /img/photos/2ee9b52adba52cf73a7e-1800.jpg 1800w, /img/photos/2ee9b52adba52cf73a7e-2560.jpg 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" width="4000" height="6000" alt="Wasser fließt zwischen glatten Felsen unter einer steilen Felswand und einem wolkigen Abendhimmel." loading="lazy" decoding="async" />
+</picture>
+        </a>
+              </figure>
+            <figure>
+        <a class="photo-open" href="/img/photos/6e9bd99c983c6b6c8409-2560.jpg" aria-label="Bild vergrößern: Rosa und orange leuchtende Wolken über dunklen, zerklüfteten Felswänden bei Sonnenuntergang.">
+          <picture>
+  <source type="image/avif" srcset="/img/photos/6e9bd99c983c6b6c8409-480.avif 480w, /img/photos/6e9bd99c983c6b6c8409-800.avif 800w, /img/photos/6e9bd99c983c6b6c8409-1200.avif 1200w, /img/photos/6e9bd99c983c6b6c8409-1800.avif 1800w, /img/photos/6e9bd99c983c6b6c8409-2560.avif 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <source type="image/webp" srcset="/img/photos/6e9bd99c983c6b6c8409-480.webp 480w, /img/photos/6e9bd99c983c6b6c8409-800.webp 800w, /img/photos/6e9bd99c983c6b6c8409-1200.webp 1200w, /img/photos/6e9bd99c983c6b6c8409-1800.webp 1800w, /img/photos/6e9bd99c983c6b6c8409-2560.webp 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <img src="/img/photos/6e9bd99c983c6b6c8409-1200.jpg" srcset="/img/photos/6e9bd99c983c6b6c8409-480.jpg 480w, /img/photos/6e9bd99c983c6b6c8409-800.jpg 800w, /img/photos/6e9bd99c983c6b6c8409-1200.jpg 1200w, /img/photos/6e9bd99c983c6b6c8409-1800.jpg 1800w, /img/photos/6e9bd99c983c6b6c8409-2560.jpg 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" width="6000" height="4000" alt="Rosa und orange leuchtende Wolken über dunklen, zerklüfteten Felswänden bei Sonnenuntergang." loading="lazy" decoding="async" />
+</picture>
+        </a>
+              </figure>
+            <figure>
+        <a class="photo-open" href="/img/photos/031100169ebb3dd98839-2560.jpg" aria-label="Bild vergrößern: Eine gerade Straße mit gelber Mittellinie führt zwischen grünen Berghängen unter einem blauen Himmel mit weißen Wolken hindurch.">
+          <picture>
+  <source type="image/avif" srcset="/img/photos/031100169ebb3dd98839-480.avif 480w, /img/photos/031100169ebb3dd98839-800.avif 800w, /img/photos/031100169ebb3dd98839-1200.avif 1200w, /img/photos/031100169ebb3dd98839-1800.avif 1800w, /img/photos/031100169ebb3dd98839-2560.avif 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <source type="image/webp" srcset="/img/photos/031100169ebb3dd98839-480.webp 480w, /img/photos/031100169ebb3dd98839-800.webp 800w, /img/photos/031100169ebb3dd98839-1200.webp 1200w, /img/photos/031100169ebb3dd98839-1800.webp 1800w, /img/photos/031100169ebb3dd98839-2560.webp 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" />
+  <img src="/img/photos/031100169ebb3dd98839-1200.jpg" srcset="/img/photos/031100169ebb3dd98839-480.jpg 480w, /img/photos/031100169ebb3dd98839-800.jpg 800w, /img/photos/031100169ebb3dd98839-1200.jpg 1200w, /img/photos/031100169ebb3dd98839-1800.jpg 1800w, /img/photos/031100169ebb3dd98839-2560.jpg 2560w" sizes="auto, (min-width: 2400px) 1528px, (min-width: 721px) 92vw, 100vw" width="4000" height="6000" alt="Eine gerade Straße mit gelber Mittellinie führt zwischen grünen Berghängen unter einem blauen Himmel mit weißen Wolken hindurch." loading="lazy" decoding="async" />
+</picture>
+        </a>
+              </figure>
+          </div>
+  </div>
+  <div class="wrap gallery-end">
+    <a class="back" href="/de/photos/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+Zurück</a>
+  </div>
+</main>
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Niklas Braun</span>
+        <nav aria-label="Rechtliche Informationen">
+      <a href="/de/impressum/">Impressum</a>
+      <a href="/de/datenschutz/">Datenschutz</a>
+    </nav>
+  </div>
+</footer>
     
     <script type="module">
-      import { onThemeChange, setTheme } from "/css/fuge/theme.js";
+      import { onThemeChange, setTheme, theme } from "/js/theme.js";
       const root = document.documentElement;
 const themeToggles = [...document.querySelectorAll("[data-theme-toggle]")];
+const themeChoices = ["system", "light", "dark"];
 function syncThemeToggles() {
-  themeToggles.forEach((button) => button.setAttribute("aria-pressed", String(root.dataset.theme === "dark")));
+  const { choice } = theme();
+  themeToggles.forEach((button) => {
+    const label = `${button.dataset.label}: ${button.dataset[choice]}`;
+    button.setAttribute("aria-label", label);
+    button.setAttribute("title", label);
+  });
 }
-themeToggles.forEach((button) => button.addEventListener("click", () => setTheme(root.dataset.theme === "dark" ? "light" : "dark")));
+// Each click moves on to the next choice: system, light, dark.
+themeToggles.forEach((button) => button.addEventListener("click", () => {
+  setTheme(themeChoices[(themeChoices.indexOf(theme().choice) + 1) % themeChoices.length]);
+}));
 onThemeChange(syncThemeToggles);
 syncThemeToggles();
       const viewSwitch = document.querySelector(".view-switch");
@@ -346,9 +366,10 @@ if (lightbox && typeof lightbox.showModal === "function") {
     <!-- ==================== LIGHTBOX ==================== -->
 <dialog class="lightbox" aria-label="Bildansicht" aria-describedby="lightbox-dismiss-hint" data-position-label="Bild {current} von {total}">
   <div class="lightbox-header">
-    <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-pressed="false" aria-label="Dunkles Farbschema"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
-<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
-</button>
+    <button class="icon-btn theme-toggle" type="button" data-theme-toggle data-label="Farbschema" data-system="System" data-light="Hell" data-dark="Dunkel" aria-label="Farbschema"><span class="icon-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
+</span><span class="icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+</span><span class="icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+</span></button>
     <button type="button" class="icon-btn lightbox-close" aria-label="Schließen" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
 </button>
   </div>
@@ -357,10 +378,10 @@ if (lightbox && typeof lightbox.showModal === "function") {
   </div>
   <div class="lightbox-footer">
     <div class="lightbox-navigation">
-      <button type="button" class="icon-btn filled lightbox-previous" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
+      <button type="button" class="icon-btn lightbox-previous" aria-label="Vorheriges Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg>
 </button>
-      <span class="lightbox-counter sub num" aria-hidden="true"></span>
-      <button type="button" class="icon-btn filled lightbox-next" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+      <span class="lightbox-counter num" aria-hidden="true"></span>
+      <button type="button" class="icon-btn lightbox-next" aria-label="Nächstes Bild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
 </button>
     </div>
     <p class="lightbox-caption" hidden></p>

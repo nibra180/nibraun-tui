@@ -131,6 +131,17 @@ test("project screenshots navigate within their bounds and update the caption, c
   assert.equal(previous.disabled, true);
 });
 
+test("a screenshot on the page opens the dialog at its own slide", () => {
+  const f = fixture({ screens: 3 });
+  const dialog = f.dialogs[0];
+  f.openers[0].dataset.projectScreen = "2";
+  f.openers[0].dispatch("click");
+  assert.equal(dialog.screens.count.textContent, "3 / 3");
+  assert.equal(dialog.screens.slides[2].hidden, false);
+  assert.equal(dialog.screens.fullImageLink.href, "/img/screen-2.png");
+  assert.equal(dialog.screens.next.disabled, true);
+});
+
 test("closing a project resets its screenshots to the lead image", () => {
   const f = fixture({ screens: 3 });
   const dialog = f.dialogs[0];
