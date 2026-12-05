@@ -1487,8 +1487,14 @@ main:has(.intro.has-glow) {
 	}
 }
 
+/* The text keeps the page's ink until the stroke is mostly drawn. In the dark scheme the
+   marked text is dark, and it would vanish on the dark page before the stroke arrives. */
 @keyframes marker-draw {
 	from {
 		background-size: 0% 78%;
+		color: var(--ink);
+	}
+	50% {
+		color: var(--ink);
 	}
 }
