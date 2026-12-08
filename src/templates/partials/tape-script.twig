@@ -1,0 +1,3 @@
+// VHS gradients behind the screenshots (js/tape.js); the module loads only where they appear.
+const tapes = document.querySelectorAll(".plate");
+if (tapes.length) import("{{ asset('/js/tape.js') }}").then(({ playTapes }) => playTapes(tapes));

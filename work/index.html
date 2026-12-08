@@ -45,7 +45,7 @@
 	})();
 </script>
     <link rel="preload" href="/css/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/site.css" />
+    <link rel="stylesheet" href="/css/site.css?v=4116986be4" />
         <script>if (new URLSearchParams(location.search).get("lang") === "de") location.replace("/de/work/");</script>
         <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://nibraun.de/work/#page","url":"https://nibraun.de/work/","name":"Niklas Braun — Full-Stack Developer","description":"Niklas Braun is a full-stack developer with 8+ years of experience in Shopware 6, Flutter, Vue.js, TypeScript, PHP/Symfony, and custom e-commerce solutions.","inLanguage":"en","mainEntity":{"@id":"https://nibraun.de/#person"}},{"@type":"Person","@id":"https://nibraun.de/#person","name":"Niklas Braun","url":"https://nibraun.de/","jobTitle":"Full-stack developer","description":"I'm a full-stack developer focused on Shopware 6. I build plugins, themes and integrations, currently at Sharpness Solutions. In my spare time, I work on mobile apps and open-source projects. Here's a selection of my projects:","worksFor":{"@type":"Organization","name":"Sharpness Solutions GmbH","url":"https://sharpness.de"},"memberOf":{"@type":"Organization","name":"WariKoda","url":"https://github.com/WariKoda"},"address":{"@type":"PostalAddress","addressLocality":"Oldenburg","addressRegion":"Niedersachsen","addressCountry":"DE"},"knowsAbout":["Shopware 6","PHP","Symfony","Twig","Vue.js","TypeScript","TYPO3","Flutter","Dart","Riverpod","Drift (SQLite)","Supabase","Kotlin","Go","Rust","Node.js","Pi","Claude Code","Codex","Herdr","Docker Compose","DDEV","Neovim","Zed","PhpStorm","Git"],"sameAs":["https://github.com/nibra180","https://www.instagram.com/nibraun_/"]},{"@type":"ItemList","@id":"https://nibraun.de/work/#projects","name":"Projects","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/WariKoda/drift","programmingLanguage":"Go","name":"Drift","description":"TUI for browsing, diffing, and syncing files with remote hosts over SFTP/SSH and FTP, including side-by-side diffs and per-file sync directions.","url":"https://drift.warikoda.de","dateCreated":"2026","author":{"@id":"https://nibraun.de/#person"}}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/WariKoda/WakoPluginAdminToolbar","programmingLanguage":"PHP","name":"Admin Toolbar","description":"Shopware 6 plugin that shows an admin toolbar in the storefront — similar to WordPress.","url":"https://github.com/WariKoda/WakoPluginAdminToolbar","dateCreated":"2026","author":{"@id":"https://nibraun.de/#person"}}}]}]}</script>      </head>
   <body>
@@ -232,7 +232,7 @@
 </footer>
     
     <script type="module">
-      import { onThemeChange, setTheme, theme } from "/js/theme.js";
+      import { onThemeChange, setTheme, theme } from "/js/theme.js?v=0b4e9329bc";
       const root = document.documentElement;
 const themeToggles = [...document.querySelectorAll("[data-theme-toggle]")];
 const themeChoices = ["system", "light", "dark"];
@@ -328,6 +328,9 @@ document.querySelectorAll("[data-project-dialog]").forEach((opener) => {
   });
 });
 
+// VHS gradients behind the screenshots (js/tape.js); the module loads only where they appear.
+const tapes = document.querySelectorAll(".plate");
+if (tapes.length) import("/js/tape.js?v=897b1e98fa").then(({ playTapes }) => playTapes(tapes));
     </script>
       </body>
 </html>

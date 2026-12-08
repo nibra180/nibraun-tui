@@ -1,8 +1,9 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { Script } from "node:vm";
-import { pictureData, renderTemplate, scriptJson } from "./templates.mjs";
+import { asset, pictureData, renderTemplate, scriptJson } from "./templates.mjs";
 import { LEGAL_ROUTES } from "./paths.mjs";
 
 const translations = JSON.parse(readFileSync(new URL("../translations.json", import.meta.url), "utf8"));
@@ -25,14 +26,21 @@ const image = {
   ]])),
 };
 
+test("asset URLs carry a hash of the file, so a changed file gets a new URL", () => {
+  const hash = createHash("sha256").update(readFileSync(new URL("../css/site.css", import.meta.url))).digest("hex").slice(0, 10);
+  assert.equal(asset("/css/site.css"), `/css/site.css?v=${hash}`);
+  // js/tape.js must not import theme.js under a second URL, or the page loads it twice.
+  assert.doesNotMatch(readFileSync(new URL("../js/tape.js", import.meta.url), "utf8"), /^import /m);
+});
+
 test("Twig inheritance and shared includes produce the page layout", () => {
   const html = renderTemplate("pages/photos.twig", context);
   assert.equal((html.match(/class="site-header"/g) ?? []).length, 1);
   assert.equal((html.match(/class="site-footer"/g) ?? []).length, 1);
   assert.equal((html.match(/function syncThemeToggles/g) ?? []).length, 1);
-  assert.equal((html.match(/import \{ onThemeChange, setTheme, theme \} from "\/js\/theme\.js";/g) ?? []).length, 1);
+  assert.equal((html.match(/import \{ onThemeChange, setTheme, theme \} from "\/js\/theme\.js\?v=[0-9a-f]{10}";/g) ?? []).length, 1);
   assert.equal((html.match(/<link rel="stylesheet"/g) ?? []).length, 1, "one stylesheet, no CSS build");
-  assert.match(html, /<link rel="stylesheet" href="\/css\/site\.css" \/>/);
+  assert.match(html, /<link rel="stylesheet" href="\/css\/site\.css\?v=[0-9a-f]{10}" \/>/);
   assert.doesNotMatch(html, /updateHeaderControls|is-away-from-top/);
   assert.match(html, /href="\/photos\/" aria-current="page"/);
   assert.match(html, /My photography projects will appear here soon\./);

@@ -48,4 +48,5 @@
 {% for project in projects %}{% if project.screenshots|length %}{% include '../components/project-dialog.twig' %}{% endif %}{% endfor %}
 {% endblock %}
 
-{% block scripts %}{% include '../partials/work-script.twig' %}{% endblock %}
+{% block scripts %}{% include '../partials/work-script.twig' %}
+{% include '../partials/tape-script.twig' %}{% endblock %}

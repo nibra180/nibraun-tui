@@ -21,7 +21,8 @@ Standard Englisch; deutsche Seiten liegen unter `/de/`.
 - **Twig.js** (`twig`) als Build-Dependency; Templates in `src/templates/`
 - Eigenes Design ohne Design-System: ein Stylesheet `css/site.css`; kein CSS-Build
 - Inter, selbst gehostet in `css/fonts/` (Lizenz in `LICENSE.txt`)
-- Vanilla JS im Browser, keine Browser-Runtime-Dependencies; `js/theme.js` wechselt das Farbschema
+- Vanilla JS im Browser, keine Browser-Runtime-Dependencies; `js/theme.js` wechselt das Farbschema,
+  `js/tape.js` zeichnet per WebGL die VHS-Verläufe auf der Work-Seite
 - `sharp` erzeugt optimierte AVIF-, WebP- und JPEG-Bilder beim Build
 
 ## Templates und Build
@@ -71,6 +72,7 @@ Screenshots als Fenster auf eigenen Fotos. Alle Stile stehen in `css/site.css`.
   Unter 560 px entfällt der Name, damit die Leiste einzeilig bleibt.
 - Work: Jeder Screenshot öffnet die Detailansicht (`dialog.project-dialog`) an seiner Stelle.
   Projekte ohne Wallpaper zeigen Text und ersten Screenshot nebeneinander.
+- VHS-Verläufe: `js/tape.js` zeichnet die `--glow-*`-Farbfelder mit Bandrauschen, Zeilen und Störstreifen hinter die Screenshots (`.plate`). Geladen über `partials/tape-script.twig` nur auf Work. Läuft nur, solange die Fläche sichtbar ist; bei reduzierter Bewegung ein Standbild, ohne WebGL bleibt der CSS-Hintergrund. Farben kommen aus den Tokens, nicht aus dem Script.
 - Work-Intro: weiche Farbflächen mit Körnung (`.intro.has-glow`, Block „WORK INTRO GLOW“ in `css/site.css`), Farben als `--glow-*`-Tokens in hell und dunkel. Die Zeile über dem Statement nutzt dort eine kräftigere Farbe als `--muted`, damit sie auf den Flächen 4,5:1 hält.
 - Marker: In `translations.json` markiert `[[…]]` eine Stelle zum Hervorheben. `t()` entfernt die Klammern (Meta-Texte, JSON-LD, llms.txt), `marked(key)` gibt escaptes HTML mit `<span class="marker">` zurück und wird mit `|raw` ausgegeben. Nur in den Statements von Home und Work, höchstens zwei Stellen je Statement.
 - Scroll-Effekte nur per CSS (`animation-timeline`, Block „SCROLL EFFECTS“ am Ende von `css/site.css`): Linie unter der Kopfleiste erst beim Scrollen, Kopfleiste schrumpft dabei samt Inhalt (Größen in der Leiste deshalb in `em`), Abschnitte blenden ein, Screenshot-Fenster bewegt sich schneller als das Wallpaper, Höhenlinien gleiten beim Wegscrollen weg. Ohne Browser-Unterstützung und bei reduzierter Bewegung bleibt die Seite statisch. Elemente mit `overflow: hidden` sind selbst Scroll-Container; ihre Kinder brauchen eine benannte `view-timeline` statt `view()`.
@@ -93,6 +95,9 @@ Screenshots als Fenster auf eigenen Fotos. Alle Stile stehen in `css/site.css`.
 - `prefers-reduced-motion` respektieren; keine Endlosschleifen oder unnötigen Animationen
 - Browserlogik in den Script-Partials, eingebunden im gemeinsamen Modul-Script am Ende von `layout.twig`;
   Theme-Initialisierung vor dem ersten Paint ist die Ausnahme
+- CSS und JS in Templates über `asset('/pfad')` verlinken: Die URL bekommt einen Inhalts-Hash, weil der Server
+  kein `Cache-Control` sendet und Browser sonst alte Dateien behalten. Ein Modul nicht zusätzlich über einen
+  anderen Pfad importieren, sonst lädt der Browser es zweimal (deshalb importiert `js/tape.js` kein `theme.js`)
 - Website-Texte ausschließlich in `translations.json`, jeweils Deutsch und Englisch
 - Code-Kommentare und Commit-Messages auf Englisch; keine Emojis in Dokumentationen
 - Kleine, gezielte Änderungen; bestehende Templates und Komponenten wiederverwenden

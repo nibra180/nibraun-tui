@@ -1,9 +1,23 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import Twig from "twig";
 import { legalPaths } from "./paths.mjs";
 
-const templateRoot = join(dirname(fileURLToPath(import.meta.url)), "../src/templates");
+const siteRoot = join(dirname(fileURLToPath(import.meta.url)), "..");
+const templateRoot = join(siteRoot, "src/templates");
+
+// The server sends no Cache-Control for CSS and JS, so browsers keep them for a while.
+// A content hash in the URL makes every changed file a new URL.
+const assetUrls = new Map();
+export function asset(path) {
+  if (!assetUrls.has(path)) {
+    const hash = createHash("sha256").update(readFileSync(join(siteRoot, path))).digest("hex").slice(0, 10);
+    assetUrls.set(path, `${path}?v=${hash}`);
+  }
+  return assetUrls.get(path);
+}
 
 export const scriptJson = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
 
@@ -20,7 +34,7 @@ export function renderTemplate(name, context) {
       ogType: "website", ogTitle: context.title, ogDescription: context.description,
       ogImage: false, ogLocale: null, ogLocaleAlternate: null,
       indexable: true, legacyPath: null, jsonLd: null,
-      footerWarikoda: false, backPath: null,
+      footerWarikoda: false, backPath: null, asset,
       // Screenshot windows: on the wallpaper stage, beside the text, in rows of two or three, in the dialog.
       stageSizes: "(min-width: 2400px) 1110px, (min-width: 721px) 74vw, 86vw",
       splitSizes: "(min-width: 2400px) 800px, (min-width: 721px) 48vw, 84vw",
