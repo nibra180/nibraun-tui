@@ -43,14 +43,15 @@
 	})();
 </script>
     <link rel="preload" href="/css/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/site.css?v=016d131af1" />
+    <link rel="stylesheet" href="/css/site.css?v=2369c88d23" />
         <script type="application/ld+json">{"@context":"https://schema.org","@type":"ImageGallery","@id":"https://nibraun.de/photos/norge/#gallery","url":"https://nibraun.de/photos/norge/","name":"Norge","description":"2022 - Among fjords, forests and long summer evenings.","inLanguage":"en","dateCreated":"2022","author":{"@type":"Person","name":"Niklas Braun","url":"https://nibraun.de/"},"image":[{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/ebdda74a6e14dc92f21c-2560.jpg","width":6000,"height":4000,"name":"Tall pines on a grassy slope, with water and mountains visible between the trunks."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/ebcc8aa69c817308322e-2560.jpg","width":6000,"height":4000,"name":"Two people look from the stern of a ferry across its wake towards a distant coast beneath white clouds."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/86850227196d129e97fe-2560.jpg","width":6000,"height":4000,"name":"A view along the yellow and white side of a ferry towards foaming turquoise water."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/57ddbf94e6f7be5be57a-2560.jpg","width":5922,"height":3948,"name":"A rowing boat beside a wooden jetty on a still lake, surrounded by reeds and wooded shores in evening light."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/a312577df418b237ffbe-2560.jpg","width":6000,"height":4000,"name":"Green pastures with scattered rocks and trees in front of a broad mountain landscape beneath grey clouds."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/236946fc4b7419b557a1-2560.jpg","width":5770,"height":3847,"name":"Small human silhouettes on a sheer rock platform disappearing into dense fog."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/faaefff6d853efb7b974-2560.jpg","width":4000,"height":6000,"name":"Evening sunlight on a green mountainside above a shaded meadow with a wooden fence."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/7055fee281a34cdd16e3-2560.jpg","width":6000,"height":4000,"name":"Low sunlight behind a layered rock face, with lens flares across the rocky landscape."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/c7d13acec0c81be0ee6b-2560.jpg","width":5815,"height":3877,"name":"A red tent on a meadow beside the water, with pine trees, picnic benches and tall sunlit rock faces."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/2ee9b52adba52cf73a7e-2560.jpg","width":4000,"height":6000,"name":"Water flows between smooth rocks beneath a steep rock face and a cloudy evening sky."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/6e9bd99c983c6b6c8409-2560.jpg","width":6000,"height":4000,"name":"Pink and orange clouds above dark, jagged rock faces at sunset."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/031100169ebb3dd98839-2560.jpg","width":4000,"height":6000,"name":"A straight road with a yellow centre line runs between green mountainsides beneath a blue sky with white clouds."}]}</script>    <script>
   // Apply the stored gallery view before first paint to avoid a layout jump.
   document.documentElement.dataset.galleryView = "grid";
   try { if (localStorage.getItem("galleryView") === "sequence") delete document.documentElement.dataset.galleryView; } catch {}
 </script>
   </head>
-  <body>
+  
+  <body id="top">
     <a class="skip" href="#photos">Skip to photos</a>
     <!-- ==================== HEADER ==================== -->
     <header class="site-header">
@@ -215,6 +216,8 @@ Back</a>
     </nav>
   </div>
 </footer>
+    <a class="icon-btn to-top" href="#top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+</a>
     
     <script type="module">
       import { onThemeChange, setTheme, theme } from "/js/theme.js?v=0b4e9329bc";

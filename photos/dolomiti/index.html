@@ -43,14 +43,15 @@
 	})();
 </script>
     <link rel="preload" href="/css/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/site.css?v=016d131af1" />
+    <link rel="stylesheet" href="/css/site.css?v=2369c88d23" />
         <script type="application/ld+json">{"@context":"https://schema.org","@type":"ImageGallery","@id":"https://nibraun.de/photos/dolomiti/#gallery","url":"https://nibraun.de/photos/dolomiti/","name":"Dolomiti","description":"2024 - Among clouds, rock and mountain lakes.","inLanguage":"en","dateCreated":"2024","author":{"@type":"Person","name":"Niklas Braun","url":"https://nibraun.de/"},"image":[{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/b8dcf9caf687e96a7e10-2560.jpg","width":6000,"height":4000,"name":"A hiking trail crosses a grassy slope towards rocky peaks in the mist."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/48102bfcdc3728ca8095-2560.jpg","width":4000,"height":6000,"name":"Two huts on an alpine meadow beneath cloud-covered rocky peaks."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/9251c71599b35d7452a1-2560.jpg","width":4000,"height":6000,"name":"A grassy ridge beneath steep rock faces partly hidden by clouds."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/add16ec0f87367567c4a-2560.jpg","width":6000,"height":4000,"name":"Sunlight on an alpine meadow with winding paths beneath dense clouds and dark mountainsides."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/4f1503c9ee34896530c7-2560.jpg","width":4000,"height":6000,"name":"A waterfall drops down a forested rock face through drifting mist, framed by blurred pine branches."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/54213e88fa35e422ed25-2560.jpg","width":5559,"height":3706,"name":"A person stands on a rock beside a clear mountain lake reflecting forest and peaks."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/a7827d7994b40c2ee2b8-2560.jpg","width":6000,"height":4000,"name":"Wooden huts on a sparse plateau between steep rock faces under a cloudy sky."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/fde6340822de728fb136-2560.jpg","width":4000,"height":6000,"name":"Two small mountain lakes among pale rocks and golden-brown meadows beneath dark clouds."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/c5aa53cc73abc536c96b-2560.jpg","width":6000,"height":4000,"name":"A mountain lake in a broad rocky basin surrounded by grassy slopes and tall rock faces."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/8e11eccce19f1e552e0f-2560.jpg","width":6000,"height":4000,"name":"A sunlit alpine meadow in front of a towering grey rock face with jagged pinnacles."}]}</script>    <script>
   // Apply the stored gallery view before first paint to avoid a layout jump.
   document.documentElement.dataset.galleryView = "grid";
   try { if (localStorage.getItem("galleryView") === "sequence") delete document.documentElement.dataset.galleryView; } catch {}
 </script>
   </head>
-  <body>
+  
+  <body id="top">
     <a class="skip" href="#photos">Skip to photos</a>
     <!-- ==================== HEADER ==================== -->
     <header class="site-header">
@@ -197,6 +198,8 @@ Back</a>
     </nav>
   </div>
 </footer>
+    <a class="icon-btn to-top" href="#top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+</a>
     
     <script type="module">
       import { onThemeChange, setTheme, theme } from "/js/theme.js?v=0b4e9329bc";

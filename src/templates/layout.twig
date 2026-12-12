@@ -44,13 +44,15 @@
     {% if jsonLd|default(false) %}<script type="application/ld+json">{{ jsonLd|raw }}</script>{% endif %}
     {% block head %}{% endblock %}
   </head>
-  <body>
+  {# The back-to-top link targets the body, so the next Tab starts at the skip link. #}
+  <body id="top">
     <a class="skip" href="#{{ mainId }}">{{ skipLabel }}</a>
     <!-- ==================== HEADER ==================== -->
     {% include 'partials/header.twig' %}
     {% block content %}{% endblock %}
     <!-- ==================== FOOTER ==================== -->
     {% include 'partials/footer.twig' %}
+    <a class="icon-btn to-top" href="#top" aria-label="{{ t('nav.top') }}" title="{{ t('nav.top') }}">{% include 'icons/arrow-up.twig' %}</a>
     {# A module runs once the document is parsed, so the dialogs below already exist. #}
     <script type="module">
       import { onThemeChange, setTheme, theme } from "{{ asset('/js/theme.js') }}";

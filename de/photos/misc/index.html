@@ -43,14 +43,15 @@
 	})();
 </script>
     <link rel="preload" href="/css/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/site.css?v=016d131af1" />
+    <link rel="stylesheet" href="/css/site.css?v=2369c88d23" />
         <script type="application/ld+json">{"@context":"https://schema.org","@type":"ImageGallery","@id":"https://nibraun.de/de/photos/misc/#gallery","url":"https://nibraun.de/de/photos/misc/","name":"MISC","description":"Einzelaufnahmen von Stadt, Musik und Natur.","inLanguage":"de","author":{"@type":"Person","name":"Niklas Braun","url":"https://nibraun.de/"},"image":[{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/d61009fc864bf6cefee7-2560.jpg","width":6000,"height":3376,"name":"Schwarz-Weiß-Aufnahme der Elbphilharmonie und des Hamburger Hafens unter dunklen Wolken mit Sonnenstrahlen."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/7006b96768a97fc6b1f2-2560.jpg","width":4000,"height":6000,"name":"Eine E-Gitarre, ein Verstärker und ein Keyboard auf einem Holzboden im schwachen Licht."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/15a96441549bdfbff11c-2560.jpg","width":5854,"height":3293,"name":"Blick nach oben auf die dunklen Backsteinfassaden und Fenster eines Innenhofs vor hellem Himmel."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/b2d3a0eb175f388daa2e-2560.jpg","width":5932,"height":3337,"name":"Zwei Personen an einem Geländer mit Blick über das Wasser auf den Hafen im Abendlicht."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/9ffc877a00d7a0895ec4-2560.jpg","width":4000,"height":6000,"name":"Schwarz-Weiß-Aufnahme eines Mannes mit Mütze, der am Wasser auf seine Kamera blickt."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/6a8936ec9ace581666dd-1025.jpg","width":1025,"height":1533,"name":"Menschen gehen zwischen hohen Gebäuden durch eine Straße im goldenen Gegenlicht der tief stehenden Sonne."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/829a47917f7e03c9d941-2560.jpg","width":2894,"height":5144,"name":"Ein Regenbogen über einer sonnenbeschienenen Baumreihe und einem dunklen Feld unter grauen Wolken."}]}</script>    <script>
   // Apply the stored gallery view before first paint to avoid a layout jump.
   document.documentElement.dataset.galleryView = "grid";
   try { if (localStorage.getItem("galleryView") === "sequence") delete document.documentElement.dataset.galleryView; } catch {}
 </script>
   </head>
-  <body>
+  
+  <body id="top">
     <a class="skip" href="#photos">Zu den Fotos</a>
     <!-- ==================== HEADER ==================== -->
     <header class="site-header">
@@ -170,6 +171,8 @@ Zurück</a>
     </nav>
   </div>
 </footer>
+    <a class="icon-btn to-top" href="#top" aria-label="Nach oben" title="Nach oben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+</a>
     
     <script type="module">
       import { onThemeChange, setTheme, theme } from "/js/theme.js?v=0b4e9329bc";

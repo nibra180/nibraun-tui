@@ -164,7 +164,7 @@ test("script JSON stays parseable and cannot close its script element", () => {
 
 test("Home links to Work and Photos below the statement", () => {
   const html = renderTemplate("pages/home.twig", { ...context, activePage: "home" });
-  const paths = html.match(/<ul class="paths">([\s\S]*?)<\/ul>/)[1];
+  const paths = html.match(/<ul class="wrap paths">([\s\S]*?)<\/ul>/)[1];
   assert.deepEqual([...paths.matchAll(/<li><a href="([^"]+)"><h2>([^<]+)<svg[\s\S]*?<\/h2><p>([^<]+)<\/p><\/a><\/li>/g)].map((match) => match.slice(1)), [
     ["/work/", "Work", "Projects, experience &amp; stack"],
     ["/photos/", "Photos", "Out exploring with a camera"],

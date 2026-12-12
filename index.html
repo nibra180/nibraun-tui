@@ -45,10 +45,11 @@
 	})();
 </script>
     <link rel="preload" href="/css/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/site.css?v=016d131af1" />
+    <link rel="stylesheet" href="/css/site.css?v=2369c88d23" />
         <script>if (new URLSearchParams(location.search).get("lang") === "de") location.replace("/de/");</script>
         <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://nibraun.de/#page","url":"https://nibraun.de/","name":"Niklas Braun — Development & Photography","description":"I'm Niklas, a developer based in Oldenburg. I build software for the web and mobile. Away from the screen, I take my camera outside — preferably into the mountains.","inLanguage":"en","mainEntity":{"@id":"https://nibraun.de/#person"}},{"@type":"Person","@id":"https://nibraun.de/#person","name":"Niklas Braun","url":"https://nibraun.de/","jobTitle":"Full-stack developer","description":"I'm a full-stack developer focused on Shopware 6. I build plugins, themes and integrations, currently at Sharpness Solutions. In my spare time, I work on mobile apps and open-source projects. Here's a selection of my projects:","worksFor":{"@type":"Organization","name":"Sharpness Solutions GmbH","url":"https://sharpness.de"},"memberOf":{"@type":"Organization","name":"WariKoda","url":"https://github.com/WariKoda"},"address":{"@type":"PostalAddress","addressLocality":"Oldenburg","addressRegion":"Niedersachsen","addressCountry":"DE"},"knowsAbout":["Shopware 6","PHP","Symfony","Twig","Vue.js","TypeScript","TYPO3","Flutter","Dart","Riverpod","Drift (SQLite)","Supabase","Kotlin","Go","Rust","Node.js","Pi","Claude Code","Codex","Herdr","Docker Compose","DDEV","Neovim","Zed","PhpStorm","Git"],"sameAs":["https://github.com/nibra180","https://www.instagram.com/nibraun_/"]}]}</script>      </head>
-  <body>
+  
+  <body id="top">
     <a class="skip" href="#home">Skip to content</a>
     <!-- ==================== HEADER ==================== -->
     <header class="site-header">
@@ -106,8 +107,8 @@
     <h1 class="statement"><span class="sr-only">Niklas Braun. </span>I&#39;m Niklas, a developer based in Oldenburg. I build software for the <span class="marker">web and mobile</span>. Away from the screen, I take my camera outside — preferably into the <span class="marker">mountains</span>.</h1>
   </section>
   <!-- ==================== PATHS ==================== -->
-  <div class="wrap section">
-    <ul class="paths">
+  <div class="section paths-section">
+    <ul class="wrap paths">
       <li><a href="/work/"><h2>Work<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
 </h2><p>Projects, experience &amp; stack</p></a></li>
       <li><a href="/photos/"><h2>Photos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
@@ -125,6 +126,8 @@
     </nav>
   </div>
 </footer>
+    <a class="icon-btn to-top" href="#top" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+</a>
     
     <script type="module">
       import { onThemeChange, setTheme, theme } from "/js/theme.js?v=0b4e9329bc";

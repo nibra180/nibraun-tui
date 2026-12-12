@@ -30,6 +30,7 @@ its full-resolution image in a new tab. Below the projects are experience, stack
 - All content, JSON-LD (`ProfilePage`, `Person`, project list), `sitemap.xml`, `robots.txt` and `llms.txt` ship as static files, so crawlers without JavaScript see the full page
 - Light and dark scheme; the choice of system, light or dark is stored in `localStorage`
 - One sticky header bar with the name, the navigation, one link to the other language (DE or EN) and the scheme button; below 560 px the name is hidden so the bar stays on one line
+- A back-to-top button that appears after scrolling, in CSS only
 - Visible keyboard focus, enlarged touch targets for header controls and icon buttons, reduced-motion support
 - Static deployment and vanilla JavaScript, no browser runtime dependencies; browser logic handles the theme, the contour parallax on Home and Photos and the gallery
 

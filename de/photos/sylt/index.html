@@ -43,14 +43,15 @@
 	})();
 </script>
     <link rel="preload" href="/css/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/site.css?v=016d131af1" />
+    <link rel="stylesheet" href="/css/site.css?v=2369c88d23" />
         <script type="application/ld+json">{"@context":"https://schema.org","@type":"ImageGallery","@id":"https://nibraun.de/de/photos/sylt/#gallery","url":"https://nibraun.de/de/photos/sylt/","name":"Sylt","description":"2023 - Dünen, Strand und Nordsee.","inLanguage":"de","dateCreated":"2023","author":{"@type":"Person","name":"Niklas Braun","url":"https://nibraun.de/"},"image":[{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/db0620fd41fb60d3d946-2560.jpg","width":5959,"height":3973,"name":"Eine Holztreppe führt durch grasbewachsene Dünen zu einer blauen Hütte mit Blick auf Strand und Meer."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/f88f09c91e4157d0aa23-2560.jpg","width":3882,"height":5823,"name":"Ein kleines Schiff auf der Nordsee unter einer dichten Wolkendecke."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/d95e4cc791e796a5dfc5-2560.jpg","width":6000,"height":4000,"name":"Weiße Strandkörbe am Sandstrand vor einer steilen Küstenkante unter bewölktem Himmel."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/a86f24033f1b460eb636-2560.jpg","width":6000,"height":4000,"name":"Ein schwarz-weißer Hund sitzt auf einer Sanddüne vor einer grasbewachsenen Küstenkante."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/2a6a45839e27df9c454c-2560.jpg","width":6000,"height":4000,"name":"Ein Holzsteg mit Treppen führt durch grasbewachsene Dünen entlang der Nordseeküste."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/5fadac87b327b64a73a6-2560.jpg","width":4000,"height":6000,"name":"Blick von einer Holztreppe über gelbe und weiße Strandkörbe auf den Sandstrand und die Nordsee."},{"@type":"ImageObject","contentUrl":"https://nibraun.de/img/photos/c509da3d10c08262a365-2560.jpg","width":6000,"height":4000,"name":"Eine Figurengruppe an einer Boulebahn zwischen Häusern und grasbewachsenen Dünen."}]}</script>    <script>
   // Apply the stored gallery view before first paint to avoid a layout jump.
   document.documentElement.dataset.galleryView = "grid";
   try { if (localStorage.getItem("galleryView") === "sequence") delete document.documentElement.dataset.galleryView; } catch {}
 </script>
   </head>
-  <body>
+  
+  <body id="top">
     <a class="skip" href="#photos">Zu den Fotos</a>
     <!-- ==================== HEADER ==================== -->
     <header class="site-header">
@@ -170,6 +171,8 @@ Zurück</a>
     </nav>
   </div>
 </footer>
+    <a class="icon-btn to-top" href="#top" aria-label="Nach oben" title="Nach oben"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></svg>
+</a>
     
     <script type="module">
       import { onThemeChange, setTheme, theme } from "/js/theme.js?v=0b4e9329bc";

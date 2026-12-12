@@ -421,17 +421,40 @@ main {
 	text-wrap: pretty;
 }
 
-/* Home: one column each for Work and Photos below the statement. */
+/* Home: one column each for Work and Photos below the statement. The lines run
+   through: the top line spans the window, and the divider between the columns
+   reaches down to the footer, because the section fills the rest of the page. */
+#home {
+	display: flex;
+	flex-direction: column;
+}
+
+.paths-section {
+	display: flex;
+	flex: 1;
+	padding-block: 0;
+}
+
 .paths {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
 }
 
+/* The whole column is the link. */
 .paths a {
 	display: block;
-	padding-block: 0.5rem;
+	height: 100%;
+	padding-block: clamp(2.5rem, 6vw, 4.5rem);
+	padding-right: clamp(1.5rem, 4vw, 3.5rem);
 	text-decoration: none;
+}
+
+.paths li + li {
+	border-left: 1px solid var(--line);
+}
+
+.paths li + li a {
+	padding-inline: clamp(1.5rem, 4vw, 3.5rem) 0;
 }
 
 /* A title that links on, with an arrow that moves a little on hover. */
@@ -1096,6 +1119,30 @@ html.lightbox-open {
 	color: var(--ink);
 }
 
+/* ==================== BACK TO TOP ==================== */
+/* Fixed in the corner. The footer sits above it, so at the end of the page the
+   footer slides over the button instead of the button covering the footer links. */
+.to-top {
+	position: fixed;
+	right: var(--gutter);
+	bottom: 1.25rem;
+	z-index: 4;
+	border: 1px solid var(--line);
+	background: var(--paper);
+}
+
+.site-footer {
+	position: relative;
+	z-index: 5;
+	background: var(--paper);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
 /* ==================== NARROW ==================== */
 @media (max-width: 720px) {
 	.rows > * {
@@ -1123,6 +1170,24 @@ html.lightbox-open {
 	.galleries,
 	.paths {
 		grid-template-columns: minmax(0, 1fr);
+	}
+
+	/* Stacked, the divider becomes a line across the window like the one above. */
+	.paths li + li {
+		margin-inline: calc(-1 * var(--gutter));
+		padding-inline: var(--gutter);
+		border-left: 0;
+		border-top: 1px solid var(--line);
+	}
+
+	/* Stacked rows keep their own height; filling the page only serves the divider. */
+	.paths-section {
+		flex: none;
+	}
+
+	.paths a,
+	.paths li + li a {
+		padding: 1.75rem 0;
 	}
 
 	.defs > div {
@@ -1238,6 +1303,24 @@ html.lightbox-open {
    reduced motion keep the static page. A shorthand `animation` resets
    `animation-timeline`, so the timeline always comes after it. */
 @supports (animation-timeline: view()) {
+	/* The back-to-top button appears after most of a screen height. It is a control,
+	   not an effect, so reduced motion only drops the fade. Without support it
+	   always shows. */
+	.to-top {
+		/* Also hidden on a page too short to scroll, where the timeline is inactive. */
+		opacity: 0;
+		visibility: hidden;
+		animation: to-top-in linear both;
+		animation-timeline: scroll();
+		animation-range: 60vh 70vh;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.to-top {
+			animation-timing-function: steps(1, jump-end);
+		}
+	}
+
 	@media (prefers-reduced-motion: no-preference) {
 		/* The header's hairline appears and the bar with its contents shrinks
 		   once the page scrolls. */
@@ -1305,6 +1388,17 @@ html.lightbox-open {
 @keyframes header-line {
 	from {
 		border-bottom-color: transparent;
+	}
+}
+
+@keyframes to-top-in {
+	from {
+		opacity: 0;
+		visibility: hidden;
+	}
+	to {
+		opacity: 1;
+		visibility: visible;
 	}
 }
 

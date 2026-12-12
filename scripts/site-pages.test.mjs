@@ -53,7 +53,7 @@ for (const prefix of ["", "de/"]) {
     assert.ok(photosIntro.includes(`<p class="eyebrow">${strings["photos.eyebrow"].replace("&", "&amp;")}</p>`));
     assert.equal((photosIntro.match(/<h1 class="statement">[^<]*<span class="marker">[^<]+<\/span>[^<]*<\/h1>/g) ?? []).length, 1);
     assert.doesNotMatch(photos, /\[\[|\]\]/);
-    const paths = home.match(/<ul class="paths">([\s\S]*?)<\/ul>/)[1];
+    const paths = home.match(/<ul class="wrap paths">([\s\S]*?)<\/ul>/)[1];
     assert.deepEqual([...paths.matchAll(/<a href="([^"]+)"><h2>([^<]+)<svg[\s\S]*?<\/h2><p>([^<]+)<\/p><\/a>/g)].map((match) => match.slice(1)), [
       [`/${prefix}work/`, strings["nav.work"], strings["home.work"].replace("&", "&amp;")],
       [`/${prefix}photos/`, strings["nav.photos"], strings["home.photos"]],
@@ -151,6 +151,9 @@ test("all localized pages share one sticky header with navigation and controls",
       assert.match(header, new RegExp(`<a class="language-switch" href="[^"]+" hreflang="${other}" lang="${other}" aria-label="${other === "de" ? "Deutsch" : "English"}">${other.toUpperCase()}</a>`), file);
       assert.equal((header.match(/class="icon-btn theme-toggle"/g) ?? []).length, 1, file);
       assert.match(html, /<\/header>\s*(?:<!--[^>]*-->\s*)?<main /, file);
+      // The back-to-top link points at the body, so focus starts over at the skip link.
+      assert.match(html, /<body id="top">/, file);
+      assert.equal((html.match(/<a class="icon-btn to-top" href="#top" aria-label="[^"]+"/g) ?? []).length, 1, file);
       assert.equal((html.match(/<main /g) ?? []).length, 1, file);
       assert.equal((html.match(/<h1[ >]/g) ?? []).length, 1, file);
       assert.match(html, new RegExp(`<a class="skip" href="#${html.match(/<main [^>]*id="([^"]+)"/)[1]}">`), file);
