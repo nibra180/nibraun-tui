@@ -58,7 +58,7 @@ Screenshots als Fenster auf eigenen Fotos. Alle Stile stehen in `css/site.css`.
 - `--paper` steht auch in `partials/theme-init.twig` und `js/theme.js` (für `theme-color`). Bei einer Änderung
   alle drei Stellen anpassen; ein Test vergleicht sie.
 - Farbschema: `partials/theme-init.twig` setzt `data-theme` und `data-theme-choice` vor dem ersten Zeichnen.
-  Standard ist das Schema des Geräts. Der Knopf in der Kopfleiste öffnet ein Menü mit Hell und Dunkel und zeigt das gerade genutzte Schema (`partials/theme-controls.twig`, auch in der Lightbox; Escape schließt dort nur das Menü). `localStorage` speichert nur Hell oder Dunkel
+  Standard ist das Schema des Geräts. Ein Klick auf den Knopf in der Kopfleiste wechselt zwischen Hell und Dunkel; das Symbol zeigt das gerade genutzte Schema (`partials/theme-controls.twig`, auch in der Lightbox). `localStorage` speichert nur Hell oder Dunkel
   unter dem Schlüssel `theme`.
 - Schrift: Die Größe von `html` wächst mit der Breite, deshalb Größen in `em` oder `rem` angeben. Es gibt drei Stufen:
   `.statement` für den Seitentitel, Fließtext, 0,8 em für Bildunterschriften und Fußzeile. Überschriften mit Gewicht 500.
@@ -68,7 +68,7 @@ Screenshots als Fenster auf eigenen Fotos. Alle Stile stehen in `css/site.css`.
   Körnung liegt über `.stage` und `.plate`. Unter 720 px zeigt `.stage` das Fenster vollständig.
 - Wallpaper: Das Feld `wallpaper` in `projects.json` nennt Galerie und Datei. Der erste Screenshot dieses Projekts
   steht auf dem Foto, die Bildunterschrift verlinkt zur Galerie. Nicht im Template festlegen.
-- Kopfleiste auf allen Seiten, oben fixiert: Name, Navigation, Sprachumschalter EN/DE und Schema-Knopf.
+- Kopfleiste auf allen Seiten, oben fixiert: Name, Navigation, ein Link zur anderen Sprache (zeigt „DE“ bzw. „EN“) und Schema-Knopf.
   Unter 560 px entfällt der Name, damit die Leiste einzeilig bleibt.
 - Work: Jeder Screenshot verlinkt auf sein Bild in voller Größe (neuer Tab).
   Projekte ohne Wallpaper zeigen Text und ersten Screenshot nebeneinander.

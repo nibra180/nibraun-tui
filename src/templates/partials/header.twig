@@ -9,15 +9,11 @@
       </ul>
     </nav>
     <div class="site-controls">
-      <nav class="language-switch" aria-label="{{ t('nav.language') }}">
-        {% if lang == 'en' %}
-        <span aria-current="true">EN</span>
-        <a href="{{ dePath }}" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
-        {% else %}
-        <a href="{{ enPath }}" hreflang="en" lang="en" aria-label="English">EN</a>
-        <span aria-current="true">DE</span>
-        {% endif %}
-      </nav>
+      {% if lang == 'en' %}
+      <a class="language-switch" href="{{ dePath }}" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
+      {% else %}
+      <a class="language-switch" href="{{ enPath }}" hreflang="en" lang="en" aria-label="English">EN</a>
+      {% endif %}
       {% include 'theme-controls.twig' %}
     </div>
   </div>

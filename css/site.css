@@ -186,6 +186,17 @@ a:hover {
 	text-decoration-color: currentColor;
 }
 
+/* At statement size a hairline in --line disappears, on the Work color fields most of all. */
+.statement a {
+	text-decoration-thickness: 0.06em;
+	text-decoration-color: color-mix(in oklab, var(--ink) 45%, transparent);
+	text-underline-offset: 0.14em;
+}
+
+.statement a:hover {
+	text-decoration-color: currentColor;
+}
+
 button {
 	margin: 0;
 	padding: 0;
@@ -292,8 +303,7 @@ button {
 }
 
 /* Sizes in em, so the whole bar scales with the font size of .wrap when it shrinks. */
-.site-header a,
-.language-switch span {
+.site-header a {
 	display: inline-flex;
 	align-items: center;
 	min-height: 2.75em;
@@ -318,8 +328,7 @@ button {
 }
 
 .site-nav ul,
-.site-controls,
-.language-switch {
+.site-controls {
 	display: flex;
 	align-items: center;
 }
@@ -329,13 +338,13 @@ button {
 }
 
 .site-nav a,
-.language-switch a {
+.language-switch {
 	color: var(--muted);
 }
 
 .site-nav a:hover,
 .site-nav a[aria-current],
-.language-switch a:hover {
+.language-switch:hover {
 	color: var(--ink);
 }
 
@@ -343,13 +352,14 @@ button {
 	gap: 0.25rem;
 }
 
-.language-switch > * {
+/* One link to the other language, labeled with that language. */
+.language-switch {
 	justify-content: center;
-	min-width: 2rem;
+	min-width: 2.75em;
 	font-size: 0.8em;
 }
 
-/* The menu button shows the icon of the scheme in use. */
+/* One button switches between light and dark; the icon shows the scheme in use. */
 .theme-toggle span,
 :root:not([data-theme]) .theme-toggle {
 	display: none;
@@ -360,71 +370,8 @@ button {
 	display: block;
 }
 
-.site-controls .theme-menu {
+.site-controls .theme-toggle {
 	margin-right: -0.8rem;
-}
-
-.theme-menu {
-	position: relative;
-}
-
-/* Right edge in line with the icon, not with the larger button around it. */
-.theme-options {
-	position: absolute;
-	top: calc(100% + 0.25em);
-	right: 0.8em;
-	z-index: 6;
-	display: grid;
-	min-width: 10em;
-	padding: 0.3em;
-	border: 1px solid var(--line);
-	border-radius: calc(var(--radius) * 2);
-	background: var(--paper);
-	font-size: 0.8em;
-}
-
-.theme-options[hidden] {
-	display: none;
-}
-
-.theme-options button {
-	display: flex;
-	align-items: center;
-	gap: 0.6em;
-	min-height: 3em;
-	padding: 0 1em 0 0.6em;
-	border-radius: var(--radius);
-	color: var(--muted);
-	white-space: nowrap;
-	transition: color 0.32s var(--ease);
-}
-
-.theme-options button:hover,
-.theme-options button:focus-visible,
-.theme-options button[aria-checked='true'] {
-	color: var(--ink);
-}
-
-.theme-options button:hover,
-.theme-options button:focus-visible {
-	background: var(--plate);
-}
-
-.theme-options button:focus-visible {
-	outline-offset: -2px;
-}
-
-.theme-options svg {
-	width: 1.25em;
-	height: 1.25em;
-}
-
-.theme-options .check {
-	visibility: hidden;
-}
-
-.theme-options [aria-checked='true'] .check {
-	visibility: visible;
 }
 
 /* ==================== PAGE ==================== */

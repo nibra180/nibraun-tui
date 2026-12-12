@@ -10,8 +10,8 @@ as windows on my own photographs. The color tokens (`--paper`, `--ink`,
 `--muted`, `--line`, `--plate`) are at the top of the file.
 
 There is a light and a dark scheme. The first visit follows
-`prefers-color-scheme`. The button in the header opens a menu with light and dark
-that marks the scheme in use, and `localStorage` keeps an explicit choice under the key `theme`.
+`prefers-color-scheme`. The button in the header switches between light and dark
+and shows the scheme in use, and `localStorage` keeps an explicit choice under the key `theme`.
 `js/theme.js` applies the change.
 
 Work shows each project as a section with its description, year, type, stack
@@ -29,7 +29,7 @@ its full-resolution image in a new tab. Below the projects are experience, stack
 - Minimal gallery lightbox with keyboard navigation, image counter and optional captions; no animations or runtime dependencies
 - All content, JSON-LD (`ProfilePage`, `Person`, project list), `sitemap.xml`, `robots.txt` and `llms.txt` ship as static files, so crawlers without JavaScript see the full page
 - Light and dark scheme; the choice of system, light or dark is stored in `localStorage`
-- One sticky header bar with the name, the navigation, the EN/DE language toggle and the scheme button; below 560 px the name is hidden so the bar stays on one line
+- One sticky header bar with the name, the navigation, one link to the other language (DE or EN) and the scheme button; below 560 px the name is hidden so the bar stays on one line
 - Visible keyboard focus, enlarged touch targets for header controls and icon buttons, reduced-motion support
 - Static deployment and vanilla JavaScript, no browser runtime dependencies; browser logic handles the theme, the contour parallax on Home and Photos and the gallery
 

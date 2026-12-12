@@ -145,7 +145,10 @@ test("all localized pages share one sticky header with navigation and controls",
       const header = html.match(/<header class="site-header">[\s\S]*?<\/header>/)[0];
       assert.match(header, new RegExp(`<a class="site-name" href="/${prefix}">Niklas Braun</a>`), file);
       assert.equal((header.match(/<nav class="site-nav"/g) ?? []).length, 1, file);
-      assert.equal((header.match(/<nav class="language-switch"/g) ?? []).length, 1, file);
+      // One link to the other language instead of a list of both.
+      const other = locale === "de" ? "en" : "de";
+      assert.equal((header.match(/class="language-switch"/g) ?? []).length, 1, file);
+      assert.match(header, new RegExp(`<a class="language-switch" href="[^"]+" hreflang="${other}" lang="${other}" aria-label="${other === "de" ? "Deutsch" : "English"}">${other.toUpperCase()}</a>`), file);
       assert.equal((header.match(/class="icon-btn theme-toggle"/g) ?? []).length, 1, file);
       assert.match(html, /<\/header>\s*(?:<!--[^>]*-->\s*)?<main /, file);
       assert.equal((html.match(/<main /g) ?? []).length, 1, file);

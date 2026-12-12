@@ -37,7 +37,7 @@ test("Twig inheritance and shared includes produce the page layout", () => {
   const html = renderTemplate("pages/photos.twig", context);
   assert.equal((html.match(/class="site-header"/g) ?? []).length, 1);
   assert.equal((html.match(/class="site-footer"/g) ?? []).length, 1);
-  assert.equal((html.match(/function syncThemeMenus/g) ?? []).length, 1);
+  assert.equal((html.match(/function syncThemeToggles/g) ?? []).length, 1);
   assert.equal((html.match(/import \{ onThemeChange, setTheme, theme \} from "\/js\/theme\.js\?v=[0-9a-f]{10}";/g) ?? []).length, 1);
   assert.equal((html.match(/<link rel="stylesheet"/g) ?? []).length, 1, "one stylesheet, no CSS build");
   assert.match(html, /<link rel="stylesheet" href="\/css\/site\.css\?v=[0-9a-f]{10}" \/>/);
@@ -63,45 +63,20 @@ test("the lightbox visibly explains backdrop dismissal in both languages", () =>
   }
 });
 
-test("theme menus show the scheme in use, choose light or dark and stay synchronized", () => {
-  // A first visit follows the device, here a light one; theme.js reports the scheme in use as dark.
+test("theme toggles switch between light and dark through theme.js and stay synchronized", () => {
+  // A first visit follows the device, here a light one.
   const state = { choice: "system", dark: false };
   const choices = [];
   const listeners = [];
-  const documentListeners = {};
-  let focused = null;
-  const element = (props = {}) => ({
-    attributes: {}, listeners: {}, dataset: {}, hidden: false, ...props,
+  const toggles = Array.from({ length: 2 }, () => ({
+    attributes: {},
+    dataset: { label: "Color scheme", light: "Light", dark: "Dark" },
     setAttribute(name, value) { this.attributes[name] = value; },
-    getAttribute(name) { return this.attributes[name] ?? null; },
-    addEventListener(type, listener) { this.listeners[type] = listener; },
-    focus() { focused = this; },
-    dispatch(type, event = {}) {
-      const record = { target: this, defaultPrevented: false, propagationStopped: false, ...event,
-        preventDefault() { this.defaultPrevented = true; }, stopPropagation() { this.propagationStopped = true; } };
-      this.listeners[type]?.(record);
-      return record;
-    },
-  });
-  const menus = Array.from({ length: 2 }, () => {
-    const button = element({ dataset: { label: "Color scheme", light: "Light", dark: "Dark" } });
-    const options = ["light", "dark"].map((choice) => element({ dataset: { themeOption: choice } }));
-    const list = element({ hidden: true, querySelectorAll: () => options });
-    const parts = [button, list, ...options];
-    const menu = element({
-      querySelector: (selector) => selector === "[data-theme-toggle]" ? button : list,
-      querySelectorAll: () => options,
-      contains: (node) => parts.includes(node),
-    });
-    return { menu, button, list, options };
-  });
+    addEventListener(type, listener) { this.click = listener; },
+  }));
   const themeScript = new Script(readFileSync(new URL("../src/templates/partials/theme-script.twig", import.meta.url), "utf8"));
   themeScript.runInNewContext({
-    document: {
-      documentElement: {}, querySelectorAll: () => menus.map(({ menu }) => menu),
-      addEventListener: (type, listener) => { documentListeners[type] = listener; },
-      removeEventListener: (type) => { delete documentListeners[type]; },
-    },
+    document: { documentElement: {}, querySelectorAll: () => toggles },
     // Stands in for js/theme.js, which stores the choice and sets data-theme.
     theme: () => state,
     setTheme: (choice) => {
@@ -111,52 +86,17 @@ test("theme menus show the scheme in use, choose light or dark and stay synchron
     },
     onThemeChange: (listener) => listeners.push(listener),
   });
-  const [first, second] = menus;
   assert.deepEqual(choices, [], "initialization does not store a preference");
-  assert.ok(menus.every(({ button }) => button.attributes["aria-label"] === "Color scheme: Light"));
-  assert.deepEqual(first.options.map((option) => option.attributes["aria-checked"]), ["true", "false"]);
-  // A device switch to dark while the visitor has not chosen updates the menus.
+  assert.ok(toggles.every((toggle) => toggle.attributes["aria-label"] === "Color scheme: Light"));
+  // A device switch to dark while the visitor has not chosen updates every toggle.
   state.dark = true;
   listeners.forEach((listener) => listener());
-  assert.deepEqual(first.options.map((option) => option.attributes["aria-checked"]), ["false", "true"]);
-  state.dark = false;
-  listeners.forEach((listener) => listener());
-
-  // Opening focuses the current choice; arrow keys move and wrap.
-  first.button.dispatch("click");
-  assert.equal(first.list.hidden, false);
-  assert.equal(first.button.attributes["aria-expanded"], "true");
-  assert.equal(focused, first.options[0]);
-  assert.ok(first.list.dispatch("keydown", { key: "ArrowUp", target: first.options[0] }).defaultPrevented);
-  assert.equal(focused, first.options[1]);
-  first.list.dispatch("keydown", { key: "Home", target: first.options[1] });
-  assert.equal(focused, first.options[0]);
-
-  // Choosing closes the menu, returns focus and updates every menu.
-  first.options[1].dispatch("click");
-  assert.deepEqual(choices, ["dark"]);
-  assert.equal(first.list.hidden, true);
-  assert.equal(first.button.attributes["aria-expanded"], "false");
-  assert.equal(focused, first.button);
-  assert.ok(menus.every(({ button }) => button.attributes.title === "Color scheme: Dark"));
-  assert.deepEqual(second.options.map((option) => option.attributes["aria-checked"]), ["false", "true"]);
-
-  // Escape closes only the menu, so an open lightbox stays open.
-  second.button.dispatch("keydown", { key: "ArrowDown" });
-  assert.equal(focused, second.options[0]);
-  const escape = second.list.dispatch("keydown", { key: "Escape", target: second.options[0] });
-  assert.ok(escape.defaultPrevented && escape.propagationStopped);
-  assert.equal(second.list.hidden, true);
-  assert.equal(focused, second.button);
-
-  // A pointer press outside closes without moving focus.
-  second.button.dispatch("click");
-  focused = null;
-  documentListeners.pointerdown({ target: {} });
-  assert.equal(second.list.hidden, true);
-  assert.equal(focused, null);
-  assert.equal(documentListeners.pointerdown, undefined);
-  assert.deepEqual(choices, ["dark"]);
+  assert.ok(toggles.every((toggle) => toggle.attributes.title === "Color scheme: Dark"));
+  toggles[1].click();
+  assert.ok(toggles.every((toggle) => toggle.attributes["aria-label"] === "Color scheme: Light"));
+  toggles[0].click();
+  assert.ok(toggles.every((toggle) => toggle.attributes["aria-label"] === "Color scheme: Dark"));
+  assert.deepEqual(choices, ["light", "dark"]);
 });
 
 test("Twig autoescapes text and attributes without double escaping", () => {
