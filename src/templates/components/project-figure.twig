@@ -1,13 +1,13 @@
 {# One screenshot as a window: on the project's wallpaper photo (stage) or on tinted paper (plate). #}
 {% set onWallpaper = lead and project.wallpaper %}
 <figure{% if lead %} class="figure"{% endif %}>
-  <a class="{{ onWallpaper ? 'stage' : 'plate' }}" href="{{ href }}"{% if opensDialog %} target="_blank" rel="noopener noreferrer" data-project-dialog="{{ project.dialogId }}" data-project-screen="{{ screenIndex }}"{% endif %}>
+  <a class="{{ onWallpaper ? 'stage' : 'plate' }}" href="{{ screenshot.full }}" target="_blank" rel="noopener noreferrer">
     {% if onWallpaper %}<span class="wallpaper">{% include 'picture.twig' with {picture: project.wallpaper.picture} %}</span>{% endif %}
     <img class="window" src="{{ screenshot.src }}" srcset="{{ screenshot.srcset }}" sizes="{{ sizes }}" width="{{ screenshot.width }}" height="{{ screenshot.height }}" alt="{{ t(screenshot.altKey) }}" loading="{{ eager ? 'eager' : 'lazy' }}"{% if eager %} fetchpriority="high"{% endif %} decoding="async" />
   </a>
   {% if screenshot.captionKey or onWallpaper %}
   <figcaption>
-    <span>{% if showName %}{{ project.name }}{% if screenshot.captionKey %} · {% endif %}{% endif %}{% if screenshot.captionKey %}{{ t(screenshot.captionKey) }}{% endif %}</span>
+    <span>{% if screenshot.captionKey %}{{ t(screenshot.captionKey) }}{% endif %}</span>
     {% if onWallpaper %}<span>{{ t('work.wallpaper') }}: <a href="{{ project.wallpaper.href }}">{{ t(project.wallpaper.titleKey) }}{% if project.wallpaper.year %}, {{ project.wallpaper.year }}{% endif %}</a></span>{% endif %}
   </figcaption>
   {% endif %}

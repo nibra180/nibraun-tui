@@ -21,6 +21,17 @@ export function asset(path) {
 
 export const scriptJson = (value) => JSON.stringify(value).replace(/</g, "\\u003c");
 
+const escapeHtml = (text) => text.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
+
+// HTML for a translation with highlighted phrases: escaped text, [[…]] as a marker span.
+export function markedTranslator(translations, locale) {
+  return (key) => {
+    const value = translations[locale]?.[key];
+    if (typeof value !== "string" || value === "") throw new Error(`Missing translation "${key}" for locale "${locale}"`);
+    return escapeHtml(value).replace(/\[\[(.+?)\]\]/g, '<span class="marker">$1</span>');
+  };
+}
+
 export function renderTemplate(name, context) {
   try {
     const template = Twig.twig({
@@ -35,12 +46,11 @@ export function renderTemplate(name, context) {
       ogImage: false, ogLocale: null, ogLocaleAlternate: null,
       indexable: true, legacyPath: null, jsonLd: null,
       footerWarikoda: false, backPath: null, asset,
-      // Screenshot windows: on the wallpaper stage, beside the text, in rows of two or three, in the dialog.
+      // Screenshot windows: on the wallpaper stage, beside the text, in rows of two or three.
       stageSizes: "(min-width: 2400px) 1110px, (min-width: 721px) 74vw, 86vw",
       splitSizes: "(min-width: 2400px) 800px, (min-width: 721px) 48vw, 84vw",
       shotSizes: "(min-width: 2400px) 720px, (min-width: 721px) 43vw, 88vw",
       shotSizesThree: "(min-width: 2400px) 460px, (min-width: 721px) 27vw, 88vw",
-      dialogSizes: "(min-width: 1250px) 1100px, 90vw",
       ...legalPaths(context.lang ?? "en"),
       ...context,
     }));

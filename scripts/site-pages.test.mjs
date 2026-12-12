@@ -39,7 +39,7 @@ for (const prefix of ["", "de/"]) {
       assert.doesNotMatch(html, /github-project-meta\.js|api\.github\.com|data-github-repo|id="repoStrings"/);
     }
 
-    // Home: statement, then the featured project on its wallpaper, then one random Dolomiti photo.
+    // Home: statement, then one column each linking to Work and Photos.
     // Both statements highlight two phrases from [[…]] in translations.json; no brackets reach the page.
     assert.match(home, /<main id="home">[\s\S]*?<h1 class="statement"><span class="sr-only">Niklas Braun\. <\/span>[\s\S]+?<\/h1>/);
     for (const page of [home, work]) {
@@ -47,25 +47,20 @@ for (const prefix of ["", "de/"]) {
       assert.equal((statement.match(/<span class="marker">[^<]+<\/span>/g) ?? []).length, 2);
       assert.doesNotMatch(page, /\[\[|\]\]/);
     }
-    assert.match(home, new RegExp(`<a class="stage" href="/${prefix}work/#${slug(workProjects[0].name)}">`));
+    // Photos: the same contour lines as Home behind a one-line eyebrow and a statement with one marker.
+    const photosIntro = photos.match(/<section class="wrap intro has-topo">([\s\S]*?)<\/section>/)[1];
+    assert.match(photosIntro, /<div class="intro-topo" aria-hidden="true">/);
+    assert.ok(photosIntro.includes(`<p class="eyebrow">${strings["photos.eyebrow"].replace("&", "&amp;")}</p>`));
+    assert.equal((photosIntro.match(/<h1 class="statement">[^<]*<span class="marker">[^<]+<\/span>[^<]*<\/h1>/g) ?? []).length, 1);
+    assert.doesNotMatch(photos, /\[\[|\]\]/);
+    const paths = home.match(/<ul class="paths">([\s\S]*?)<\/ul>/)[1];
+    assert.deepEqual([...paths.matchAll(/<a href="([^"]+)"><h2>([^<]+)<svg[\s\S]*?<\/h2><p>([^<]+)<\/p><\/a>/g)].map((match) => match.slice(1)), [
+      [`/${prefix}work/`, strings["nav.work"], strings["home.work"].replace("&", "&amp;")],
+      [`/${prefix}photos/`, strings["nav.photos"], strings["home.photos"]],
+    ]);
+    assert.doesNotMatch(home, /<picture>|class="stage"|class="rows"/);
     for (const project of workProjects) {
-      assert.ok(home.includes(`<li><a href="/${prefix}work/#${slug(project.name)}">${project.name}</a>`), project.name);
       assert.ok(work.includes(`<section class="wrap section" id="${slug(project.name)}"`), project.name);
-    }
-    const homePhotos = JSON.parse(home.match(/<script type="application\/json" id="homePhotos">([\s\S]*?)<\/script>/)[1]);
-    // Only landscape Dolomiti photos that are not a project wallpaper.
-    const dolomiti = projects.find((project) => project.slug === "dolomiti");
-    const wallpaper = firstImageSource(home.slice(home.indexOf('<a class="stage"')));
-    const dolomitiGallery = read(`${prefix}photos/dolomiti/index.html`);
-    const dolomitiCaption = strings[dolomiti.titleKey] + (dolomiti.year ? `, ${dolomiti.year}` : "");
-    assert.ok(homePhotos.length > 0);
-    for (const photo of homePhotos) {
-      assert.equal(photo.caption, dolomitiCaption);
-      const source = firstImageSource(photo.picture);
-      assert.ok(dolomitiGallery.includes(source), `${source} is not a Dolomiti photo`);
-      assert.notEqual(source, wallpaper, `${source} is already the Drift wallpaper`);
-      const [width, height] = photo.picture.match(/ width="(\d+)" height="(\d+)"/).slice(1).map(Number);
-      assert.ok(width > height, `${source} is not landscape`);
     }
     for (const project of projects) {
       const gallery = read(`${prefix}photos/${project.slug}/index.html`);
@@ -78,18 +73,10 @@ for (const prefix of ["", "de/"]) {
       assert.ok(gallery.includes(`${label}</span>`), `Missing photo count in ${project.slug}`);
       assert.equal(firstImageSource(card), firstImageSource(gallery));
       assert.ok(card.includes(`href="/${prefix}photos/${project.slug}/"`));
-      assert.ok(card.includes(`>${title}</h2>`));
+      assert.match(card, new RegExp(`>${title}<svg[^>]*aria-hidden="true"[\\s\\S]*?</svg>\\s*</h2>`));
       assert.ok(card.includes(`<span class="count">${label}</span>`));
       assert.equal(card.includes(`<span class="year">${project.year}</span>`), Boolean(project.year));
-      assert.ok(home.includes(`<li><a href="/${prefix}photos/${project.slug}/">${title}</a><span class="kind">${label}</span>`));
     }
-    for (const photo of homePhotos) {
-      assert.match(photo.picture, /<picture>/);
-      assert.match(photo.picture, /alt="[^"]+"/);
-      assert.equal([...photo.picture.matchAll(/ sizes="([^"]+)"/g)].length, 3, "AVIF, WebP and JPEG all declare sizes");
-    }
-    assert.match(home, new RegExp(`<a class="photo wide" href="/${prefix}photos/" data-home-photo><noscript>\\s*<picture>`));
-    assert.match(home, /<span data-home-photo-caption>[^<]+<\/span>/);
     assert.doesNotMatch(home, /<dialog|github-project-meta\.js/);
     assert.match(home, new RegExp(`href="/${prefix}" aria-current="page"`));
 
@@ -112,19 +99,18 @@ for (const prefix of ["", "de/"]) {
       const section = sectionOf(work, project);
       assert.equal(project.screenshots, undefined, `${project.name}: color fields replace screenshots`);
       assert.equal((section.match(/class="photo wide glow-field" aria-hidden="true"/g) ?? []).length, 1);
-      assert.doesNotMatch(section, /<img|data-project-dialog/);
+      assert.doesNotMatch(section, /<img/);
     }
     for (const project of workProjects) {
       const section = sectionOf(work, project);
       const shots = project.screenshots ?? [];
-      assert.equal((section.match(/data-project-dialog="/g) ?? []).length, shots.length, `${project.name}: every screenshot opens the dialog`);
-      shots.forEach((shot, index) => {
-        assert.ok(section.includes(`href="/img/projects/${shot.file}"`), shot.file);
-        assert.ok(section.includes(`data-project-screen="${index}"`));
-      });
-      if (shots.length) assert.ok(work.includes(`<dialog class="project-dialog" id="${slug(project.name)}-details"`));
+      // Every screenshot links to its full-size image in a new tab.
+      for (const shot of shots) {
+        assert.ok(section.includes(`href="/img/projects/${shot.file}" target="_blank" rel="noopener noreferrer"`), shot.file);
+      }
     }
     assert.doesNotMatch(work, /src="\/src\/images/, "screenshots come from the image pipeline");
+    assert.doesNotMatch(work, /<dialog|data-project-dialog/);
     assert.match(work, new RegExp(`href="/${prefix}work/" aria-current="page"`));
     assert.match(work, new RegExp(`rel="canonical" href="https://nibraun.de/${prefix}work/"`));
     assert.match(work, prefix === "" ? /href="\/de\/work\/" hreflang="de"/ : /href="\/work\/" hreflang="en"/);

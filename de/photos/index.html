@@ -43,7 +43,7 @@
 	})();
 </script>
     <link rel="preload" href="/css/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/site.css?v=4116986be4" />
+    <link rel="stylesheet" href="/css/site.css?v=bf98f7b5e8" />
         <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","@id":"https://nibraun.de/de/photos/#page","url":"https://nibraun.de/de/photos/","name":"Fotografie","description":"Private Fotoprojekte von Niklas Braun, hauptsächlich Naturfotografie.","inLanguage":"de","author":{"@type":"Person","name":"Niklas Braun","url":"https://nibraun.de/"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"ImageGallery","name":"Dolomiti","description":"2024 - Zwischen Wolken, Fels und Bergseen.","url":"https://nibraun.de/de/photos/dolomiti/"}},{"@type":"ListItem","position":2,"item":{"@type":"ImageGallery","name":"Sylt","description":"2023 - Dünen, Strand und Nordsee.","url":"https://nibraun.de/de/photos/sylt/"}},{"@type":"ListItem","position":3,"item":{"@type":"ImageGallery","name":"Norge","description":"2022 - Zwischen Fjorden, Wäldern und langen Sommerabenden.","url":"https://nibraun.de/de/photos/norge/"}},{"@type":"ListItem","position":4,"item":{"@type":"ImageGallery","name":"Brocken, Harz","description":"2021 - Verschneite Wälder und Abendlicht am See.","url":"https://nibraun.de/de/photos/brocken-harz/"}},{"@type":"ListItem","position":5,"item":{"@type":"ImageGallery","name":"MISC","description":"Einzelaufnahmen von Stadt, Musik und Natur.","url":"https://nibraun.de/de/photos/misc/"}}]}}</script>      </head>
   <body>
     <a class="skip" href="#photos">Zu den Fotos</a>
@@ -63,17 +63,58 @@
                 <a href="/photos/" hreflang="en" lang="en" aria-label="English">EN</a>
         <span aria-current="true">DE</span>
               </nav>
-      <button class="icon-btn theme-toggle" type="button" data-theme-toggle data-label="Farbschema" data-system="System" data-light="Hell" data-dark="Dunkel" aria-label="Farbschema"><span class="icon-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
-</span><span class="icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      <div class="theme-menu" data-theme-menu>
+  <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-haspopup="menu" aria-expanded="false" data-label="Farbschema" data-light="Hell" data-dark="Dunkel" aria-label="Farbschema"><span class="icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
 </span><span class="icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
 </span></button>
+  <div class="theme-options" role="menu" aria-label="Farbschema" hidden>
+        <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-theme-option="light"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+Hell</button>
+        <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-theme-option="dark"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+Dunkel</button>
+      </div>
+</div>
     </div>
   </div>
 </header>
     <main id="photos">
   <!-- ==================== INTRO ==================== -->
-  <section class="wrap intro">
-    <h1 class="statement">Fotografie</h1>
+  <section class="wrap intro has-topo">
+    
+<div class="intro-topo" aria-hidden="true">
+<svg class="topo" viewBox="0 0 1600 700" preserveAspectRatio="xMaxYMid slice" aria-hidden="true" focusable="false">
+<g data-k="1"><path style="--k:1" pathLength="1" d="M0 82l28 8 12 0 8-3 16-11 12-7 28-8 12-5 9-8 6-8 0-8-4-12-1-8 0-4 4-8M166 0l15 16 5 8 4 12 5 4 13 3 28-4 8 0 4 1 4 3 0 5-8 16-3 8-5 24-2 24 2 12 2 8 2 6 6 6 10 3 20 3 8 4 5 6 3 4 0 4-1 4-7 4-12 4-20 11-20 3-8 2-4 3-8 7-12 18-8 7-23 13-17 7-16 2-28 0-28 8-8 0-8-3-16-8-16-9-8-3-4 0-8 3-12 10M0 623l24-7 32-13 22-7 10-5 20-14 8-4 40-9 6-4 6-8 5-4 7-3 8 1 3 2 3 4 0 4-2 12 0 4 10 24 4 12 1 12-3 28 1 12 3 6 5 6 7 5 18 11 6 6 4 6"/></g>
+<g data-k="2"><path style="--k:2" pathLength="1" d="M333 0l11 4 24 0 4 2 4 3 4 7 1 8-2 8-7 16-3 8-1 8 2 12 2 5 4 3 4 2 16 2 4 1 4 3 3 4-1 8-9 24-4 24-6 20-2 12 0 8 1 8 4 8 10 16 2 8-2 8-8 16-2 8-1 8 2 16-2 8-6 8-15 12-16 9-24 7-12 8-8 9-7 11-14 36-5 8-6 5-8 3-8-1-24-7-8-1-8 1-8 2-20 10-9 8-3 5-1 7 1 7 3 5 8 8 17 9 16 13 8 4 8 2 24 0 8 2 10 6 6 8 2 8-2 24 2 12 5 8 5 6 7 6 5 3 4 1 8 0 20-5 8 0 12 5 20 14 4 2 4 0 8-5 16-15 7-4 9-2 8 1 24 10 20 7 12 8 5 4 6 8 9 17 4 6 7 5 9 3 32 2 8 3 4 3 4 3 3 6 7 24 3 4 7 5 10 3 30 6 12 0 8-1 24-13 8-1 8 0 12 3 24 11 20 7 13 8M27 432l9-3 16-1 20 4 9 4 5 4 2 4 1 8-1 8-1 4-3 4-4 4-8 3-20 1-8-2-4-3-10-11-8-12-2-4 0-4 2-4 5-4z"/></g>
+<g data-k="3"><path style="--k:3" pathLength="1" d="M554 0l-11 24-2 12 0 8 5 20 5 28 1 8-1 4-4 8-7 6-19 14-6 8-6 12-4 24-3 8-5 8-14 20-4 8 0 4 1 8 4 8 16 28 9 12 18 20 18 28 19 24 5 8 2 8 0 4-2 8-15 28-8 20-6 24-6 8-13 12-6 8 0 8 5 28 5 8 6 4 5 2 40 10 20 10 7 2 25 2 28 11 12 1 32-7 8 0 4 2 8 8 13 19 7 8 24 22 20 17 8 7 14 22 6 8 8 7 21 13 11 8"/></g>
+<g data-k="4"><path style="--k:4" pathLength="1" d="M612 0l-6 12-4 12-1 8 0 8 4 16 6 16 8 16 3 8 0 16-4 20-6 16-5 8-23 24-12 20-4 6-20 18-4 8 0 8 2 4 6 8 5 4 7 3 8 0 8-3 4-4 9-12 7-7 8-2 8-2 4 0 6 3 2 4 0 8-12 20 0 8 6 20 1 20 2 8 7 21 7 15 5 6 8 4 16 4 8 4 9 6 3 4 1 4 1 4-2 8-7 20-9 20-1 8 1 4 4 6 8 6 12 7 24 9 6 4 6 7 12 16 11 17 6 12 10 28 5 8 4 4 8 6 24 12 8 6 8 8 20 25 8 6 4 2 8 1 20-4 24-3 8 1 8 1 13 7 35 29 24 12 7 7 5 8M1535 0l25 29 8 9 12 8 20 9"/></g>
+<g data-k="5"><path class="ix" style="--k:5" pathLength="1" d="M1088 700l-8-8-39-28-15-8-22-7-11-5-25-17-28-17-12-5-32-5-10-4-6-3-8-8-12-17-8-9-8-6-20-12-15-13-32-40-9-13-7-15-1-12 1-8 7-24 2-8 0-8-2-8-11-28-7-44-4-12-12-24-9-24-4-16-3-24-6-16-8-17-20-23-4-8-1-4 0-4 3-16 1-8-9-32-1-12 3-24-5-28 0-4 3-8 5-8 7-8M1481 0l18 16 33 22 23 22 9 7 36 22"/></g>
+<g data-k="6"><path style="--k:6" pathLength="1" d="M1189 700l-9-4-32-18-17-14-11-7-8-3-32-8-32-13-40-12-8-4-7-5-17-19-12-9-12-5-28-4-12-5-8-5-8-7-23-26-21-16-4-4-7-8-5-12-8-22-10-22-3-8-1-8 1-36-1-8-3-12-22-60-5-9-16-23-7-12-5-12-2-12 0-12 3-40 5-12 10-20 2-12-2-17-10-23-2-8 1-8 4-16 2-12 0-24-3-24 1-4 4-4 20-12M1424 0l16 7 12 7 28 25 25 17 35 29 28 20 4 4 4 7 11 32 5 8 8 9"/></g>
+<g data-k="7"><path style="--k:7" pathLength="1" d="M1309 700l-13-10-8-4-32-11-27-15-30-12-27-16-28-12-16-4-36-1-12-2-16-5-32-12-12-7-24-24-12-9-16-7-28-10-8-5-7-6-17-20-16-13-8-8-4-6-2-5-1-8 1-20-3-12-23-48-17-32-7-18-12-40-6-18-6-11-12-17-5-12 0-12 3-12 5-12 15-24 4-12 1-12 0-36 1-8 3-8 5-8 20-20 10-12 8-12 11-20 7-8 8-6 8-4 8-3 12-3 12-1 16 0 40 6 16 5 18 10 10 2 12-1 8-1 8-4 16-11 8-3 8-1 20 2 12-1 12-2 24-6 8-1 12 1 28 6 12 4 24 11 12 3 12 0 28-5 12-2 40 0 24 1 20 5 24 9 52 26 17 12 40 36 7 8 8 12 9 20 7 12 11 12 25 24 12 16M1573 700l15-5 12-7"/></g>
+<g data-k="8"><path style="--k:8" pathLength="1" d="M1600 659l-12 10-16 7-16 3-36 4-44 12-12 3-24 2-36-3-36 2-12-1-8-1-8-4-38-25-26-13-26-15-38-18-9-6-19-17-8-5-8-4-20-6-16-2-12 0-28 3-16-1-16-4-20-10-16-10-20-17-12-9-36-20-8-7-7-11-9-16-11-28-8-16-12-20-17-24-6-12-19-52-13-32-16-48-1-12 2-12 9-25 4-15 4-36 5-16 7-14 15-22 9-10 8-6 28-10 8-4 16-12 4-2 8-3 12 0 8 2 24 9 12 3 12 2 12 0 67-9 13-4 28-11 16-3 12-1 16 2 40 10 20 2 32-1 52-7 20 0 16 4 17 5 31 14 34 14 10 6 7 6 25 27 9 13 12 24 7 12 8 8 20 16 12 12 18 20 22 27"/></g>
+<g data-k="9"><path style="--k:9" pathLength="1" d="M1600 594l-16 15-21 31-11 8-36 13-32 14-12 4-16 3-20 1-36-6-40-2-8-2-8-3-24-13-32-16-32-20-31-17-9-7-16-15-12-9-16-7-36-15-12-3-8 0-32 8-12 0-16-4-20-10-15-10-14-12-34-32-10-12-11-19-20-49-18-28-4-8-4-12-4-16 0-28-1-8-8-24-3-12 1-12 9-24 1-12-2-8-3-6-16-23-3-7-1-8 0-8 4-10 4-7 8-8 8-5 33-18 27-18 8-4 8-3 12 0 40 5 12 0 32-9 32-4 12-2 12-5 24-11 12-3 8-1 16 1 28 8 16 2 56 4 24-1 32-5 12 0 24 8 20 10 40 25 16 11 12 10 12 14 12 21 8 11 10 8 26 19 12 11 10 10 9 12 16 24 17 29"/></g>
+<g data-k="10"><path class="ix" style="--k:10" pathLength="1" d="M1159 92l13-2 12 0 12 3 24 8 12 2 28-1 36 1 48-6 8 0 12 4 20 11 32 20 28 15 8 6 8 8 17 23 11 11 16 13 28 17 8 7 10 12 9 20 19 64 6 24 2 12 0 32 2 44-6 64 0 20 3 32-3 12-5 8-13 16-16 23-8 9-11 8-39 24-18 9-16 3-20 1-36-8-32-4-12-2-50-23-14-8-52-36-28-25-16-10-56-25-20-7-28-6-8 0-20 2-8 0-12-4-12-8-20-18-32-35-9-12-7-16-12-44-6-12-12-20-4-8-2-8-2-12-2-44 2-16 8-32 1-16-3-12-13-24-2-8 1-8 2-4 6-8 6-5 12-7 12-5 12-4 16-1 48 4 12 0 12-3 20-10 8-2 28-5 8-2 39-16z"/></g>
+<g data-k="11"><path style="--k:11" pathLength="1" d="M1316 124l16-3 16 1 20 7 24 12 30 19 14 10 12 10 36 35 12 9 25 16 7 6 4 6 4 8 1 8 2 24 2 12 15 44 4 20 4 24 3 44 1 16-7 104-3 12-9 16-13 18-12 12-35 26-13 8-8 4-8 2-16 2-16-2-32-9-26-5-22-8-36-17-12-7-15-12-32-28-22-20-15-10-36-14-52-23-32-16-32-11-28-13-12-6-12-8-9-7-7-8-5-8-4-12-8-36-2-8-6-12-15-24-4-8-3-12-1-16 2-16 14-52 3-20-1-8-1-8-4-8-11-16-1-4 0-4 2-4 5-4 4-2 8-2 8 1 20 5 8 1 28 1 12-2 40-10 40-5 12-4 20-8 8-2 8 0 8 2 28 12 8 1 8 1 16-2 44-7 32-8z"/></g>
+<g data-k="12"><path style="--k:12" pathLength="1" d="M1325 144l15-2 16 3 20 8 20 11 36 26 16 13 28 27 20 18 9 12 3 8 2 8 2 24 2 12 18 40 5 16 3 16 3 32 5 32 1 20-1 52-1 28-2 12-5 12-11 16-13 13-28 22-16 11-12 5-16 2-8 0-12-3-52-17-44-19-10-6-10-7-28-28-36-31-15-10-13-6-32-11-52-21-25-14-31-15-50-33-7-8-7-12-10-36-18-40-2-12 0-8 3-16 12-28 4-12 3-16 5-12 3-4 9-8 38-28 13-8 10-4 10-2 40-4 32-5 16 1 32 6 20-1 56-9 37-10z"/></g>
+<g data-k="13"><path style="--k:13" pathLength="1" d="M1324 164l16-2 16 2 12 4 20 11 40 28 16 13 17 20 17 24 7 16 6 36 3 12 17 48 6 44 14 48 2 16 2 28 0 28-3 16-4 11-8 12-12 12-16 13-20 13-12 5-16 2-12-1-12-4-56-26-31-13-13-10-24-23-28-23-36-24-20-8-60-20-12-5-48-28-16-11-27-24-7-8-6-9-16-34-7-17-3-12-1-12 0-8 3-8 4-9 7-11 15-20 18-28 15-20 11-12 10-7 8-3 12-3 56-6 16 1 36 5 16-1 52-9 36-9z"/></g>
+<g data-k="14"><path style="--k:14" pathLength="1" d="M1317 184l15-2 12 0 12 2 8 3 36 20 20 13 14 12 8 12 15 32 8 24 8 44 18 80 6 16 15 28 5 12 4 28 2 24-2 16-3 12-6 10-9 10-15 13-16 9-12 4-12 1-8-1-12-3-12-5-12-6-40-28-29-16-27-21-61-39-15-8-20-8-44-12-20-8-56-38-12-10-10-12-13-16-9-14-8-14-5-12-3-12 0-8 1-8 4-12 10-16 13-19 35-41 9-8 12-7 12-5 12-3 20-4 12-1 20 2 32 6 16 0 77-16z"/></g>
+<g data-k="15"><path class="ix" style="--k:15" pathLength="1" d="M1311 204l25-3 12 1 8 2 24 11 20 11 12 10 8 9 6 11 4 12 11 48 3 36-1 44 2 16 3 12 4 8 21 28 7 8 12 11 8 10 4 9 3 10 3 16 0 16-2 12-6 12-6 8-12 10-12 7-12 3-12 0-12-3-12-5-8-4-10-8-9-12-16-28-9-10-12-6-28-11-24-6-12-5-56-30-16-7-12-4-36-10-12-5-12-6-48-36-21-20-13-16-10-16-6-12-2-12 1-12 5-12 9-16 12-16 13-14 20-17 16-12 12-6 20-6 12-2 8-1 16 3 28 8 16 1 71-14z"/></g>
+<g data-k="16"><path style="--k:16" pathLength="1" d="M1158 224l14-3 12 0 12 2 31 9 17 2 48-5 36-7 16-1 12 3 24 12 13 8 8 8 4 8 4 12 6 60 0 52-2 16-3 12-5 12-5 8-12 12-36 21-16 6-12 2-12 0-12-1-12-3-16-7-28-15-20-9-60-22-20-13-36-28-12-11-12-14-8-14-3-8-2-8 1-8 1-8 7-16 12-16 20-19 28-20 18-9zM1467 516l5-2 8-2 4 0 4 2 4 4 3 6 2 8 1 8-1 8-5 12-4 6-7 6-5 4-8 3-12 0-12-3-12-8-6-8-2-8 0-4 4-7 5-5 15-10 19-10z"/></g>
+<g data-k="17"><path style="--k:17" pathLength="1" d="M1168 236l12-2 12 1 36 10 20 3 52 2 40-4 8 0 8 2 9 4 7 5 8 8 4 7 4 12 7 52 1 40-1 12-2 8-6 12-7 8-5 4-7 4-24 10-24 12-8 3-12 1-16-2-12-4-23-12-33-15-48-17-16-9-20-14-19-17-11-12-5-8-4-8-3-12 0-8 2-8 7-16 13-16 16-14 20-14 12-6 8-2zM1470 536l6-1 4 1 4 4 1 8-1 8-4 5-4 4-8 3-8-1-4-3-3-4-1-4 0-4 2-4 3-4 7-5 6-3z"/></g>
+<g data-k="18"><path style="--k:18" pathLength="1" d="M1165 252l11-3 16 0 44 11 12 1 88 7 8 2 6 2 5 4 4 4 5 8 3 8 9 36 1 12 0 12-1 15-2 9-2 6-4 6-8 7-8 5-40 19-12 4-8 1-8 0-12-3-62-25-38-13-12-5-20-13-10-9-8-8-11-16-4-12 0-12 3-12 10-16 12-12 16-12 17-8zM1471 552l1-1 1 1 0 4-1 1-2-1 1-4z"/></g>
+<g data-k="19"><path style="--k:19" pathLength="1" d="M1174 264l14-2 12 1 48 9 64 7 12 2 8 3 6 4 5 4 7 12 4 12 2 12 1 16-2 16-6 12-7 8-21 16-17 9-12 4-8 1-8-1-12-3-51-18-45-14-18-10-14-12-9-12-5-12-1-12 3-12 8-13 12-12 16-10 14-5z"/></g>
+<g data-k="20"><path class="ix" style="--k:20" pathLength="1" d="M1179 276l13-2 12 1 48 7 48 5 16 5 8 4 5 4 6 8 4 12 1 12 0 8-2 8-6 12-10 12-14 11-12 6-8 3-8 1-16-2-44-12-44-12-16-7-10-8-8-8-6-12-2-12 2-12 8-12 8-8 12-7 15-5z"/></g>
+<g data-k="21"><path style="--k:21" pathLength="1" d="M1179 288l17-3 24 1 72 9 12 4 10 5 7 8 4 8 1 8-1 12-5 11-7 9-9 7-12 7-8 2-8 1-16-1-72-14-12-4-12-6-9-8-5-8-3-8-1-8 1-4 3-8 7-8 11-8 11-4z"/></g>
+<g data-k="22"><path style="--k:22" pathLength="1" d="M1189 296l19-3 28 2 48 7 12 4 8 4 6 6 4 8 0 8-2 8-5 8-7 7-8 4-12 4-8 1-12 0-56-6-20-5-12-7-7-6-5-8-1-8 1-7 4-7 7-6 9-5 9-3z"/></g>
+<g data-k="23"><path style="--k:23" pathLength="1" d="M1195 304l17-3 24 1 40 6 8 3 8 3 7 6 2 4 1 4-1 8-3 4-6 6-12 6-8 2-12 0-44-2-20-3-12-5-5-4-4-4-2-4-1-8 4-8 4-4 6-4 9-4z"/></g>
+<g data-k="24"><path style="--k:24" pathLength="1" d="M1217 308l19 0 20 3 18 5 10 5 3 3 1 4 0 4-2 4-5 4-5 3-8 2-8 1-28 0-24-2-12-3-7-5-3-4-1-4 0-4 3-4 4-4 8-5 8-2 9-1z"/></g>
+<g data-k="25"><path class="ix" style="--k:25" pathLength="1" d="M1210 316l10-2 16 0 12 2 14 4 7 4 3 4-1 4-6 4-5 2-12 1-20 1-16-2-8-2-5-4-2-4 1-4 4-4 8-4z"/></g>
+<g data-k="26"><path style="--k:26" pathLength="1" d="M1221 320l15 0 14 4 3 4-5 3-4 1-16 2-13-2-6-4 2-4 5-3 5-1z"/></g>
+</svg>
+</div>
+    <p class="eyebrow">Fotografie · Natur &amp; Landschaft</p>
+    <h1 class="statement">Meist <span class="marker">Landschaften</span>, die ich beim Wandern finde: in den Bergen, an der Küste und im Wald.</h1>
       </section>
   <!-- ==================== GALLERIES ==================== -->
     <div class="wrap galleries">
@@ -85,7 +126,8 @@
   <img src="/img/photos/b8dcf9caf687e96a7e10-1200.jpg" srcset="/img/photos/b8dcf9caf687e96a7e10-480.jpg 480w, /img/photos/b8dcf9caf687e96a7e10-800.jpg 800w, /img/photos/b8dcf9caf687e96a7e10-1200.jpg 1200w, /img/photos/b8dcf9caf687e96a7e10-1800.jpg 1800w, /img/photos/b8dcf9caf687e96a7e10-2560.jpg 2560w" sizes="(min-width: 2400px) 1528px, 92vw" width="6000" height="4000" alt="Ein Wanderweg führt über einen grasigen Hang zu Felsgipfeln im Nebel." loading="eager" fetchpriority="high" decoding="async" />
 </picture>
 </span>
-    <div class="gallery-title"><h2 id="gallery-dolomiti">Dolomiti</h2><span class="year">2024</span></div>
+    <div class="gallery-title"><h2 id="gallery-dolomiti">Dolomiti<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</h2><span class="year">2024</span></div>
   </a>
   <p>Zwischen Wolken, Fels und Bergseen. <span class="count">10 Fotos</span></p>
 </article>
@@ -97,7 +139,8 @@
   <img src="/img/photos/db0620fd41fb60d3d946-1200.jpg" srcset="/img/photos/db0620fd41fb60d3d946-480.jpg 480w, /img/photos/db0620fd41fb60d3d946-800.jpg 800w, /img/photos/db0620fd41fb60d3d946-1200.jpg 1200w, /img/photos/db0620fd41fb60d3d946-1800.jpg 1800w, /img/photos/db0620fd41fb60d3d946-2560.jpg 2560w" sizes="(min-width: 2400px) 750px, (min-width: 721px) 45vw, 92vw" width="5959" height="3973" alt="Eine Holztreppe führt durch grasbewachsene Dünen zu einer blauen Hütte mit Blick auf Strand und Meer." loading="lazy" decoding="async" />
 </picture>
 </span>
-    <div class="gallery-title"><h2 id="gallery-sylt">Sylt</h2><span class="year">2023</span></div>
+    <div class="gallery-title"><h2 id="gallery-sylt">Sylt<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</h2><span class="year">2023</span></div>
   </a>
   <p>Dünen, Strand und Nordsee. <span class="count">7 Fotos</span></p>
 </article>
@@ -109,7 +152,8 @@
   <img src="/img/photos/ebdda74a6e14dc92f21c-1200.jpg" srcset="/img/photos/ebdda74a6e14dc92f21c-480.jpg 480w, /img/photos/ebdda74a6e14dc92f21c-800.jpg 800w, /img/photos/ebdda74a6e14dc92f21c-1200.jpg 1200w, /img/photos/ebdda74a6e14dc92f21c-1800.jpg 1800w, /img/photos/ebdda74a6e14dc92f21c-2560.jpg 2560w" sizes="(min-width: 2400px) 750px, (min-width: 721px) 45vw, 92vw" width="6000" height="4000" alt="Hohe Kiefern an einem grasbewachsenen Hang mit Blick durch die Stämme auf Wasser und Berge." loading="lazy" decoding="async" />
 </picture>
 </span>
-    <div class="gallery-title"><h2 id="gallery-norge">Norge</h2><span class="year">2022</span></div>
+    <div class="gallery-title"><h2 id="gallery-norge">Norge<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</h2><span class="year">2022</span></div>
   </a>
   <p>Zwischen Fjorden, Wäldern und langen Sommerabenden. <span class="count">12 Fotos</span></p>
 </article>
@@ -121,7 +165,8 @@
   <img src="/img/photos/22385e710000878d0162-1200.jpg" srcset="/img/photos/22385e710000878d0162-480.jpg 480w, /img/photos/22385e710000878d0162-800.jpg 800w, /img/photos/22385e710000878d0162-1200.jpg 1200w, /img/photos/22385e710000878d0162-1800.jpg 1800w, /img/photos/22385e710000878d0162-2560.jpg 2560w" sizes="(min-width: 2400px) 750px, (min-width: 721px) 45vw, 92vw" width="6000" height="4000" alt="Schneebedecktes Holzschild des Nationalparks Harz unter einem hölzernen Dach." loading="lazy" decoding="async" />
 </picture>
 </span>
-    <div class="gallery-title"><h2 id="gallery-brocken-harz">Brocken, Harz</h2><span class="year">2021</span></div>
+    <div class="gallery-title"><h2 id="gallery-brocken-harz">Brocken, Harz<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</h2><span class="year">2021</span></div>
   </a>
   <p>Verschneite Wälder und Abendlicht am See. <span class="count">6 Fotos</span></p>
 </article>
@@ -133,7 +178,8 @@
   <img src="/img/photos/d61009fc864bf6cefee7-1200.jpg" srcset="/img/photos/d61009fc864bf6cefee7-480.jpg 480w, /img/photos/d61009fc864bf6cefee7-800.jpg 800w, /img/photos/d61009fc864bf6cefee7-1200.jpg 1200w, /img/photos/d61009fc864bf6cefee7-1800.jpg 1800w, /img/photos/d61009fc864bf6cefee7-2560.jpg 2560w" sizes="(min-width: 2400px) 750px, (min-width: 721px) 45vw, 92vw" width="6000" height="3376" alt="Schwarz-Weiß-Aufnahme der Elbphilharmonie und des Hamburger Hafens unter dunklen Wolken mit Sonnenstrahlen." loading="lazy" decoding="async" />
 </picture>
 </span>
-    <div class="gallery-title"><h2 id="gallery-misc">MISC</h2></div>
+    <div class="gallery-title"><h2 id="gallery-misc">MISC<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</h2></div>
   </a>
   <p>Einzelaufnahmen von Stadt, Musik und Natur. <span class="count">7 Fotos</span></p>
 </article>
@@ -153,22 +199,94 @@
     <script type="module">
       import { onThemeChange, setTheme, theme } from "/js/theme.js?v=0b4e9329bc";
       const root = document.documentElement;
-const themeToggles = [...document.querySelectorAll("[data-theme-toggle]")];
-const themeChoices = ["system", "light", "dark"];
-function syncThemeToggles() {
-  const { choice } = theme();
-  themeToggles.forEach((button) => {
-    const label = `${button.dataset.label}: ${button.dataset[choice]}`;
+const themeMenus = [...document.querySelectorAll("[data-theme-menu]")];
+// The menu shows the scheme in use. Until a visitor picks one, that is the device setting.
+function syncThemeMenus() {
+  const scheme = theme().dark ? "dark" : "light";
+  themeMenus.forEach((menu) => {
+    const button = menu.querySelector("[data-theme-toggle]");
+    const label = `${button.dataset.label}: ${button.dataset[scheme]}`;
     button.setAttribute("aria-label", label);
     button.setAttribute("title", label);
+    menu.querySelectorAll("[data-theme-option]").forEach((option) => {
+      option.setAttribute("aria-checked", String(option.dataset.themeOption === scheme));
+    });
   });
 }
-// Each click moves on to the next choice: system, light, dark.
-themeToggles.forEach((button) => button.addEventListener("click", () => {
-  setTheme(themeChoices[(themeChoices.indexOf(theme().choice) + 1) % themeChoices.length]);
-}));
-onThemeChange(syncThemeToggles);
-syncThemeToggles();
-          </script>
+// A menu button: the icon shows the current scheme, the menu lists light and dark.
+function setupThemeMenu(menu) {
+  const button = menu.querySelector("[data-theme-toggle]");
+  const list = menu.querySelector("[role='menu']");
+  const options = [...list.querySelectorAll("[data-theme-option]")];
+  const outside = (event) => { if (!menu.contains(event.target)) close(false); };
+  function open(index) {
+    list.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    const checked = options.findIndex((option) => option.getAttribute("aria-checked") === "true");
+    options[index ?? Math.max(checked, 0)].focus();
+    document.addEventListener("pointerdown", outside);
+  }
+  function close(returnFocus) {
+    if (list.hidden) return;
+    list.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    document.removeEventListener("pointerdown", outside);
+    if (returnFocus) button.focus();
+  }
+  button.addEventListener("click", () => (list.hidden ? open() : close(true)));
+  button.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    open(event.key === "ArrowDown" ? 0 : options.length - 1);
+  });
+  options.forEach((option) => option.addEventListener("click", () => {
+    setTheme(option.dataset.themeOption);
+    close(true);
+  }));
+  list.addEventListener("keydown", (event) => {
+    const index = options.indexOf(event.target);
+    const target = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: options.length - 1 }[event.key];
+    if (target !== undefined) {
+      event.preventDefault();
+      options[(target + options.length) % options.length].focus();
+    } else if (event.key === "Escape") {
+      // Inside the lightbox, Escape closes only the menu, not the dialog.
+      event.preventDefault();
+      event.stopPropagation();
+      close(true);
+    } else if (event.key === "Tab") close(false);
+  });
+  // Pointer clicks outside are handled above; Safari does not focus buttons on click.
+  menu.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget)) close(false);
+  });
+}
+themeMenus.forEach(setupThemeMenu);
+onThemeChange(syncThemeMenus);
+syncThemeMenus();
+      (() => {
+	const box = document.querySelector('.intro-topo');
+	if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+	// Contour parallax on the Home and Photos intros. Higher contours sit "closer" and move further:
+	// the lowest level moves 30 %, the summit up to 40 px sideways and 24 px vertically.
+	const layers = [...box.querySelectorAll('g')];
+	let frame = 0;
+	addEventListener('pointermove', (e) => {
+		if (frame) return;
+		frame = requestAnimationFrame(() => {
+			frame = 0;
+			const r = box.getBoundingClientRect();
+			if (r.bottom < 0) return;
+			const x = (e.clientX / innerWidth - 0.5) * 2;
+			const y = (e.clientY / innerHeight - 0.5) * 2;
+			for (const g of layers) {
+				const depth = 0.3 + 0.7 * g.dataset.k / 26;
+				g.style.transform = 'translate(' + (x * depth * 40).toFixed(2) + 'px,' + (y * depth * 24).toFixed(2) + 'px)';
+			}
+		});
+	}, { passive: true });
+})();
+    </script>
       </body>
 </html>

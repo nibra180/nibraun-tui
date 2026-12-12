@@ -45,7 +45,7 @@
 	})();
 </script>
     <link rel="preload" href="/css/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/site.css?v=4116986be4" />
+    <link rel="stylesheet" href="/css/site.css?v=bf98f7b5e8" />
         <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://nibraun.de/de/work/#page","url":"https://nibraun.de/de/work/","name":"Niklas Braun — Full-Stack Developer","description":"Niklas Braun ist Full-Stack Developer mit 8+ Jahren Erfahrung in Shopware 6, Flutter, Vue.js, TypeScript, PHP/Symfony und individuellen E-Commerce-Lösungen.","inLanguage":"de","mainEntity":{"@id":"https://nibraun.de/#person"}},{"@type":"Person","@id":"https://nibraun.de/#person","name":"Niklas Braun","url":"https://nibraun.de/","jobTitle":"Full-Stack-Entwickler","description":"Ich bin Full-Stack Developer mit Fokus auf Shopware 6. Ich entwickle Plugins, Themes und Schnittstellen, derzeit bei Sharpness Solutions. In meiner Freizeit arbeite ich an mobilen Apps und Open-Source-Projekten. Hier ist eine Auswahl meiner Projekte:","worksFor":{"@type":"Organization","name":"Sharpness Solutions GmbH","url":"https://sharpness.de"},"memberOf":{"@type":"Organization","name":"WariKoda","url":"https://github.com/WariKoda"},"address":{"@type":"PostalAddress","addressLocality":"Oldenburg","addressRegion":"Niedersachsen","addressCountry":"DE"},"knowsAbout":["Shopware 6","PHP","Symfony","Twig","Vue.js","TypeScript","TYPO3","Flutter","Dart","Riverpod","Drift (SQLite)","Supabase","Kotlin","Go","Rust","Node.js","Pi","Claude Code","Codex","Herdr","Docker Compose","DDEV","Neovim","Zed","PhpStorm","Git"],"sameAs":["https://github.com/nibra180","https://www.instagram.com/nibraun_/"]},{"@type":"ItemList","@id":"https://nibraun.de/de/work/#projects","name":"Projekte","itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/WariKoda/drift","programmingLanguage":"Go","name":"Drift","description":"TUI zum Browsen, Vergleichen und Synchronisieren von Dateien mit Remote-Hosts via SFTP/SSH und FTP, inklusive Diff-Ansicht und Sync-Richtung pro Datei.","url":"https://drift.warikoda.de","dateCreated":"2026","author":{"@id":"https://nibraun.de/#person"}}},{"@type":"ListItem","position":2,"item":{"@type":"SoftwareSourceCode","codeRepository":"https://github.com/WariKoda/WakoPluginAdminToolbar","programmingLanguage":"PHP","name":"Admin Toolbar","description":"Shopware 6 Plugin, das im Storefront eine Admin-Toolbar einblendet — ähnlich wie bei WordPress.","url":"https://github.com/WariKoda/WakoPluginAdminToolbar","dateCreated":"2026","author":{"@id":"https://nibraun.de/#person"}}}]}]}</script>      </head>
   <body>
     <a class="skip" href="#work">Zu den Projekten</a>
@@ -65,10 +65,19 @@
                 <a href="/work/" hreflang="en" lang="en" aria-label="English">EN</a>
         <span aria-current="true">DE</span>
               </nav>
-      <button class="icon-btn theme-toggle" type="button" data-theme-toggle data-label="Farbschema" data-system="System" data-light="Hell" data-dark="Dunkel" aria-label="Farbschema"><span class="icon-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
-</span><span class="icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      <div class="theme-menu" data-theme-menu>
+  <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-haspopup="menu" aria-expanded="false" data-label="Farbschema" data-light="Hell" data-dark="Dunkel" aria-label="Farbschema"><span class="icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
 </span><span class="icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
 </span></button>
+  <div class="theme-options" role="menu" aria-label="Farbschema" hidden>
+        <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-theme-option="light"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+Hell</button>
+        <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-theme-option="dark"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+Dunkel</button>
+      </div>
+</div>
     </div>
   </div>
 </header>
@@ -88,7 +97,7 @@
 </div>
   
 <figure class="figure">
-  <a class="stage" href="/img/projects/drift-diff.png" target="_blank" rel="noopener noreferrer" data-project-dialog="drift-details" data-project-screen="0">
+  <a class="stage" href="/img/projects/drift-diff.png" target="_blank" rel="noopener noreferrer">
     <span class="wallpaper"><picture>
   <source type="image/avif" srcset="/img/photos/add16ec0f87367567c4a-480.avif 480w, /img/photos/add16ec0f87367567c4a-800.avif 800w, /img/photos/add16ec0f87367567c4a-1200.avif 1200w, /img/photos/add16ec0f87367567c4a-1800.avif 1800w, /img/photos/add16ec0f87367567c4a-2560.avif 2560w" sizes="(min-width: 2400px) 1528px, 92vw" />
   <source type="image/webp" srcset="/img/photos/add16ec0f87367567c4a-480.webp 480w, /img/photos/add16ec0f87367567c4a-800.webp 800w, /img/photos/add16ec0f87367567c4a-1200.webp 1200w, /img/photos/add16ec0f87367567c4a-1800.webp 1800w, /img/photos/add16ec0f87367567c4a-2560.webp 2560w" sizes="(min-width: 2400px) 1528px, 92vw" />
@@ -111,7 +120,7 @@
     <div class="shots">
         
 <figure>
-  <a class="plate" href="/img/projects/drift-browser.png" target="_blank" rel="noopener noreferrer" data-project-dialog="drift-details" data-project-screen="1">
+  <a class="plate" href="/img/projects/drift-browser.png" target="_blank" rel="noopener noreferrer">
         <img class="window" src="/img/projects/drift-browser-1280.webp" srcset="/img/projects/drift-browser-640.webp 640w, /img/projects/drift-browser-1280.webp 1280w, /img/projects/drift-browser-1920.webp 1920w" sizes="(min-width: 2400px) 720px, (min-width: 721px) 43vw, 88vw" width="2736" height="1200" alt="Drifts Dateibrowser mit lokalen Dateien links und den Dateien des Staging-Servers rechts; markierte Dateien sind farbig hervorgehoben." loading="lazy" decoding="async" />
   </a>
     <figcaption>
@@ -120,7 +129,7 @@
   </figure>
         
 <figure>
-  <a class="plate" href="/img/projects/drift-dashboard.png" target="_blank" rel="noopener noreferrer" data-project-dialog="drift-details" data-project-screen="2">
+  <a class="plate" href="/img/projects/drift-dashboard.png" target="_blank" rel="noopener noreferrer">
         <img class="window" src="/img/projects/drift-dashboard-1280.webp" srcset="/img/projects/drift-dashboard-640.webp 640w, /img/projects/drift-dashboard-1280.webp 1280w, /img/projects/drift-dashboard-1920.webp 1920w" sizes="(min-width: 2400px) 720px, (min-width: 721px) 43vw, 88vw" width="2232" height="1056" alt="Drifts Projektübersicht mit vier Projekten, ihren lokalen Pfaden und Tastenkürzeln zum Öffnen, Anlegen und Bearbeiten." loading="lazy" decoding="async" />
   </a>
     <figcaption>
@@ -179,46 +188,6 @@
     </ul>
   </section>
 </main>
-
-<!-- ==================== PROJECT SCREENSHOTS ==================== -->
-<dialog class="project-dialog" id="drift-details" aria-labelledby="drift-details-title">
-  <div class="project-dialog-shell">
-    <div class="project-dialog-head">
-      <div class="project-dialog-title">
-        <h2 id="drift-details-title">Drift</h2>
-        <span class="muted">Go · TUI · 2026</span>
-      </div>
-      <button class="icon-btn project-dialog-close" type="button" aria-label="Projektdetails schließen" autofocus><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
-</button>
-    </div>
-    <div class="project-screens">
-  <div class="project-screens-stage">
-        <div class="project-slide" data-full-image="/img/projects/drift-diff.png" data-caption="Diff-Ansicht">
-      <img src="/img/projects/drift-diff-1280.webp" srcset="/img/projects/drift-diff-640.webp 640w, /img/projects/drift-diff-1280.webp 1280w, /img/projects/drift-diff-1920.webp 1920w" sizes="(min-width: 1250px) 1100px, 90vw" width="2736" height="1596" alt="Drifts Diff-Ansicht mit Dateiliste, Sync-Richtungen und farbig markierten Änderungen in einer PHP-Datei." loading="lazy" decoding="async" />
-    </div>
-        <div class="project-slide" data-full-image="/img/projects/drift-browser.png" data-caption="Dateibrowser" hidden>
-      <img src="/img/projects/drift-browser-1280.webp" srcset="/img/projects/drift-browser-640.webp 640w, /img/projects/drift-browser-1280.webp 1280w, /img/projects/drift-browser-1920.webp 1920w" sizes="(min-width: 1250px) 1100px, 90vw" width="2736" height="1200" alt="Drifts Dateibrowser mit lokalen Dateien links und den Dateien des Staging-Servers rechts; markierte Dateien sind farbig hervorgehoben." loading="lazy" decoding="async" />
-    </div>
-        <div class="project-slide" data-full-image="/img/projects/drift-dashboard.png" data-caption="Projektübersicht" hidden>
-      <img src="/img/projects/drift-dashboard-1280.webp" srcset="/img/projects/drift-dashboard-640.webp 640w, /img/projects/drift-dashboard-1280.webp 1280w, /img/projects/drift-dashboard-1920.webp 1920w" sizes="(min-width: 1250px) 1100px, 90vw" width="2232" height="1056" alt="Drifts Projektübersicht mit vier Projekten, ihren lokalen Pfaden und Tastenkürzeln zum Öffnen, Anlegen und Bearbeiten." loading="lazy" decoding="async" />
-    </div>
-      </div>
-    <div class="project-screens-controls" hidden>
-    <button class="icon-btn project-screens-previous" type="button" aria-label="Vorheriger Screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
-</button>
-    <div class="project-screens-status" role="status" aria-atomic="true">
-      <span class="project-screens-caption"></span>
-      <span class="project-screens-count muted num"></span>
-    </div>
-    <button class="icon-btn project-screens-next" type="button" aria-label="Nächster Screenshot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
-</button>
-  </div>
-  </div>
-    <p class="project-dialog-links">
-      <a class="screenshot-link" href="/img/projects/drift-diff.png" target="_blank" rel="noopener noreferrer">Screenshot vergrößern</a>
-      <a href="https://github.com/WariKoda/drift#readme" target="_blank" rel="noopener noreferrer">Dokumentation</a><a href="https://github.com/WariKoda/drift/releases" target="_blank" rel="noopener noreferrer">Releases</a>    </p>
-  </div>
-</dialog>
     <!-- ==================== FOOTER ==================== -->
     <footer class="site-footer">
   <div class="wrap">
@@ -233,101 +202,72 @@
     <script type="module">
       import { onThemeChange, setTheme, theme } from "/js/theme.js?v=0b4e9329bc";
       const root = document.documentElement;
-const themeToggles = [...document.querySelectorAll("[data-theme-toggle]")];
-const themeChoices = ["system", "light", "dark"];
-function syncThemeToggles() {
-  const { choice } = theme();
-  themeToggles.forEach((button) => {
-    const label = `${button.dataset.label}: ${button.dataset[choice]}`;
+const themeMenus = [...document.querySelectorAll("[data-theme-menu]")];
+// The menu shows the scheme in use. Until a visitor picks one, that is the device setting.
+function syncThemeMenus() {
+  const scheme = theme().dark ? "dark" : "light";
+  themeMenus.forEach((menu) => {
+    const button = menu.querySelector("[data-theme-toggle]");
+    const label = `${button.dataset.label}: ${button.dataset[scheme]}`;
     button.setAttribute("aria-label", label);
     button.setAttribute("title", label);
+    menu.querySelectorAll("[data-theme-option]").forEach((option) => {
+      option.setAttribute("aria-checked", String(option.dataset.themeOption === scheme));
+    });
   });
 }
-// Each click moves on to the next choice: system, light, dark.
-themeToggles.forEach((button) => button.addEventListener("click", () => {
-  setTheme(themeChoices[(themeChoices.indexOf(theme().choice) + 1) % themeChoices.length]);
-}));
-onThemeChange(syncThemeToggles);
-syncThemeToggles();
-      let openProjectDialog = null;
-let projectDialogOpener = null;
-const projectScreens = new Map();
-
-// Returns a function that shows the screenshot at an index; it does nothing for a single screenshot.
-function setupProjectScreens(dialog) {
-  const gallery = dialog.querySelector(".project-screens");
-  if (!gallery) return () => {};
-  const slides = [...gallery.querySelectorAll(".project-slide")];
-  if (slides.length < 2) return () => {};
-  const previous = gallery.querySelector(".project-screens-previous");
-  const next = gallery.querySelector(".project-screens-next");
-  const caption = gallery.querySelector(".project-screens-caption");
-  const count = gallery.querySelector(".project-screens-count");
-  const fullImageLink = dialog.querySelector(".screenshot-link");
-  let screenIndex = 0;
-  function showScreen(index) {
-    if (index < 0 || index >= slides.length) return;
-    screenIndex = index;
-    slides.forEach((slide, i) => { slide.hidden = i !== index; });
-    previous.disabled = index === 0;
-    next.disabled = index === slides.length - 1;
-    caption.textContent = slides[index].dataset.caption;
-    count.textContent = `${index + 1} / ${slides.length}`;
-    if (fullImageLink) fullImageLink.href = slides[index].dataset.fullImage;
+// A menu button: the icon shows the current scheme, the menu lists light and dark.
+function setupThemeMenu(menu) {
+  const button = menu.querySelector("[data-theme-toggle]");
+  const list = menu.querySelector("[role='menu']");
+  const options = [...list.querySelectorAll("[data-theme-option]")];
+  const outside = (event) => { if (!menu.contains(event.target)) close(false); };
+  function open(index) {
+    list.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    const checked = options.findIndex((option) => option.getAttribute("aria-checked") === "true");
+    options[index ?? Math.max(checked, 0)].focus();
+    document.addEventListener("pointerdown", outside);
   }
-  previous.addEventListener("click", () => showScreen(screenIndex - 1));
-  next.addEventListener("click", () => showScreen(screenIndex + 1));
-  dialog.addEventListener("keydown", (event) => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+  function close(returnFocus) {
+    if (list.hidden) return;
+    list.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    document.removeEventListener("pointerdown", outside);
+    if (returnFocus) button.focus();
+  }
+  button.addEventListener("click", () => (list.hidden ? open() : close(true)));
+  button.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
     event.preventDefault();
-    showScreen(screenIndex + (event.key === "ArrowRight" ? 1 : -1));
+    open(event.key === "ArrowDown" ? 0 : options.length - 1);
   });
-  dialog.addEventListener("close", () => showScreen(0));
-  showScreen(0);
-  gallery.querySelector(".project-screens-controls").hidden = false;
-  return showScreen;
+  options.forEach((option) => option.addEventListener("click", () => {
+    setTheme(option.dataset.themeOption);
+    close(true);
+  }));
+  list.addEventListener("keydown", (event) => {
+    const index = options.indexOf(event.target);
+    const target = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: options.length - 1 }[event.key];
+    if (target !== undefined) {
+      event.preventDefault();
+      options[(target + options.length) % options.length].focus();
+    } else if (event.key === "Escape") {
+      // Inside the lightbox, Escape closes only the menu, not the dialog.
+      event.preventDefault();
+      event.stopPropagation();
+      close(true);
+    } else if (event.key === "Tab") close(false);
+  });
+  // Pointer clicks outside are handled above; Safari does not focus buttons on click.
+  menu.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget)) close(false);
+  });
 }
-
-document.querySelectorAll(".project-dialog").forEach((dialog) => {
-  if (typeof dialog.showModal !== "function") return;
-  projectScreens.set(dialog, setupProjectScreens(dialog));
-  dialog.querySelector(".project-dialog-close").addEventListener("click", () => dialog.close());
-  let startedOnBackdrop = false;
-  dialog.addEventListener("pointerdown", (event) => { startedOnBackdrop = event.target === dialog; });
-  dialog.addEventListener("pointercancel", () => { startedOnBackdrop = false; });
-  dialog.addEventListener("click", (event) => {
-    if (event.button === 0 && startedOnBackdrop && event.target === dialog) dialog.close();
-    startedOnBackdrop = false;
-  });
-  dialog.addEventListener("close", () => {
-    if (openProjectDialog !== dialog) return;
-    openProjectDialog = null;
-    root.classList.remove("project-dialog-open");
-    projectDialogOpener?.focus({ preventScroll: true });
-    projectDialogOpener = null;
-  });
-});
-// Without dialog support the openers stay plain links to the full image.
-document.querySelectorAll("[data-project-dialog]").forEach((opener) => {
-  const dialog = document.getElementById(opener.dataset.projectDialog);
-  if (typeof dialog?.showModal !== "function") return;
-  opener.setAttribute("aria-haspopup", "dialog");
-  opener.setAttribute("aria-controls", dialog.id);
-  opener.addEventListener("click", (event) => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || openProjectDialog) return;
-    event.preventDefault();
-    projectDialogOpener = opener;
-    openProjectDialog = dialog;
-    // Each screenshot on the page opens the dialog at its own slide.
-    projectScreens.get(dialog)?.(Number(opener.dataset.projectScreen) || 0);
-    dialog.showModal();
-    root.classList.add("project-dialog-open");
-    dialog.querySelector(".project-dialog-close").focus({ preventScroll: true });
-  });
-});
-
-// VHS gradients behind the screenshots (js/tape.js); the module loads only where they appear.
+themeMenus.forEach(setupThemeMenu);
+onThemeChange(syncThemeMenus);
+syncThemeMenus();
+      // VHS gradients behind the screenshots (js/tape.js); the module loads only where they appear.
 const tapes = document.querySelectorAll(".plate");
 if (tapes.length) import("/js/tape.js?v=897b1e98fa").then(({ playTapes }) => playTapes(tapes));
     </script>

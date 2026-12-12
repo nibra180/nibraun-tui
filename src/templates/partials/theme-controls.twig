@@ -1,1 +1,8 @@
-<button class="icon-btn theme-toggle" type="button" data-theme-toggle data-label="{{ t('theme.label') }}" data-system="{{ t('theme.system') }}" data-light="{{ t('theme.light') }}" data-dark="{{ t('theme.dark') }}" aria-label="{{ t('theme.label') }}"><span class="icon-system">{% include '../icons/monitor.twig' %}</span><span class="icon-light">{% include '../icons/sun.twig' %}</span><span class="icon-dark">{% include '../icons/moon.twig' %}</span></button>
+<div class="theme-menu" data-theme-menu>
+  <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-haspopup="menu" aria-expanded="false" data-label="{{ t('theme.label') }}" data-light="{{ t('theme.light') }}" data-dark="{{ t('theme.dark') }}" aria-label="{{ t('theme.label') }}"><span class="icon-light">{% include '../icons/sun.twig' %}</span><span class="icon-dark">{% include '../icons/moon.twig' %}</span></button>
+  <div class="theme-options" role="menu" aria-label="{{ t('theme.label') }}" hidden>
+    {% for scheme, icon in {light: 'sun', dark: 'moon'} %}
+    <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-theme-option="{{ scheme }}"><span class="check">{% include '../icons/check.twig' %}</span>{% include '../icons/' ~ icon ~ '.twig' %}{{ t('theme.' ~ scheme) }}</button>
+    {% endfor %}
+  </div>
+</div>

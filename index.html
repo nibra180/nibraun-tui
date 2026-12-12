@@ -45,7 +45,7 @@
 	})();
 </script>
     <link rel="preload" href="/css/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/site.css?v=4116986be4" />
+    <link rel="stylesheet" href="/css/site.css?v=bf98f7b5e8" />
         <script>if (new URLSearchParams(location.search).get("lang") === "de") location.replace("/de/");</script>
         <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://nibraun.de/#page","url":"https://nibraun.de/","name":"Niklas Braun — Development & Photography","description":"I'm Niklas, a developer based in Oldenburg. I build software for the web and mobile. Away from the screen, I take my camera outside — preferably into the mountains.","inLanguage":"en","mainEntity":{"@id":"https://nibraun.de/#person"}},{"@type":"Person","@id":"https://nibraun.de/#person","name":"Niklas Braun","url":"https://nibraun.de/","jobTitle":"Full-stack developer","description":"I'm a full-stack developer focused on Shopware 6. I build plugins, themes and integrations, currently at Sharpness Solutions. In my spare time, I work on mobile apps and open-source projects. Here's a selection of my projects:","worksFor":{"@type":"Organization","name":"Sharpness Solutions GmbH","url":"https://sharpness.de"},"memberOf":{"@type":"Organization","name":"WariKoda","url":"https://github.com/WariKoda"},"address":{"@type":"PostalAddress","addressLocality":"Oldenburg","addressRegion":"Niedersachsen","addressCountry":"DE"},"knowsAbout":["Shopware 6","PHP","Symfony","Twig","Vue.js","TypeScript","TYPO3","Flutter","Dart","Riverpod","Drift (SQLite)","Supabase","Kotlin","Go","Rust","Node.js","Pi","Claude Code","Codex","Herdr","Docker Compose","DDEV","Neovim","Zed","PhpStorm","Git"],"sameAs":["https://github.com/nibra180","https://www.instagram.com/nibraun_/"]}]}</script>      </head>
   <body>
@@ -66,10 +66,19 @@
                 <span aria-current="true">EN</span>
         <a href="/de/" hreflang="de" lang="de" aria-label="Deutsch">DE</a>
               </nav>
-      <button class="icon-btn theme-toggle" type="button" data-theme-toggle data-label="Color scheme" data-system="System" data-light="Light" data-dark="Dark" aria-label="Color scheme"><span class="icon-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
-</span><span class="icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      <div class="theme-menu" data-theme-menu>
+  <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-haspopup="menu" aria-expanded="false" data-label="Color scheme" data-light="Light" data-dark="Dark" aria-label="Color scheme"><span class="icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
 </span><span class="icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
 </span></button>
+  <div class="theme-options" role="menu" aria-label="Color scheme" hidden>
+        <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-theme-option="light"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+Light</button>
+        <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-theme-option="dark"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+Dark</button>
+      </div>
+</div>
     </div>
   </div>
 </header>
@@ -109,55 +118,15 @@
 </div>
     <h1 class="statement"><span class="sr-only">Niklas Braun. </span>I&#39;m Niklas, a developer based in Oldenburg. I build software for the <span class="marker">web and mobile</span>. Away from the screen, I take my camera outside — preferably into the <span class="marker">mountains</span>.</h1>
   </section>
-  <!-- ==================== WORK ==================== -->
-  <section class="wrap section" aria-labelledby="workTitle">
-    <div class="section-head">
-      <h2 id="workTitle">Work</h2>
-      <p>Projects, experience &amp; stack</p>
-    </div>
-        
-<figure class="figure">
-  <a class="stage" href="/work/#drift">
-    <span class="wallpaper"><picture>
-  <source type="image/avif" srcset="/img/photos/add16ec0f87367567c4a-480.avif 480w, /img/photos/add16ec0f87367567c4a-800.avif 800w, /img/photos/add16ec0f87367567c4a-1200.avif 1200w, /img/photos/add16ec0f87367567c4a-1800.avif 1800w, /img/photos/add16ec0f87367567c4a-2560.avif 2560w" sizes="(min-width: 2400px) 1528px, 92vw" />
-  <source type="image/webp" srcset="/img/photos/add16ec0f87367567c4a-480.webp 480w, /img/photos/add16ec0f87367567c4a-800.webp 800w, /img/photos/add16ec0f87367567c4a-1200.webp 1200w, /img/photos/add16ec0f87367567c4a-1800.webp 1800w, /img/photos/add16ec0f87367567c4a-2560.webp 2560w" sizes="(min-width: 2400px) 1528px, 92vw" />
-  <img src="/img/photos/add16ec0f87367567c4a-1200.jpg" srcset="/img/photos/add16ec0f87367567c4a-480.jpg 480w, /img/photos/add16ec0f87367567c4a-800.jpg 800w, /img/photos/add16ec0f87367567c4a-1200.jpg 1200w, /img/photos/add16ec0f87367567c4a-1800.jpg 1800w, /img/photos/add16ec0f87367567c4a-2560.jpg 2560w" sizes="(min-width: 2400px) 1528px, 92vw" width="6000" height="4000" alt="" loading="eager" fetchpriority="high" decoding="async" />
-</picture>
-</span>    <img class="window" src="/img/projects/drift-diff-1280.webp" srcset="/img/projects/drift-diff-640.webp 640w, /img/projects/drift-diff-1280.webp 1280w, /img/projects/drift-diff-1920.webp 1920w" sizes="(min-width: 2400px) 1110px, (min-width: 721px) 74vw, 86vw" width="2736" height="1596" alt="Drift&#039;s diff view with a file list, sync directions, and color-coded changes in a PHP file." loading="eager" fetchpriority="high" decoding="async" />
-  </a>
-    <figcaption>
-    <span>Drift · Diff view</span>
-    <span>Wallpaper: <a href="/photos/dolomiti/">Dolomiti, 2024</a></span>  </figcaption>
-  </figure>
-            <ul class="rows">
-            <li><a href="/work/#drift">Drift</a><span class="kind">Go · TUI</span><span class="year">2026</span></li>
-            <li><a href="/work/#admin-toolbar">Admin Toolbar</a><span class="kind">Shopware 6</span><span class="year">2026</span></li>
-          </ul>
-      </section>
-  <!-- ==================== PHOTOS ==================== -->
-  <section class="wrap section" aria-labelledby="photosTitle">
-    <div class="section-head">
-      <h2 id="photosTitle">Photos</h2>
-      <p>Out exploring with a camera</p>
-    </div>
-        <figure class="figure">
-      
-      <a class="photo wide" href="/photos/" data-home-photo><noscript><picture>
-  <source type="image/avif" srcset="/img/photos/b8dcf9caf687e96a7e10-480.avif 480w, /img/photos/b8dcf9caf687e96a7e10-800.avif 800w, /img/photos/b8dcf9caf687e96a7e10-1200.avif 1200w, /img/photos/b8dcf9caf687e96a7e10-1800.avif 1800w, /img/photos/b8dcf9caf687e96a7e10-2560.avif 2560w" sizes="(min-width: 2400px) 1528px, 92vw" />
-  <source type="image/webp" srcset="/img/photos/b8dcf9caf687e96a7e10-480.webp 480w, /img/photos/b8dcf9caf687e96a7e10-800.webp 800w, /img/photos/b8dcf9caf687e96a7e10-1200.webp 1200w, /img/photos/b8dcf9caf687e96a7e10-1800.webp 1800w, /img/photos/b8dcf9caf687e96a7e10-2560.webp 2560w" sizes="(min-width: 2400px) 1528px, 92vw" />
-  <img src="/img/photos/b8dcf9caf687e96a7e10-1200.jpg" srcset="/img/photos/b8dcf9caf687e96a7e10-480.jpg 480w, /img/photos/b8dcf9caf687e96a7e10-800.jpg 800w, /img/photos/b8dcf9caf687e96a7e10-1200.jpg 1200w, /img/photos/b8dcf9caf687e96a7e10-1800.jpg 1800w, /img/photos/b8dcf9caf687e96a7e10-2560.jpg 2560w" sizes="(min-width: 2400px) 1528px, 92vw" width="6000" height="4000" alt="A hiking trail crosses a grassy slope towards rocky peaks in the mist." loading="lazy" decoding="async" />
-</picture>
-</noscript></a>
-      <figcaption><span data-home-photo-caption>Dolomiti, 2024</span></figcaption>
-    </figure>
-            <ul class="rows">
-            <li><a href="/photos/dolomiti/">Dolomiti</a><span class="kind">10 photos</span><span class="year">2024</span></li>
-            <li><a href="/photos/sylt/">Sylt</a><span class="kind">7 photos</span><span class="year">2023</span></li>
-            <li><a href="/photos/norge/">Norge</a><span class="kind">12 photos</span><span class="year">2022</span></li>
-            <li><a href="/photos/brocken-harz/">Brocken, Harz</a><span class="kind">6 photos</span><span class="year">2021</span></li>
-            <li><a href="/photos/misc/">MISC</a><span class="kind">7 photos</span><span class="year"></span></li>
-          </ul>
-      </section>
+  <!-- ==================== PATHS ==================== -->
+  <div class="wrap section">
+    <ul class="paths">
+      <li><a href="/work/"><h2>Work<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</h2><p>Projects, experience &amp; stack</p></a></li>
+      <li><a href="/photos/"><h2>Photos<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+</h2><p>Out exploring with a camera</p></a></li>
+    </ul>
+  </div>
 </main>
     <!-- ==================== FOOTER ==================== -->
     <footer class="site-footer">
@@ -173,36 +142,76 @@
     <script type="module">
       import { onThemeChange, setTheme, theme } from "/js/theme.js?v=0b4e9329bc";
       const root = document.documentElement;
-const themeToggles = [...document.querySelectorAll("[data-theme-toggle]")];
-const themeChoices = ["system", "light", "dark"];
-function syncThemeToggles() {
-  const { choice } = theme();
-  themeToggles.forEach((button) => {
-    const label = `${button.dataset.label}: ${button.dataset[choice]}`;
+const themeMenus = [...document.querySelectorAll("[data-theme-menu]")];
+// The menu shows the scheme in use. Until a visitor picks one, that is the device setting.
+function syncThemeMenus() {
+  const scheme = theme().dark ? "dark" : "light";
+  themeMenus.forEach((menu) => {
+    const button = menu.querySelector("[data-theme-toggle]");
+    const label = `${button.dataset.label}: ${button.dataset[scheme]}`;
     button.setAttribute("aria-label", label);
     button.setAttribute("title", label);
+    menu.querySelectorAll("[data-theme-option]").forEach((option) => {
+      option.setAttribute("aria-checked", String(option.dataset.themeOption === scheme));
+    });
   });
 }
-// Each click moves on to the next choice: system, light, dark.
-themeToggles.forEach((button) => button.addEventListener("click", () => {
-  setTheme(themeChoices[(themeChoices.indexOf(theme().choice) + 1) % themeChoices.length]);
-}));
-onThemeChange(syncThemeToggles);
-syncThemeToggles();
-      const homePhoto = document.querySelector("[data-home-photo]");
-const homePhotoCaption = document.querySelector("[data-home-photo-caption]");
-const photos = JSON.parse(document.getElementById("homePhotos").textContent);
-if (homePhoto && photos.length) {
-  const photo = photos[Math.floor(Math.random() * photos.length)];
-  homePhoto.innerHTML = photo.picture;
-  if (homePhotoCaption) homePhotoCaption.textContent = photo.caption;
+// A menu button: the icon shows the current scheme, the menu lists light and dark.
+function setupThemeMenu(menu) {
+  const button = menu.querySelector("[data-theme-toggle]");
+  const list = menu.querySelector("[role='menu']");
+  const options = [...list.querySelectorAll("[data-theme-option]")];
+  const outside = (event) => { if (!menu.contains(event.target)) close(false); };
+  function open(index) {
+    list.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    const checked = options.findIndex((option) => option.getAttribute("aria-checked") === "true");
+    options[index ?? Math.max(checked, 0)].focus();
+    document.addEventListener("pointerdown", outside);
+  }
+  function close(returnFocus) {
+    if (list.hidden) return;
+    list.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    document.removeEventListener("pointerdown", outside);
+    if (returnFocus) button.focus();
+  }
+  button.addEventListener("click", () => (list.hidden ? open() : close(true)));
+  button.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    open(event.key === "ArrowDown" ? 0 : options.length - 1);
+  });
+  options.forEach((option) => option.addEventListener("click", () => {
+    setTheme(option.dataset.themeOption);
+    close(true);
+  }));
+  list.addEventListener("keydown", (event) => {
+    const index = options.indexOf(event.target);
+    const target = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: options.length - 1 }[event.key];
+    if (target !== undefined) {
+      event.preventDefault();
+      options[(target + options.length) % options.length].focus();
+    } else if (event.key === "Escape") {
+      // Inside the lightbox, Escape closes only the menu, not the dialog.
+      event.preventDefault();
+      event.stopPropagation();
+      close(true);
+    } else if (event.key === "Tab") close(false);
+  });
+  // Pointer clicks outside are handled above; Safari does not focus buttons on click.
+  menu.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget)) close(false);
+  });
 }
-
-(() => {
+themeMenus.forEach(setupThemeMenu);
+onThemeChange(syncThemeMenus);
+syncThemeMenus();
+      (() => {
 	const box = document.querySelector('.intro-topo');
 	if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 	if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-	// Contour parallax on the home intro. Higher contours sit "closer" and move further:
+	// Contour parallax on the Home and Photos intros. Higher contours sit "closer" and move further:
 	// the lowest level moves 30 %, the summit up to 40 px sideways and 24 px vertically.
 	const layers = [...box.querySelectorAll('g')];
 	let frame = 0;
@@ -222,5 +231,5 @@ if (homePhoto && photos.length) {
 	}, { passive: true });
 })();
     </script>
-    <script type="application/json" id="homePhotos">[{"picture":"\u003cpicture>\n  \u003csource type=\"image/avif\" srcset=\"/img/photos/b8dcf9caf687e96a7e10-480.avif 480w, /img/photos/b8dcf9caf687e96a7e10-800.avif 800w, /img/photos/b8dcf9caf687e96a7e10-1200.avif 1200w, /img/photos/b8dcf9caf687e96a7e10-1800.avif 1800w, /img/photos/b8dcf9caf687e96a7e10-2560.avif 2560w\" sizes=\"(min-width: 2400px) 1528px, 92vw\" />\n  \u003csource type=\"image/webp\" srcset=\"/img/photos/b8dcf9caf687e96a7e10-480.webp 480w, /img/photos/b8dcf9caf687e96a7e10-800.webp 800w, /img/photos/b8dcf9caf687e96a7e10-1200.webp 1200w, /img/photos/b8dcf9caf687e96a7e10-1800.webp 1800w, /img/photos/b8dcf9caf687e96a7e10-2560.webp 2560w\" sizes=\"(min-width: 2400px) 1528px, 92vw\" />\n  \u003cimg src=\"/img/photos/b8dcf9caf687e96a7e10-1200.jpg\" srcset=\"/img/photos/b8dcf9caf687e96a7e10-480.jpg 480w, /img/photos/b8dcf9caf687e96a7e10-800.jpg 800w, /img/photos/b8dcf9caf687e96a7e10-1200.jpg 1200w, /img/photos/b8dcf9caf687e96a7e10-1800.jpg 1800w, /img/photos/b8dcf9caf687e96a7e10-2560.jpg 2560w\" sizes=\"(min-width: 2400px) 1528px, 92vw\" width=\"6000\" height=\"4000\" alt=\"A hiking trail crosses a grassy slope towards rocky peaks in the mist.\" loading=\"lazy\" decoding=\"async\" />\n\u003c/picture>\n","caption":"Dolomiti, 2024"},{"picture":"\u003cpicture>\n  \u003csource type=\"image/avif\" srcset=\"/img/photos/54213e88fa35e422ed25-480.avif 480w, /img/photos/54213e88fa35e422ed25-800.avif 800w, /img/photos/54213e88fa35e422ed25-1200.avif 1200w, /img/photos/54213e88fa35e422ed25-1800.avif 1800w, /img/photos/54213e88fa35e422ed25-2560.avif 2560w\" sizes=\"(min-width: 2400px) 1528px, 92vw\" />\n  \u003csource type=\"image/webp\" srcset=\"/img/photos/54213e88fa35e422ed25-480.webp 480w, /img/photos/54213e88fa35e422ed25-800.webp 800w, /img/photos/54213e88fa35e422ed25-1200.webp 1200w, /img/photos/54213e88fa35e422ed25-1800.webp 1800w, /img/photos/54213e88fa35e422ed25-2560.webp 2560w\" sizes=\"(min-width: 2400px) 1528px, 92vw\" />\n  \u003cimg src=\"/img/photos/54213e88fa35e422ed25-1200.jpg\" srcset=\"/img/photos/54213e88fa35e422ed25-480.jpg 480w, /img/photos/54213e88fa35e422ed25-800.jpg 800w, /img/photos/54213e88fa35e422ed25-1200.jpg 1200w, /img/photos/54213e88fa35e422ed25-1800.jpg 1800w, /img/photos/54213e88fa35e422ed25-2560.jpg 2560w\" sizes=\"(min-width: 2400px) 1528px, 92vw\" width=\"5559\" height=\"3706\" alt=\"A person stands on a rock beside a clear mountain lake reflecting forest and peaks.\" loading=\"lazy\" decoding=\"async\" />\n\u003c/picture>\n","caption":"Dolomiti, 2024"},{"picture":"\u003cpicture>\n  \u003csource type=\"image/avif\" srcset=\"/img/photos/a7827d7994b40c2ee2b8-480.avif 480w, /img/photos/a7827d7994b40c2ee2b8-800.avif 800w, /img/photos/a7827d7994b40c2ee2b8-1200.avif 1200w, /img/photos/a7827d7994b40c2ee2b8-1800.avif 1800w, /img/photos/a7827d7994b40c2ee2b8-2560.avif 2560w\" sizes=\"(min-width: 2400px) 1528px, 92vw\" />\n  \u003csource type=\"image/webp\" srcset=\"/img/photos/a7827d7994b40c2ee2b8-480.webp 480w, /img/photos/a7827d7994b40c2ee2b8-800.webp 800w, /img/photos/a7827d7994b40c2ee2b8-1200.webp 1200w, /img/photos/a7827d7994b40c2ee2b8-1800.webp 1800w, /img/photos/a7827d7994b40c2ee2b8-2560.webp 2560w\" sizes=\"(min-width: 2400px) 1528px, 92vw\" />\n  \u003cimg src=\"/img/photos/a7827d7994b40c2ee2b8-1200.jpg\" srcset=\"/img/photos/a7827d7994b40c2ee2b8-480.jpg 480w, /img/photos/a7827d7994b40c2ee2b8-800.jpg 800w, /img/photos/a7827d7994b40c2ee2b8-1200.jpg 1200w, /img/photos/a7827d7994b40c2ee2b8-1800.jpg 1800w, /img/photos/a7827d7994b40c2ee2b8-2560.jpg 2560w\" sizes=\"(min-width: 2400px) 1528px, 92vw\" width=\"6000\" height=\"4000\" alt=\"Wooden huts on a sparse plateau between steep rock faces under a cloudy sky.\" loading=\"lazy\" decoding=\"async\" />\n\u003c/picture>\n","caption":"Dolomiti, 2024"},{"picture":"\u003cpicture>\n  \u003csource type=\"image/avif\" srcset=\"/img/photos/c5aa53cc73abc536c96b-480.avif 480w, /img/photos/c5aa53cc73abc536c96b-800.avif 800w, /img/photos/c5aa53cc73abc536c96b-1200.avif 1200w, /img/photos/c5aa53cc73abc536c96b-1800.avif 1800w, /img/photos/c5aa53cc73abc536c96b-2560.avif 2560w\" sizes=\"(min-width: 2400px) 1528px, 92vw\" />\n  \u003csource type=\"image/webp\" srcset=\"/img/photos/c5aa53cc73abc536c96b-480.webp 480w, /img/photos/c5aa53cc73abc536c96b-800.webp 800w, /img/photos/c5aa53cc73abc536c96b-1200.webp 1200w, /img/photos/c5aa53cc73abc536c96b-1800.webp 1800w, /img/photos/c5aa53cc73abc536c96b-2560.webp 2560w\" sizes=\"(min-width: 2400px) 1528px, 92vw\" />\n  \u003cimg src=\"/img/photos/c5aa53cc73abc536c96b-1200.jpg\" srcset=\"/img/photos/c5aa53cc73abc536c96b-480.jpg 480w, /img/photos/c5aa53cc73abc536c96b-800.jpg 800w, /img/photos/c5aa53cc73abc536c96b-1200.jpg 1200w, /img/photos/c5aa53cc73abc536c96b-1800.jpg 1800w, /img/photos/c5aa53cc73abc536c96b-2560.jpg 2560w\" sizes=\"(min-width: 2400px) 1528px, 92vw\" width=\"6000\" height=\"4000\" alt=\"A mountain lake in a broad rocky basin surrounded by grassy slopes and tall rock faces.\" loading=\"lazy\" decoding=\"async\" />\n\u003c/picture>\n","caption":"Dolomiti, 2024"},{"picture":"\u003cpicture>\n  \u003csource type=\"image/avif\" srcset=\"/img/photos/8e11eccce19f1e552e0f-480.avif 480w, /img/photos/8e11eccce19f1e552e0f-800.avif 800w, /img/photos/8e11eccce19f1e552e0f-1200.avif 1200w, /img/photos/8e11eccce19f1e552e0f-1800.avif 1800w, /img/photos/8e11eccce19f1e552e0f-2560.avif 2560w\" sizes=\"(min-width: 2400px) 1528px, 92vw\" />\n  \u003csource type=\"image/webp\" srcset=\"/img/photos/8e11eccce19f1e552e0f-480.webp 480w, /img/photos/8e11eccce19f1e552e0f-800.webp 800w, /img/photos/8e11eccce19f1e552e0f-1200.webp 1200w, /img/photos/8e11eccce19f1e552e0f-1800.webp 1800w, /img/photos/8e11eccce19f1e552e0f-2560.webp 2560w\" sizes=\"(min-width: 2400px) 1528px, 92vw\" />\n  \u003cimg src=\"/img/photos/8e11eccce19f1e552e0f-1200.jpg\" srcset=\"/img/photos/8e11eccce19f1e552e0f-480.jpg 480w, /img/photos/8e11eccce19f1e552e0f-800.jpg 800w, /img/photos/8e11eccce19f1e552e0f-1200.jpg 1200w, /img/photos/8e11eccce19f1e552e0f-1800.jpg 1800w, /img/photos/8e11eccce19f1e552e0f-2560.jpg 2560w\" sizes=\"(min-width: 2400px) 1528px, 92vw\" width=\"6000\" height=\"4000\" alt=\"A sunlit alpine meadow in front of a towering grey rock face with jagged pinnacles.\" loading=\"lazy\" decoding=\"async\" />\n\u003c/picture>\n","caption":"Dolomiti, 2024"}]</script>  </body>
+      </body>
 </html>

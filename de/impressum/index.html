@@ -35,7 +35,7 @@
 	})();
 </script>
     <link rel="preload" href="/css/fonts/inter-latin-opsz.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="/css/site.css?v=4116986be4" />
+    <link rel="stylesheet" href="/css/site.css?v=bf98f7b5e8" />
               </head>
   <body>
     <a class="skip" href="#legal">Zum Inhalt</a>
@@ -55,10 +55,19 @@
                 <a href="/imprint/" hreflang="en" lang="en" aria-label="English">EN</a>
         <span aria-current="true">DE</span>
               </nav>
-      <button class="icon-btn theme-toggle" type="button" data-theme-toggle data-label="Farbschema" data-system="System" data-light="Hell" data-dark="Dunkel" aria-label="Farbschema"><span class="icon-system"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="14" x="2" y="3" rx="2"/><line x1="8" x2="16" y1="21" y2="21"/><line x1="12" x2="12" y1="17" y2="21"/></svg>
-</span><span class="icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+      <div class="theme-menu" data-theme-menu>
+  <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-haspopup="menu" aria-expanded="false" data-label="Farbschema" data-light="Hell" data-dark="Dunkel" aria-label="Farbschema"><span class="icon-light"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
 </span><span class="icon-dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
 </span></button>
+  <div class="theme-options" role="menu" aria-label="Farbschema" hidden>
+        <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-theme-option="light"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+Hell</button>
+        <button type="button" role="menuitemradio" aria-checked="false" tabindex="-1" data-theme-option="dark"><span class="check"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>
+</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+Dunkel</button>
+      </div>
+</div>
     </div>
   </div>
 </header>
@@ -94,22 +103,71 @@
     <script type="module">
       import { onThemeChange, setTheme, theme } from "/js/theme.js?v=0b4e9329bc";
       const root = document.documentElement;
-const themeToggles = [...document.querySelectorAll("[data-theme-toggle]")];
-const themeChoices = ["system", "light", "dark"];
-function syncThemeToggles() {
-  const { choice } = theme();
-  themeToggles.forEach((button) => {
-    const label = `${button.dataset.label}: ${button.dataset[choice]}`;
+const themeMenus = [...document.querySelectorAll("[data-theme-menu]")];
+// The menu shows the scheme in use. Until a visitor picks one, that is the device setting.
+function syncThemeMenus() {
+  const scheme = theme().dark ? "dark" : "light";
+  themeMenus.forEach((menu) => {
+    const button = menu.querySelector("[data-theme-toggle]");
+    const label = `${button.dataset.label}: ${button.dataset[scheme]}`;
     button.setAttribute("aria-label", label);
     button.setAttribute("title", label);
+    menu.querySelectorAll("[data-theme-option]").forEach((option) => {
+      option.setAttribute("aria-checked", String(option.dataset.themeOption === scheme));
+    });
   });
 }
-// Each click moves on to the next choice: system, light, dark.
-themeToggles.forEach((button) => button.addEventListener("click", () => {
-  setTheme(themeChoices[(themeChoices.indexOf(theme().choice) + 1) % themeChoices.length]);
-}));
-onThemeChange(syncThemeToggles);
-syncThemeToggles();
+// A menu button: the icon shows the current scheme, the menu lists light and dark.
+function setupThemeMenu(menu) {
+  const button = menu.querySelector("[data-theme-toggle]");
+  const list = menu.querySelector("[role='menu']");
+  const options = [...list.querySelectorAll("[data-theme-option]")];
+  const outside = (event) => { if (!menu.contains(event.target)) close(false); };
+  function open(index) {
+    list.hidden = false;
+    button.setAttribute("aria-expanded", "true");
+    const checked = options.findIndex((option) => option.getAttribute("aria-checked") === "true");
+    options[index ?? Math.max(checked, 0)].focus();
+    document.addEventListener("pointerdown", outside);
+  }
+  function close(returnFocus) {
+    if (list.hidden) return;
+    list.hidden = true;
+    button.setAttribute("aria-expanded", "false");
+    document.removeEventListener("pointerdown", outside);
+    if (returnFocus) button.focus();
+  }
+  button.addEventListener("click", () => (list.hidden ? open() : close(true)));
+  button.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowDown" && event.key !== "ArrowUp") return;
+    event.preventDefault();
+    open(event.key === "ArrowDown" ? 0 : options.length - 1);
+  });
+  options.forEach((option) => option.addEventListener("click", () => {
+    setTheme(option.dataset.themeOption);
+    close(true);
+  }));
+  list.addEventListener("keydown", (event) => {
+    const index = options.indexOf(event.target);
+    const target = { ArrowDown: index + 1, ArrowUp: index - 1, Home: 0, End: options.length - 1 }[event.key];
+    if (target !== undefined) {
+      event.preventDefault();
+      options[(target + options.length) % options.length].focus();
+    } else if (event.key === "Escape") {
+      // Inside the lightbox, Escape closes only the menu, not the dialog.
+      event.preventDefault();
+      event.stopPropagation();
+      close(true);
+    } else if (event.key === "Tab") close(false);
+  });
+  // Pointer clicks outside are handled above; Safari does not focus buttons on click.
+  menu.addEventListener("focusout", (event) => {
+    if (event.relatedTarget && !menu.contains(event.relatedTarget)) close(false);
+  });
+}
+themeMenus.forEach(setupThemeMenu);
+onThemeChange(syncThemeMenus);
+syncThemeMenus();
           </script>
       </body>
 </html>

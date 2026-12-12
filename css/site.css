@@ -349,20 +349,82 @@ button {
 	font-size: 0.8em;
 }
 
-/* One button cycles system, light and dark; the icon shows the current choice. */
+/* The menu button shows the icon of the scheme in use. */
 .theme-toggle span,
-:root:not([data-theme-choice]) .theme-toggle {
+:root:not([data-theme]) .theme-toggle {
 	display: none;
 }
 
-[data-theme-choice='system'] .theme-toggle .icon-system,
-[data-theme-choice='light'] .theme-toggle .icon-light,
-[data-theme-choice='dark'] .theme-toggle .icon-dark {
+[data-theme='light'] .theme-toggle .icon-light,
+[data-theme='dark'] .theme-toggle .icon-dark {
 	display: block;
 }
 
-.site-controls .theme-toggle {
+.site-controls .theme-menu {
 	margin-right: -0.8rem;
+}
+
+.theme-menu {
+	position: relative;
+}
+
+/* Right edge in line with the icon, not with the larger button around it. */
+.theme-options {
+	position: absolute;
+	top: calc(100% + 0.25em);
+	right: 0.8em;
+	z-index: 6;
+	display: grid;
+	min-width: 10em;
+	padding: 0.3em;
+	border: 1px solid var(--line);
+	border-radius: calc(var(--radius) * 2);
+	background: var(--paper);
+	font-size: 0.8em;
+}
+
+.theme-options[hidden] {
+	display: none;
+}
+
+.theme-options button {
+	display: flex;
+	align-items: center;
+	gap: 0.6em;
+	min-height: 3em;
+	padding: 0 1em 0 0.6em;
+	border-radius: var(--radius);
+	color: var(--muted);
+	white-space: nowrap;
+	transition: color 0.32s var(--ease);
+}
+
+.theme-options button:hover,
+.theme-options button:focus-visible,
+.theme-options button[aria-checked='true'] {
+	color: var(--ink);
+}
+
+.theme-options button:hover,
+.theme-options button:focus-visible {
+	background: var(--plate);
+}
+
+.theme-options button:focus-visible {
+	outline-offset: -2px;
+}
+
+.theme-options svg {
+	width: 1.25em;
+	height: 1.25em;
+}
+
+.theme-options .check {
+	visibility: hidden;
+}
+
+.theme-options [aria-checked='true'] .check {
+	visibility: visible;
 }
 
 /* ==================== PAGE ==================== */
@@ -407,6 +469,45 @@ main {
 }
 
 .section-head p {
+	margin-top: 0.5rem;
+	color: var(--muted);
+	text-wrap: pretty;
+}
+
+/* Home: one column each for Work and Photos below the statement. */
+.paths {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.paths a {
+	display: block;
+	padding-block: 0.5rem;
+	text-decoration: none;
+}
+
+/* A title that links on, with an arrow that moves a little on hover. */
+.paths h2,
+.gallery-title h2 {
+	display: flex;
+	align-items: center;
+	gap: 0.5rem;
+}
+
+.paths h2 svg,
+.gallery-title h2 svg {
+	width: 0.9em;
+	height: 0.9em;
+	transition: translate 0.32s var(--ease);
+}
+
+.paths a:hover h2 svg,
+.gallery a:hover h2 svg {
+	translate: 0.3rem 0;
+}
+
+.paths p {
 	margin-top: 0.5rem;
 	color: var(--muted);
 	text-wrap: pretty;
@@ -490,7 +591,6 @@ canvas.tape {
 	display: none;
 }
 
-[data-project-dialog][aria-haspopup='dialog'],
 .photo-open[aria-haspopup='dialog'] {
 	cursor: zoom-in;
 }
@@ -717,118 +817,6 @@ figcaption,
 	font-size: 0.8em;
 }
 
-/* ==================== PROJECT DETAILS ==================== */
-html.project-dialog-open,
-html.lightbox-open {
-	overflow: hidden;
-}
-
-/* The padding sits on the shell: a click on the dialog element itself then always means the backdrop. */
-.project-dialog {
-	width: min(72rem, calc(100vw - 2rem));
-	max-width: none;
-	max-height: calc(100dvh - 2rem);
-	padding: 0;
-	border: 1px solid var(--line);
-	border-radius: calc(var(--radius) * 2);
-	background: var(--paper);
-	color: var(--ink);
-	overscroll-behavior: contain;
-}
-
-.project-dialog::backdrop {
-	background: var(--scrim);
-}
-
-.project-dialog-shell {
-	display: grid;
-	gap: 0.75rem;
-	padding: 0.75rem clamp(0.75rem, 2.5vw, 1.5rem) 1.25rem;
-}
-
-.project-dialog-head {
-	display: flex;
-	align-items: center;
-	gap: 0.25rem 1rem;
-}
-
-.project-dialog-title {
-	display: flex;
-	flex-wrap: wrap;
-	align-items: baseline;
-	gap: 0 0.75rem;
-}
-
-.project-dialog-title h2 {
-	font-size: 1em;
-}
-
-.project-dialog-title span {
-	font-size: 0.8em;
-}
-
-.project-dialog-head .project-dialog-close {
-	margin-left: auto;
-	margin-right: -0.5rem;
-}
-
-.project-screens {
-	display: grid;
-	gap: 0.5rem;
-}
-
-/* The height cap keeps caption and links on screen without scrolling the dialog. */
-.project-screens-stage {
-	display: grid;
-	height: clamp(12rem, 52vw, calc(100dvh - 17rem));
-	border-radius: var(--radius);
-	background: var(--plate);
-}
-
-.project-slide {
-	display: flex;
-	grid-area: 1 / 1;
-	min-width: 0;
-	min-height: 0;
-	padding: clamp(0.5rem, 1.5vw, 1rem);
-}
-
-.project-slide img {
-	width: 100%;
-	height: 100%;
-	object-fit: contain;
-}
-
-.project-screens-controls {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	gap: 0.5rem;
-}
-
-.project-screens-status {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 0.15rem 0.75rem;
-	min-width: min(16em, 50vw);
-	font-size: 0.8em;
-}
-
-.project-dialog-links {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 0 1.5rem;
-	font-size: 0.8em;
-}
-
-.project-dialog-links a {
-	display: inline-flex;
-	align-items: center;
-	min-height: 2.75rem;
-}
-
 /* ==================== PHOTOS ==================== */
 .galleries {
 	display: grid;
@@ -1003,6 +991,10 @@ html.lightbox-open {
 }
 
 /* ==================== LIGHTBOX ==================== */
+html.lightbox-open {
+	overflow: hidden;
+}
+
 .lightbox {
 	display: none;
 	position: fixed;
@@ -1181,7 +1173,8 @@ html.lightbox-open {
 
 	.shots,
 	.shots.three,
-	.galleries {
+	.galleries,
+	.paths {
 		grid-template-columns: minmax(0, 1fr);
 	}
 
@@ -1218,7 +1211,7 @@ html.lightbox-open {
 	}
 }
 
-/* Home intro: contour lines behind the statement */
+/* Home and Photos intro: contour lines behind the statement */
 .intro.has-topo {
 	position: relative;
 	isolation: isolate;
@@ -1258,6 +1251,7 @@ html.lightbox-open {
 	stroke-opacity: var(--topo-index);
 }
 /* Like a label on a map: the lines stop short of the letters. */
+.intro.has-topo .eyebrow,
 .intro.has-topo .statement {
 	text-shadow:
 		0 0 0.12em var(--paper),

@@ -8,9 +8,9 @@ Standard Englisch; deutsche Seiten liegen unter `/de/`.
 
 | Seite | EN / DE | Inhalt |
 |---|---|---|
-| Home | `/` / `/de/` | Satz zur Person, Work-Abschnitt mit Projekt auf Wallpaper, Fotos-Abschnitt mit zufälligem Dolomiten-Foto |
+| Home | `/` / `/de/` | Satz zur Person, darunter zwei Spalten mit Links zu Work und Photos |
 | Work | `/work/` / `/de/work/` | Projekte mit Screenshots, Erfahrung, Stack und Kontakt |
-| Photos | `/photos/` / `/de/photos/` | Galerieübersicht mit Titelbild, Jahr, Beschreibung und Fotoanzahl |
+| Photos | `/photos/` / `/de/photos/` | Intro mit Höhenlinien, Galerieübersicht mit Titelbild, Jahr, Beschreibung und Fotoanzahl |
 | Galerie | `/photos/<slug>/` / `/de/photos/<slug>/` | Responsive Fotosequenz, optionale Bildunterschriften |
 | Impressum | `/imprint/` / `/de/impressum/` | Betreiber und Kontakt |
 | Datenschutz | `/privacy/` / `/de/datenschutz/` | Hosting, Browser-Speicher, E-Mail, Rechte |
@@ -30,8 +30,8 @@ Standard Englisch; deutsche Seiten liegen unter `/de/`.
 - `src/templates/layout.twig`: gemeinsamer Seitenrahmen mit Blocks für Inhalt und Scripts
 - `pages/{home,work,photos,gallery,legal}.twig`: Seiten via `{% extends %}`
 - `partials/`: gemeinsamer Header, Footer, Theme-Steuerung und Browser-Scripts
-- `components/`: Picture, Projektabschnitt (`project*.twig`), Screenshot-Fenster (`project-figure.twig`),
-  Projektdialog und Galeriekarte
+- `components/`: Picture, Projektabschnitt (`project*.twig`), Screenshot-Fenster (`project-figure.twig`)
+  und Galeriekarte
 - `icons/`: Lucide-Icons als unveränderte SVG-Kopien
 - Wiederkehrendes Markup über `{% include %}` teilen, nicht zwischen Seiten kopieren
 - `scripts/templates.mjs`: zentraler Renderer mit Autoescaping und strikter Variablenprüfung
@@ -58,7 +58,7 @@ Screenshots als Fenster auf eigenen Fotos. Alle Stile stehen in `css/site.css`.
 - `--paper` steht auch in `partials/theme-init.twig` und `js/theme.js` (für `theme-color`). Bei einer Änderung
   alle drei Stellen anpassen; ein Test vergleicht sie.
 - Farbschema: `partials/theme-init.twig` setzt `data-theme` und `data-theme-choice` vor dem ersten Zeichnen.
-  Der Knopf in der Kopfleiste schaltet System, Hell, Dunkel durch. `localStorage` speichert nur Hell oder Dunkel
+  Standard ist das Schema des Geräts. Der Knopf in der Kopfleiste öffnet ein Menü mit Hell und Dunkel und zeigt das gerade genutzte Schema (`partials/theme-controls.twig`, auch in der Lightbox; Escape schließt dort nur das Menü). `localStorage` speichert nur Hell oder Dunkel
   unter dem Schlüssel `theme`.
 - Schrift: Die Größe von `html` wächst mit der Breite, deshalb Größen in `em` oder `rem` angeben. Es gibt drei Stufen:
   `.statement` für den Seitentitel, Fließtext, 0,8 em für Bildunterschriften und Fußzeile. Überschriften mit Gewicht 500.
@@ -70,14 +70,14 @@ Screenshots als Fenster auf eigenen Fotos. Alle Stile stehen in `css/site.css`.
   steht auf dem Foto, die Bildunterschrift verlinkt zur Galerie. Nicht im Template festlegen.
 - Kopfleiste auf allen Seiten, oben fixiert: Name, Navigation, Sprachumschalter EN/DE und Schema-Knopf.
   Unter 560 px entfällt der Name, damit die Leiste einzeilig bleibt.
-- Work: Jeder Screenshot öffnet die Detailansicht (`dialog.project-dialog`) an seiner Stelle.
+- Work: Jeder Screenshot verlinkt auf sein Bild in voller Größe (neuer Tab).
   Projekte ohne Wallpaper zeigen Text und ersten Screenshot nebeneinander.
 - VHS-Verläufe: `js/tape.js` zeichnet die `--glow-*`-Farbfelder mit Bandrauschen, Zeilen und Störstreifen hinter die Screenshots (`.plate`). Geladen über `partials/tape-script.twig` nur auf Work. Läuft nur, solange die Fläche sichtbar ist; bei reduzierter Bewegung ein Standbild, ohne WebGL bleibt der CSS-Hintergrund. Farben kommen aus den Tokens, nicht aus dem Script.
 - Work-Intro: weiche Farbflächen mit Körnung (`.intro.has-glow`, Block „WORK INTRO GLOW“ in `css/site.css`), Farben als `--glow-*`-Tokens in hell und dunkel. Die Zeile über dem Statement nutzt dort eine kräftigere Farbe als `--muted`, damit sie auf den Flächen 4,5:1 hält.
-- Marker: In `translations.json` markiert `[[…]]` eine Stelle zum Hervorheben. `t()` entfernt die Klammern (Meta-Texte, JSON-LD, llms.txt), `marked(key)` gibt escaptes HTML mit `<span class="marker">` zurück und wird mit `|raw` ausgegeben. Nur in den Statements von Home und Work, höchstens zwei Stellen je Statement.
+- Marker: In `translations.json` markiert `[[…]]` eine Stelle zum Hervorheben. `t()` entfernt die Klammern (Meta-Texte, JSON-LD, llms.txt), `marked(key)` gibt escaptes HTML mit `<span class="marker">` zurück und wird mit `|raw` ausgegeben. Nur in den Statements von Home, Work und Photos, höchstens zwei Stellen je Statement.
 - Scroll-Effekte nur per CSS (`animation-timeline`, Block „SCROLL EFFECTS“ am Ende von `css/site.css`): Linie unter der Kopfleiste erst beim Scrollen, Kopfleiste schrumpft dabei samt Inhalt (Größen in der Leiste deshalb in `em`), Abschnitte blenden ein, Screenshot-Fenster bewegt sich schneller als das Wallpaper, Höhenlinien gleiten beim Wegscrollen weg. Ohne Browser-Unterstützung und bei reduzierter Bewegung bleibt die Seite statisch. Elemente mit `overflow: hidden` sind selbst Scroll-Container; ihre Kinder brauchen eine benannte `view-timeline` statt `view()`.
-- Home-Intro: Höhenlinien hinter dem Statement (`partials/intro-topo.twig`). Sie zeichnen sich beim Laden einmal und verschieben sich mit der Maus (`home-script.twig`); bei reduzierter Bewegung bleiben sie statisch. Die Linien erzeugt `node scripts/generate-contours.mjs`, nicht von Hand bearbeiten.
-- Home: Der Fotos-Abschnitt zeigt zufällig ein Dolomiten-Foto im Querformat, nie das Drift-Wallpaper; ohne JavaScript das erste davon. Die Galerie legt `HOME_GALLERY` in `scripts/build-html.mjs` fest.
+- Home- und Photos-Intro: Höhenlinien hinter dem Statement (`.intro.has-topo`, `partials/intro-topo.twig`). Sie zeichnen sich beim Laden einmal und verschieben sich mit der Maus (`topo-script.twig`); bei reduzierter Bewegung bleiben sie statisch. Die Linien erzeugt `node scripts/generate-contours.mjs`, nicht von Hand bearbeiten.
+- Home: Unter dem Intro stehen nur zwei Spalten (`.paths`) mit Titel und Unterzeile (`home.work`, `home.photos`), die zu Work und Photos führen. Unter 720 px stehen sie untereinander.
 - Galerie: Bis 720 px laufen die Fotos bis an die Bildschirmränder; die Rasteransicht gibt es ab 721 px.
 - Umbruchpunkte: 720 px für das Layout, 560 px für die Kopfleiste. Die `sizes`-Angaben in `scripts/` rechnen mit
   der Spalte aus Viewport minus zwei Rändern von 4 vw; bei einer Änderung am Layout mit anpassen.
@@ -104,7 +104,7 @@ Screenshots als Fenster auf eigenen Fotos. Alle Stile stehen in `css/site.css`.
 
 ## Daten und Fotografie
 
-- `projects.json`: Softwareprojekte in Anzeigereihenfolge, das erste steht auf Home; `stack.json`: Stack-Gruppen
+- `projects.json`: Softwareprojekte in Anzeigereihenfolge; `stack.json`: Stack-Gruppen
 - Der Projektname ergibt den Anker auf der Work-Seite (`Admin Toolbar` wird `#admin-toolbar`)
 - Fotoanzahl über `photos.count.one` und `photos.count.other`; die Galeriebeschreibung enthält kein Jahr,
   das Feld `year` liefert es
@@ -121,13 +121,13 @@ Screenshots als Fenster auf eigenen Fotos. Alle Stile stehen in `css/site.css`.
 - Originale in `photo-originals/<slug>/`; gitignored, separat sichern, niemals deployen
 - Bildbeschreibungen (`altKey`) in beiden Sprachen erforderlich; `captionKey` optional
 - Optionales Galerie-Feld `year` speichert das Jahr der Serie
-- Maximal ein `teaser: true` pro Galerie wählt Titelbild, Übersichts-Thumbnail und Home-Kandidat;
+- Maximal ein `teaser: true` pro Galerie wählt Titelbild und Übersichts-Thumbnail;
   dieses Bild steht automatisch zuerst, die übrige Reihenfolge bleibt erhalten.
   Ohne Markierung wird das erste Foto verwendet; mehrere Markierungen brechen den Build ab
 - Webvarianten in `img/photos/` sind gitignored und müssen vor Deployment gebaut werden
 - EXIF/GPS entfernen, Orientierung korrigieren, kleine Originale nicht hochskalieren
 - Responsive Pictures mit intrinsischen Größen; erstes Galeriebild eager, weitere lazy
-- Neue Galerien automatisch in Übersicht, Sitemap und Home-Fotokachel-Auswahl aufnehmen
+- Neue Galerien automatisch in Übersicht und Sitemap aufnehmen
 
 ## Build, Tests und Deployment
 

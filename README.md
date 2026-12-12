@@ -1,6 +1,6 @@
 # nibraun.de – Personal Portfolio
 
-Personal website for Niklas Braun, with a Home teaser, a software portfolio under `/work/`, and photography under `/photos/` (German: `/de/`, `/de/work/`, `/de/photos/`). Home shows a statement, the featured project and a randomly chosen Dolomiti photo. Work holds the software portfolio.
+Personal website for Niklas Braun, with a Home teaser, a software portfolio under `/work/`, and photography under `/photos/` (German: `/de/`, `/de/work/`, `/de/photos/`). Home shows a statement and two columns that link to Work and Photos. Work holds the software portfolio.
 
 ## Design
 
@@ -10,34 +10,28 @@ as windows on my own photographs. The color tokens (`--paper`, `--ink`,
 `--muted`, `--line`, `--plate`) are at the top of the file.
 
 There is a light and a dark scheme. The first visit follows
-`prefers-color-scheme`. The button in the header cycles through system, light
-and dark, and `localStorage` keeps an explicit choice under the key `theme`.
+`prefers-color-scheme`. The button in the header opens a menu with light and dark
+that marks the scheme in use, and `localStorage` keeps an explicit choice under the key `theme`.
 `js/theme.js` applies the change.
 
 Work shows each project as a section with its description, year, type, stack
 and links. A project with a `wallpaper` in `projects.json` shows its first
 screenshot on that gallery photo, and the caption links to the gallery. Other
-projects show text and first screenshot side by side. Every screenshot opens a
-native dialog at that screenshot. GitHub projects link to their documentation
-and releases there. Previous/next buttons and the arrow keys change
-screenshots; a caption and counter identify the current view. The
-full-resolution link follows the selected image. Escape, the close button or a
-click on the backdrop closes the dialog and returns focus to the opener.
-Without JavaScript or dialog support, the screenshot links open the
-full-resolution image. Below the projects are experience, stack and contact.
+projects show text and first screenshot side by side. Every screenshot links to
+its full-resolution image in a new tab. Below the projects are experience, stack and contact.
 
 ## Features
 
-- Project sections; every screenshot opens a dialog that shows them all
+- Project sections; every screenshot links to its full-resolution image
 - Static English and German Home, Work, photo index and gallery pages; old `?lang=de` links redirect
-- Home with a Work and a Photos section; the photo is a random Dolomiti photo and each row links to a project or gallery
+- Home with a statement and two columns linking to Work and Photos
 - Photo index with lead image, year, description and photo count for each gallery
 - Minimal gallery lightbox with keyboard navigation, image counter and optional captions; no animations or runtime dependencies
 - All content, JSON-LD (`ProfilePage`, `Person`, project list), `sitemap.xml`, `robots.txt` and `llms.txt` ship as static files, so crawlers without JavaScript see the full page
 - Light and dark scheme; the choice of system, light or dark is stored in `localStorage`
 - One sticky header bar with the name, the navigation, the EN/DE language toggle and the scheme button; below 560 px the name is hidden so the bar stays on one line
 - Visible keyboard focus, enlarged touch targets for header controls and icon buttons, reduced-motion support
-- Static deployment and vanilla JavaScript, no browser runtime dependencies; browser logic handles the theme, Home's random Photos thumbnail, the Work dialog and the gallery
+- Static deployment and vanilla JavaScript, no browser runtime dependencies; browser logic handles the theme, the contour parallax on Home and Photos and the gallery
 
 ## Tech Stack
 
@@ -75,9 +69,9 @@ templates `pages/{home,work,photos,gallery,legal}.twig` extend it and override b
 for page-specific content, metadata and scripts. Includes reuse shared markup:
 
 - `partials/{header,footer,theme-init,theme-controls,lightbox}.twig` for shared page elements
-- `components/{picture,project,project-text,project-meta,project-figure,project-dialog,project-screens,gallery-card}.twig` for images, project displays and photo index entries
+- `components/{picture,project,project-text,project-meta,project-figure,gallery-card}.twig` for images, project displays and photo index entries
 - `icons/*.twig` for Lucide icons, each an unchanged copy of the upstream SVG
-- `partials/{theme-script,home-script,work-script,gallery-script}.twig` for browser logic, included in the rendered pages
+- `partials/{theme-script,topo-script,tape-script,gallery-script}.twig` for browser logic, included in the rendered pages
 
 `partials/theme-init.twig` sets the scheme before first paint and carries the
 page background as `theme-color`. It repeats the `--paper` colors from
@@ -115,14 +109,14 @@ review before publication; the templates do not guarantee legal compliance.
 optional. `repo` distinguishes GitHub links from website links and supplies
 repository information for structured data; no live metadata is requested.
 `website` is optional and adds a link to the project's own website. The project
-list, JSON-LD `url` and `llms.txt` then use the website and keep `href` as the source link. `kind` appears in the dialog header and `stack` below the description. `language` sets `programmingLanguage` in the JSON-LD.
+list, JSON-LD `url` and `llms.txt` then use the website and keep `href` as the source link. `kind` and `stack` appear in the project details below the description. `language` sets `programmingLanguage` in the JSON-LD.
 `descriptionKey` points into `translations.json`.
 Set `featured: true` on the project whose screenshot should load eagerly, with
 high fetch priority. The list keeps its display order.
 
 To use screenshots, add a `screenshots` array to the project, with entries such as
 `{ "file": "drift-diff.png", "altKey": "work.drift.screenshotAlt", "captionKey": "work.drift.diffView" }`.
-The first image is the project cover, and the dialog shows all images in order.
+The first image is the project cover; the others follow below it in order.
 The older singular `screenshot` field still works for one image.
 Put the PNGs in `src/images/projects/`. Add alt text and optional captions in
 both languages to `translations.json`. The build generates 640 px, 1280 px and 1920 px
@@ -140,8 +134,7 @@ only; the browser no longer loads them.
 ## Photography
 
 `/photos/` (English) and `/de/photos/` (German) show the galleries with their lead images, linking to
-individual galleries. Home links to the photo index and randomly chooses one
-landscape Dolomiti photo for its Photos section, never the one used as a project wallpaper. Until projects are added, the index
+individual galleries. Home links to the photo index. Until projects are added, the index
 shows a short empty-state message.
 
 Add projects in display order to `photos.json`:
@@ -176,8 +169,7 @@ Set `teaser: true` on one image per gallery. That image is used for the photo
 index thumbnail and placed first in the
 gallery. All remaining images keep their relative order from `photos.json`.
 With no marked image, the first entry is used; multiple marked images fail the
-build. Home selects from one lead image per gallery, not from all
-photos; without JavaScript it shows the first gallery's lead image.
+build.
 
 Run `npm run build`. `sharp` (a build-time dependency only) creates AVIF, WebP
 and JPEG copies in `img/photos/`, at 480, 800, 1200, 1800 and 2560 px wide,

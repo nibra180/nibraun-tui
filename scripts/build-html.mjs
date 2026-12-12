@@ -2,9 +2,9 @@
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { buildPhotos, photoCountLabel, WIDE_SIZES } from "./build-photos.mjs";
+import { buildPhotos, WIDE_SIZES } from "./build-photos.mjs";
 import { buildProjectImages } from "./build-project-images.mjs";
-import { pictureData, renderTemplate, scriptJson } from "./templates.mjs";
+import { markedTranslator, pictureData, renderTemplate, scriptJson } from "./templates.mjs";
 import { LEGAL_ROUTES } from "./paths.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -32,11 +32,7 @@ const displayProjects = projects.map((project) => {
   const slug = slugify(project.name);
   return {
     repo: null, website: null, year: null, featured: false, wallpaper: null, glow: false, ...project,
-    slug, dialogId: `${slug}-details`,
-    links: project.repo ? [
-      { href: `${project.href}#readme`, labelKey: "work.readme" },
-      { href: `${project.href}/releases`, labelKey: "work.releases" },
-    ] : [],
+    slug,
     screenshot: screenshots[0] ?? null,
     screenshots,
   };
@@ -90,17 +86,6 @@ function translator(locale) {
   };
 }
 
-const escapeHtml = (text) => text.replace(/[&<>"']/g, (char) => `&#${char.charCodeAt(0)};`);
-
-// HTML for a translation with highlighted phrases: escaped text, [[…]] as a marker span.
-function markedTranslator(locale) {
-  return (key) => {
-    const value = translations[locale]?.[key];
-    if (typeof value !== "string" || value === "") throw new Error(`Missing translation "${key}" for locale "${locale}"`);
-    return escapeHtml(value).replace(/\[\[(.+?)\]\]/g, '<span class="marker">$1</span>');
-  };
-}
-
 const itemName = (item) => typeof item === "string" ? item : item.name;
 const itemLabel = (item, t) => typeof item === "string" ? item : `${item.name} (${t(item.noteKey)})`;
 
@@ -147,30 +132,12 @@ function jsonLd(locale, t, page) {
   });
 }
 
-// The Photos teaser on Home always shows a Dolomiti photo. Only landscape photos fit its wide
-// frame, and a photo that already serves as a project wallpaper would appear twice on the page.
-const HOME_GALLERY = "dolomiti";
-
-function homePhotoPool(galleries) {
-  const gallery = galleries.find((item) => item.slug === HOME_GALLERY);
-  if (!gallery) throw new Error(`Unknown home gallery: ${HOME_GALLERY}`);
-  const wallpapers = new Set(displayProjects.flatMap((project) => project.wallpaper ? [project.wallpaper.file] : []));
-  const images = gallery.images.filter((image) => image.width > image.height && !wallpapers.has(image.file));
-  if (!images.length) throw new Error(`No landscape photo in ${HOME_GALLERY} for the home page`);
-  return images.map((image) => ({ gallery, image }));
-}
-
 function renderPage(locale, page, galleries) {
   const t = translator(locale);
   const other = locale === "en" ? "de" : "en";
   const suffix = page === "work" ? "work/" : "";
-  const galleryCaption = (gallery) => t(gallery.titleKey) + (gallery.year ? `, ${gallery.year}` : "");
-  const homePhotos = page === "home" ? homePhotoPool(galleries).map(({ gallery, image }) => (
-    { picture: pictureData(image, { sizes: WIDE_SIZES, alt: t(image.altKey) }), caption: galleryCaption(gallery) }
-  )) : [];
-  const localProjects = projectsFor(locale, galleries);
   const values = {
-    t, marked: markedTranslator(locale), lang: locale, activePage: page,
+    t, marked: markedTranslator(translations, locale), lang: locale, activePage: page,
     title: t(page === "home" ? "home.title" : "meta.title"),
     description: page === "home" ? t("home.teaser") : t("meta.description", { years: experienceYears() }),
     ogType: page === "work" ? "profile" : "website",
@@ -192,17 +159,7 @@ function renderPage(locale, page, galleries) {
     // Old ?lang=de links must preserve the current section.
     legacyPath: locale === "en" ? scriptJson(`/de/${suffix}`) : null,
     jsonLd: jsonLd(locale, t, page),
-    homeProject: localProjects[0] ?? null,
-    homePhoto: homePhotos[0] ?? null,
-    homePhotos: scriptJson(homePhotos.map(({ picture, caption }) => ({
-      picture: renderTemplate("components/picture.twig", { picture }), caption,
-    }))),
-    galleries: galleries.map((gallery) => ({
-      titleKey: gallery.titleKey, year: gallery.year ?? null,
-      href: `${LOCALES[locale].path}photos/${gallery.slug}/`,
-      countLabel: photoCountLabel(t, locale, gallery.images.length),
-    })),
-    projects: localProjects,
+    projects: projectsFor(locale, galleries),
     // Non-breaking spaces keep each technology name together without raw HTML.
     stack: stack.map((group) => ({ ...group, labels: group.items.map((item) => itemLabel(item, t).replaceAll(" ", "\u00a0")) })),
     footerWarikoda: page === "work", year,

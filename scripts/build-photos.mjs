@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join, resolve, sep } from "node:path";
 import sharp from "sharp";
-import { pictureData, renderTemplate, scriptJson } from "./templates.mjs";
+import { markedTranslator, pictureData, renderTemplate, scriptJson } from "./templates.mjs";
 
 const WIDTHS = [480, 800, 1200, 1800, 2560];
 const FORMATS = { avif: { quality: 55 }, webp: { quality: 80 }, jpeg: { quality: 82, mozjpeg: true } };
@@ -156,7 +156,7 @@ export async function buildPhotos({ root, site, translations, translator, write,
       const description = project ? describe(project, t) : t("photos.description");
       const pageUrl = site + paths[locale];
       const values = {
-        t, lang: locale, title: `${heading} — Niklas Braun`, heading,
+        t, marked: markedTranslator(translations, locale), lang: locale, title: `${heading} — Niklas Braun`, heading,
         description, url: pageUrl,
         enUrl: site + paths.en, deUrl: site + paths.de, enPath: paths.en, dePath: paths.de,
         homePath: locale === "de" ? "/de/" : "/", year,

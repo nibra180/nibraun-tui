@@ -37,7 +37,7 @@ test("Twig inheritance and shared includes produce the page layout", () => {
   const html = renderTemplate("pages/photos.twig", context);
   assert.equal((html.match(/class="site-header"/g) ?? []).length, 1);
   assert.equal((html.match(/class="site-footer"/g) ?? []).length, 1);
-  assert.equal((html.match(/function syncThemeToggles/g) ?? []).length, 1);
+  assert.equal((html.match(/function syncThemeMenus/g) ?? []).length, 1);
   assert.equal((html.match(/import \{ onThemeChange, setTheme, theme \} from "\/js\/theme\.js\?v=[0-9a-f]{10}";/g) ?? []).length, 1);
   assert.equal((html.match(/<link rel="stylesheet"/g) ?? []).length, 1, "one stylesheet, no CSS build");
   assert.match(html, /<link rel="stylesheet" href="\/css\/site\.css\?v=[0-9a-f]{10}" \/>/);
@@ -63,36 +63,100 @@ test("the lightbox visibly explains backdrop dismissal in both languages", () =>
   }
 });
 
-test("theme toggles cycle system, light and dark through theme.js and stay synchronized", () => {
-  const state = { choice: "system" };
+test("theme menus show the scheme in use, choose light or dark and stay synchronized", () => {
+  // A first visit follows the device, here a light one; theme.js reports the scheme in use as dark.
+  const state = { choice: "system", dark: false };
   const choices = [];
   const listeners = [];
-  const toggles = Array.from({ length: 2 }, () => ({
-    attributes: {},
-    dataset: { label: "Color scheme", system: "System", light: "Light", dark: "Dark" },
+  const documentListeners = {};
+  let focused = null;
+  const element = (props = {}) => ({
+    attributes: {}, listeners: {}, dataset: {}, hidden: false, ...props,
     setAttribute(name, value) { this.attributes[name] = value; },
-    addEventListener(type, listener) { this.click = listener; },
-  }));
+    getAttribute(name) { return this.attributes[name] ?? null; },
+    addEventListener(type, listener) { this.listeners[type] = listener; },
+    focus() { focused = this; },
+    dispatch(type, event = {}) {
+      const record = { target: this, defaultPrevented: false, propagationStopped: false, ...event,
+        preventDefault() { this.defaultPrevented = true; }, stopPropagation() { this.propagationStopped = true; } };
+      this.listeners[type]?.(record);
+      return record;
+    },
+  });
+  const menus = Array.from({ length: 2 }, () => {
+    const button = element({ dataset: { label: "Color scheme", light: "Light", dark: "Dark" } });
+    const options = ["light", "dark"].map((choice) => element({ dataset: { themeOption: choice } }));
+    const list = element({ hidden: true, querySelectorAll: () => options });
+    const parts = [button, list, ...options];
+    const menu = element({
+      querySelector: (selector) => selector === "[data-theme-toggle]" ? button : list,
+      querySelectorAll: () => options,
+      contains: (node) => parts.includes(node),
+    });
+    return { menu, button, list, options };
+  });
   const themeScript = new Script(readFileSync(new URL("../src/templates/partials/theme-script.twig", import.meta.url), "utf8"));
   themeScript.runInNewContext({
-    document: { documentElement: {}, querySelectorAll: () => toggles },
+    document: {
+      documentElement: {}, querySelectorAll: () => menus.map(({ menu }) => menu),
+      addEventListener: (type, listener) => { documentListeners[type] = listener; },
+      removeEventListener: (type) => { delete documentListeners[type]; },
+    },
     // Stands in for js/theme.js, which stores the choice and sets data-theme.
     theme: () => state,
     setTheme: (choice) => {
       choices.push(choice);
-      state.choice = choice;
+      Object.assign(state, { choice, dark: choice === "dark" });
       listeners.forEach((listener) => listener());
     },
     onThemeChange: (listener) => listeners.push(listener),
   });
+  const [first, second] = menus;
   assert.deepEqual(choices, [], "initialization does not store a preference");
-  assert.ok(toggles.every((toggle) => toggle.attributes["aria-label"] === "Color scheme: System"));
-  toggles[1].click();
-  toggles[0].click();
-  assert.ok(toggles.every((toggle) => toggle.attributes["aria-label"] === "Color scheme: Dark"));
-  assert.ok(toggles.every((toggle) => toggle.attributes.title === "Color scheme: Dark"));
-  toggles[0].click();
-  assert.deepEqual(choices, ["light", "dark", "system"]);
+  assert.ok(menus.every(({ button }) => button.attributes["aria-label"] === "Color scheme: Light"));
+  assert.deepEqual(first.options.map((option) => option.attributes["aria-checked"]), ["true", "false"]);
+  // A device switch to dark while the visitor has not chosen updates the menus.
+  state.dark = true;
+  listeners.forEach((listener) => listener());
+  assert.deepEqual(first.options.map((option) => option.attributes["aria-checked"]), ["false", "true"]);
+  state.dark = false;
+  listeners.forEach((listener) => listener());
+
+  // Opening focuses the current choice; arrow keys move and wrap.
+  first.button.dispatch("click");
+  assert.equal(first.list.hidden, false);
+  assert.equal(first.button.attributes["aria-expanded"], "true");
+  assert.equal(focused, first.options[0]);
+  assert.ok(first.list.dispatch("keydown", { key: "ArrowUp", target: first.options[0] }).defaultPrevented);
+  assert.equal(focused, first.options[1]);
+  first.list.dispatch("keydown", { key: "Home", target: first.options[1] });
+  assert.equal(focused, first.options[0]);
+
+  // Choosing closes the menu, returns focus and updates every menu.
+  first.options[1].dispatch("click");
+  assert.deepEqual(choices, ["dark"]);
+  assert.equal(first.list.hidden, true);
+  assert.equal(first.button.attributes["aria-expanded"], "false");
+  assert.equal(focused, first.button);
+  assert.ok(menus.every(({ button }) => button.attributes.title === "Color scheme: Dark"));
+  assert.deepEqual(second.options.map((option) => option.attributes["aria-checked"]), ["false", "true"]);
+
+  // Escape closes only the menu, so an open lightbox stays open.
+  second.button.dispatch("keydown", { key: "ArrowDown" });
+  assert.equal(focused, second.options[0]);
+  const escape = second.list.dispatch("keydown", { key: "Escape", target: second.options[0] });
+  assert.ok(escape.defaultPrevented && escape.propagationStopped);
+  assert.equal(second.list.hidden, true);
+  assert.equal(focused, second.button);
+
+  // A pointer press outside closes without moving focus.
+  second.button.dispatch("click");
+  focused = null;
+  documentListeners.pointerdown({ target: {} });
+  assert.equal(second.list.hidden, true);
+  assert.equal(focused, null);
+  assert.equal(documentListeners.pointerdown, undefined);
+  assert.deepEqual(choices, ["dark"]);
 });
 
 test("Twig autoescapes text and attributes without double escaping", () => {
@@ -117,17 +181,16 @@ const wallpaper = {
   href: "/photos/dolomiti/", titleKey: "photos.dolomiti.title", year: 2024,
 };
 const project = {
-  name: "Project", slug: "project", dialogId: "project-details", featured: true, wallpaper, glow: false,
+  name: "Project", slug: "project", featured: true, wallpaper, glow: false,
   screenshot, screenshots: [screenshot],
 };
 const figure = (values) => renderTemplate("components/project-figure.twig", {
-  t, project, screenshot, screenIndex: 0, lead: true, href: screenshot.full,
-  opensDialog: true, showName: false, sizes: "74vw", eager: true, ...values,
+  t, project, screenshot, lead: true, sizes: "74vw", eager: true, ...values,
 });
 
 test("a lead screenshot sits on the project's wallpaper and its caption links to the gallery", () => {
   const html = figure();
-  assert.match(html, /<a class="stage" href="\/img\/project\.png"[^>]* data-project-dialog="project-details" data-project-screen="0">/);
+  assert.match(html, /<a class="stage" href="\/img\/project\.png" target="_blank" rel="noopener noreferrer">/);
   assert.match(html, /<span class="wallpaper">\s*<picture>[\s\S]*alt=""[\s\S]*<\/picture>\s*<\/span>/);
   assert.match(html, /<img class="window" src="\/img\/project-1280\.webp"[^>]* sizes="74vw"[^>]* loading="eager" fetchpriority="high"/);
   assert.match(html, /<span>Diff view<\/span>/);
@@ -138,19 +201,15 @@ test("screenshots without a wallpaper, and all further screenshots, sit on a pla
   const plain = figure({ project: { ...project, wallpaper: null } });
   assert.match(plain, /<a class="plate"/);
   assert.doesNotMatch(plain, /wallpaper|Wallpaper/);
-  const further = figure({ lead: false, screenIndex: 2, eager: false });
-  assert.match(further, /<a class="plate"[^>]* data-project-screen="2"/);
+  const further = figure({ lead: false, eager: false });
+  assert.match(further, /<a class="plate" href="\/img\/project\.png" target="_blank" rel="noopener noreferrer">/);
   assert.match(further, /loading="lazy"/);
   assert.doesNotMatch(further, /wallpaper|fetchpriority/);
-  const home = figure({ opensDialog: false, showName: true, href: "/work/#project" });
-  assert.match(home, /<a class="stage" href="\/work\/#project">/);
-  assert.doesNotMatch(home, /data-project-dialog/);
-  assert.match(home, /<span>Project · Diff view<\/span>/);
 });
 
 test("missing required variables and translations fail the build", () => {
-  const { heading, ...missingHeading } = context;
-  assert.throws(() => renderTemplate("pages/photos.twig", missingHeading), /heading/);
+  const { galleries, ...missingGalleries } = context;
+  assert.throws(() => renderTemplate("pages/photos.twig", missingGalleries), /galleries/);
   assert.throws(() => renderTemplate("pages/photos.twig", {
     ...context, t: (key) => { throw new Error(`Missing translation: ${key}`); },
   }), /Missing translation/);
@@ -161,49 +220,16 @@ test("script JSON stays parseable and cannot close its script element", () => {
   const serialized = scriptJson(data);
   assert.doesNotMatch(serialized, /<\/script>/);
   assert.deepEqual(JSON.parse(serialized), data);
-  const html = renderTemplate("pages/home.twig", {
-    ...context, activePage: "home", homePhotos: serialized,
-    homeProject: null, homePhoto: null, projects: [],
-  });
-  const emitted = html.match(/id="homePhotos">([\s\S]*?)<\/script>/)[1];
-  assert.deepEqual(JSON.parse(emitted), data);
 });
 
-test("the Home photo shows one randomly selected gallery lead image with its caption", () => {
-  const photos = [{ picture: "<picture>mountain</picture>", caption: "Mountain, 2024" }, { picture: "<picture>forest</picture>", caption: "Forest" }];
-  const frame = { innerHTML: "fallback" };
-  const caption = { textContent: "Mountain, 2024" };
-  const document = {
-    querySelector: (selector) => selector === "[data-home-photo]" ? frame : selector === "[data-home-photo-caption]" ? caption : null,
-    getElementById: () => ({ textContent: scriptJson(photos) }),
-  };
-  const math = Object.create(Math);
-  math.random = () => 0.999;
-  const script = new Script(readFileSync(new URL("../src/templates/partials/home-script.twig", import.meta.url), "utf8"));
-  script.runInNewContext({ document, Math: math });
-  assert.equal(frame.innerHTML, photos[1].picture);
-  assert.equal(caption.textContent, "Forest");
-  frame.innerHTML = "placeholder";
-  photos.length = 0;
-  script.runInNewContext({ document, Math: math });
-  assert.equal(frame.innerHTML, "placeholder");
-});
-
-test("Home works without JavaScript and without galleries or projects", () => {
-  const picture = pictureData(image, { sizes: "92vw", alt: "A mountain" });
-  const galleries = [{ titleKey: "photos.dolomiti.title", year: 2024, href: "/photos/dolomiti/", countLabel: "10 photos" }];
-  const values = {
-    ...context, activePage: "home", homeProject: project, projects: [{ ...project, kind: "Go", year: "2026" }],
-    homePhoto: { picture, caption: "Dolomiti, 2024" }, homePhotos: "[]", galleries,
-  };
-  const html = renderTemplate("pages/home.twig", values);
-  assert.match(html, /<a class="photo wide" href="\/photos\/" data-home-photo><noscript>\s*<picture>/);
-  assert.match(html, /<span data-home-photo-caption>Dolomiti, 2024<\/span>/);
-  assert.match(html, /<a class="stage" href="\/work\/#project">/);
-  assert.match(html, /<li><a href="\/work\/#project">Project<\/a><span class="kind">Go<\/span><span class="year">2026<\/span><\/li>/);
-  assert.match(html, /<li><a href="\/photos\/dolomiti\/">Dolomiti<\/a><span class="kind">10 photos<\/span><span class="year">2024<\/span><\/li>/);
-  const empty = renderTemplate("pages/home.twig", { ...values, homeProject: null, homePhoto: null, projects: [], galleries: [] });
-  assert.doesNotMatch(empty, /<picture>|<noscript>|class="stage"|class="photo wide"|class="rows"/);
+test("Home links to Work and Photos below the statement", () => {
+  const html = renderTemplate("pages/home.twig", { ...context, activePage: "home" });
+  const paths = html.match(/<ul class="paths">([\s\S]*?)<\/ul>/)[1];
+  assert.deepEqual([...paths.matchAll(/<li><a href="([^"]+)"><h2>([^<]+)<svg[\s\S]*?<\/h2><p>([^<]+)<\/p><\/a><\/li>/g)].map((match) => match.slice(1)), [
+    ["/work/", "Work", "Projects, experience &amp; stack"],
+    ["/photos/", "Photos", "Out exploring with a camera"],
+  ]);
+  assert.doesNotMatch(html, /<picture>|class="stage"|class="rows"/);
 });
 
 test("all generated inline browser scripts are valid JavaScript", () => {

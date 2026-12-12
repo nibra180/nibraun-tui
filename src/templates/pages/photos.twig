@@ -3,8 +3,10 @@
 {% block content %}
 <main id="photos">
   <!-- ==================== INTRO ==================== -->
-  <section class="wrap intro">
-    <h1 class="statement">{{ heading }}</h1>
+  <section class="wrap intro has-topo">
+    {% include '../partials/intro-topo.twig' %}
+    <p class="eyebrow">{{ t('photos.eyebrow') }}</p>
+    <h1 class="statement">{{ marked('photos.lead')|raw }}</h1>
     {% if not galleries|length %}<p>{{ t('photos.empty') }}</p>{% endif %}
   </section>
   <!-- ==================== GALLERIES ==================== -->
@@ -15,3 +17,5 @@
   {% endif %}
 </main>
 {% endblock %}
+
+{% block scripts %}{% include '../partials/topo-script.twig' %}{% endblock %}

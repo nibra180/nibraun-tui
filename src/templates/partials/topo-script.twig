@@ -1,17 +1,8 @@
-const homePhoto = document.querySelector("[data-home-photo]");
-const homePhotoCaption = document.querySelector("[data-home-photo-caption]");
-const photos = JSON.parse(document.getElementById("homePhotos").textContent);
-if (homePhoto && photos.length) {
-  const photo = photos[Math.floor(Math.random() * photos.length)];
-  homePhoto.innerHTML = photo.picture;
-  if (homePhotoCaption) homePhotoCaption.textContent = photo.caption;
-}
-
 (() => {
 	const box = document.querySelector('.intro-topo');
 	if (!box || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 	if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-	// Contour parallax on the home intro. Higher contours sit "closer" and move further:
+	// Contour parallax on the Home and Photos intros. Higher contours sit "closer" and move further:
 	// the lowest level moves 30 %, the summit up to 40 px sideways and 24 px vertically.
 	const layers = [...box.querySelectorAll('g')];
 	let frame = 0;

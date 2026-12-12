@@ -7,46 +7,14 @@
     {% include '../partials/intro-topo.twig' %}
     <h1 class="statement"><span class="sr-only">Niklas Braun. </span>{{ marked('home.teaser')|raw }}</h1>
   </section>
-  <!-- ==================== WORK ==================== -->
-  <section class="wrap section" aria-labelledby="workTitle">
-    <div class="section-head">
-      <h2 id="workTitle">{{ t('nav.work') }}</h2>
-      <p>{{ t('home.work') }}</p>
-    </div>
-    {% if homeProject and homeProject.screenshot %}
-    {% include '../components/project-figure.twig' with {project: homeProject, screenshot: homeProject.screenshot, screenIndex: 0, lead: true, href: workPath ~ '#' ~ homeProject.slug, opensDialog: false, showName: true, sizes: stageSizes, eager: true} %}
-    {% endif %}
-    {% if projects|length %}
-    <ul class="rows">
-      {% for project in projects %}
-      <li><a href="{{ workPath }}#{{ project.slug }}">{{ project.name }}</a><span class="kind">{{ project.kind }}</span><span class="year">{{ project.year }}</span></li>
-      {% endfor %}
+  <!-- ==================== PATHS ==================== -->
+  <div class="wrap section">
+    <ul class="paths">
+      <li><a href="{{ workPath }}"><h2>{{ t('nav.work') }}{% include '../icons/arrow-right.twig' %}</h2><p>{{ t('home.work') }}</p></a></li>
+      <li><a href="{{ photosPath }}"><h2>{{ t('nav.photos') }}{% include '../icons/arrow-right.twig' %}</h2><p>{{ t('home.photos') }}</p></a></li>
     </ul>
-    {% endif %}
-  </section>
-  <!-- ==================== PHOTOS ==================== -->
-  <section class="wrap section" aria-labelledby="photosTitle">
-    <div class="section-head">
-      <h2 id="photosTitle">{{ t('nav.photos') }}</h2>
-      <p>{{ t('home.photos') }}</p>
-    </div>
-    {% if homePhoto %}
-    <figure class="figure">
-      {# The script puts a random Dolomiti photo here; without JavaScript the first one shows. #}
-      <a class="photo wide" href="{{ photosPath }}" data-home-photo><noscript>{% include '../components/picture.twig' with {picture: homePhoto.picture} %}</noscript></a>
-      <figcaption><span data-home-photo-caption>{{ homePhoto.caption }}</span></figcaption>
-    </figure>
-    {% endif %}
-    {% if galleries|length %}
-    <ul class="rows">
-      {% for gallery in galleries %}
-      <li><a href="{{ gallery.href }}">{{ t(gallery.titleKey) }}</a><span class="kind">{{ gallery.countLabel }}</span><span class="year">{{ gallery.year }}</span></li>
-      {% endfor %}
-    </ul>
-    {% endif %}
-  </section>
+  </div>
 </main>
 {% endblock %}
 
-{% block scripts %}{% include '../partials/home-script.twig' %}{% endblock %}
-{% block scriptData %}<script type="application/json" id="homePhotos">{{ homePhotos|raw }}</script>{% endblock %}
+{% block scripts %}{% include '../partials/topo-script.twig' %}{% endblock %}

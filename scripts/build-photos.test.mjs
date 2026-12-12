@@ -98,7 +98,7 @@ test("gallery produces responsive, stripped, upright variants and localized link
   assert.match(overview, /<article class="gallery" id="forest">\s*<a href="\/de\/photos\/forest\/"/);
   assert.match(overview, /<picture>/);
   assert.match(overview, /alt="A tree\."/);
-  assert.match(overview, /<h2 id="gallery-forest">Forest<\/h2>/);
+  assert.match(overview, /<h2 id="gallery-forest">Forest<svg[^>]*aria-hidden="true"[\s\S]*?<\/svg>\s*<\/h2>/);
   assert.match(overview, /<p>A forest series\. <span class="count">2 Fotos<\/span><\/p>/);
   assert.doesNotMatch(overview, /class="year"/, "a gallery without a year shows none");
   const html = pages.get("photos/forest/index.html");
